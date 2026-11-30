@@ -270,9 +270,9 @@ if(coordz(coord) >= coordz(loc_coord)) {
     ~forcemove(0_37_150_6_42);
 }
 // https://youtu.be/n_ip_vEDbCA?si=0_EUH-TcBp6oAAZL&t=547
-if(stat_random(agility, 200, 260) = false) {
+if(stat_random(agility, 10, 260) = false) {
     anim(human_walk_logbalance_stumble, 0);
-    sound_synth(stumble_loop, 10, 0);
+    sound_synth(stumble_loop, 5, 0); // 10 loops in osrs
     mes("You fall in to the rat pit.");
     p_exactmove(coord, movecoord(coord, -1, 0, 0), 18, 30, ^exact_south);
     p_delay(0);
