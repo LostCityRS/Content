@@ -263,13 +263,10 @@ if(coordz(coord) < coordz(loc_coord)) {
 ~set_forcemove_bas($seq);
 if(coordz(coord) >= coordz(loc_coord)) {
     ~forcemove(0_37_150_6_43);
-    sound_synth(balancing_ledge, 2, 10);
     ~forcemove(0_37_150_6_42);
 } else {
     ~forcemove(0_37_150_6_39);
-    sound_synth(balancing_ledge, 2, 10);
     ~forcemove(0_37_150_6_41);
-    sound_synth(balancing_ledge, 2, 10);
     ~forcemove(0_37_150_6_42);
 }
 // https://youtu.be/n_ip_vEDbCA?si=0_EUH-TcBp6oAAZL&t=547
@@ -284,15 +281,14 @@ if(stat_random(agility, 200, 260) = false) {
     p_delay(0);
     return;
 }
+sound_synth(balancing_ledge, 1, 0); // only one loop? https://www.youtube.com/watch?v=n_ip_vEDbCA&t=628s
 if(coordz(coord) < coordz(loc_coord)) {
     ~forcemove(0_37_150_6_41);
 }
-sound_synth(balancing_ledge, 2, 10);
 ~forcemove($dest);
 if(coordz(coord) > coordz(loc_coord)) {
     ~forcemove(movecoord(coord, 1, 0, 1));
 }
-sound_synth(balancing_ledge, 0, 0);
 anim($end_seq, 20);
 p_delay(0);
 ~update_bas;
