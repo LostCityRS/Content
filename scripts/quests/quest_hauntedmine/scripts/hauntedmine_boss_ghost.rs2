@@ -266,36 +266,32 @@ npc_setmode(none);
 npc_anim(bossghost_fade_out, 0);
 sound_synth(bigghost_disappear, 0, 0);
 npc_delay(0);
+npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
+npc_setmode(none);
 switch_int ($current_index) {
     case 0 :
         ~npc_forcerun(0_43_69_40_37);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_38_39);    
     case 1 :
         ~npc_forcerun(0_43_69_44_43);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_42_43);
         ~npc_forcerun(0_43_69_40_42);
         ~npc_forcerun(0_43_69_38_41);
     case 2 :
         ~npc_forcerun(0_43_69_36_46);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_36_44);
         ~npc_forcerun(0_43_69_36_42);
     case 3 :
         ~npc_forcerun(0_43_69_29_43);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_30_42);
         ~npc_forcerun(0_43_69_32_41);
         ~npc_forcerun(0_43_69_34_40);
     case 4 :
         ~npc_forcerun(0_43_69_30_40);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_32_40);
         ~npc_forcerun(0_43_69_34_40);
     case 5 :
         ~npc_forcerun(0_43_69_36_31);
-        npc_changetype_keepall(hauntedmine_boss_ghost_faded, ^max_32bit_int);
         ~npc_forcerun(0_43_69_36_33);
         ~npc_forcerun(0_43_69_36_35);
         ~npc_forcerun(0_43_69_36_36);
