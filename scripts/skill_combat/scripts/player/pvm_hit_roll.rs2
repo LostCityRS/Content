@@ -1,0 +1,7 @@
+[proc,pvm_attack_roll](int $damagetype)(int)
+def_int $attack_roll = ~player_attack_roll_specific($damagetype);
+return ($attack_roll);
+
+[proc,pvm_defence_roll](int $damagetype)(int)
+def_int $defence_roll = ~player_defence_roll_specific($damagetype);
+return ($defence_roll);
