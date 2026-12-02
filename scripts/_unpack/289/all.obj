@@ -143,6 +143,10 @@ param=defend_anim,human_banner_block
 param=stabattack_anim,human_banner_spike
 param=slashattack_anim,human_banner_spike
 param=crushattack_anim,human_banner_spike
+// todo: sounds
+param=stab_sound,staff_stab
+param=slash_sound,staff_crush
+param=crush_sound,staff_hit
 name=Saradomin banner
 desc=The Saradomin Team Standard.
 model=game_castlewars_banners_saradomin
@@ -177,6 +181,10 @@ param=defend_anim,human_banner_block
 param=stabattack_anim,human_banner_spike
 param=slashattack_anim,human_banner_spike
 param=crushattack_anim,human_banner_spike
+// todo: sounds
+param=stab_sound,staff_stab
+param=slash_sound,staff_crush
+param=crush_sound,staff_hit
 name=Zamorak banner
 desc=The Zamorak Team Standard.
 model=game_castlewars_banners_zamorak
@@ -517,7 +525,7 @@ model=inv_bluritesword
 2dzoom=1530
 2dyan=408
 2dxan=224
-category=category_21
+category=weapon_slash
 wearpos=righthand
 manwear=human_weapons_blueritesword,0
 womanwear=human_weapons_blueritesword,6
@@ -653,240 +661,3 @@ category=category_18
 weight=10lb
 // TODO
 tradeable=no
-
-[damp_tinderbox]
-name=Damp tinderbox
-recol1s=32767
-recol1d=21140
-desc=Not so useful for lighting a fire.
-model=inv_tinderbox
-manwear=model_488_obj_wear,0
-womanwear=model_488_obj_wear,0
-2dxof=1
-2dyof=-10
-2dzoom=660
-2dyan=1968
-2dxan=196
-members=yes
-// TODO
-
-[glowing_fungus]
-name=Glowing fungus
-desc=A bizarre fungus.  It glows with a pale blue light.
-model=quest_hauntedmine_inv_mushroom
-2dyof=-15
-2dzoom=790
-2dyan=236
-2dzan=2044
-2dxan=208
-weight=2oz
-members=yes
-tradeable=no
-
-[crystalshard_dagger]
-dummyitem=inv_only
-
-[hauntedmine_reward_key]
-name=Crystal-mine key
-desc=A key I found in the lower levels of the Morytanian mines.
-model=inv_key
-2dxof=-3
-2dyof=5
-2dzoom=700
-2dyan=20
-2dxan=328
-weight=10g
-members=yes
-tradeable=no
-
-[hauntedmine_lift_key]
-name=Zealot's key
-recol1s=31393
-recol1d=22197
-desc=I stole this from a Saradominist I met South of Mort'ton.
-model=inv_key
-2dxof=-3
-2dyof=5
-2dzoom=700
-2dyan=20
-2dxan=328
-weight=10g
-members=yes
-tradeable=no
-
-[xmas_yoyo]
-name=Yo-yo
-cost=10
-desc=A gift from Santa.
-model=inv_yo
-iop1=Play
-iop2=Loop
-iop3=Walk
-iop4=Crazy
-weight=10g
-2dxof=7
-2dyof=5
-2dzoom=560
-2dyan=2036
-2dxan=196
-tradeable=no
-
-[xmas_yoyoworn]
-name=Xmas yoyoworn
-model=human_weapons_yo
-wearpos=righthand
-manwear=human_weapons_yo,0
-womanwear=human_weapons_yo,6
-
-[crystalshard_necklace]
-name=Salve amulet
-recol1s=13537
-recol1d=32767
-desc=Increases the wearer's strength and accuracy by 15% when fighting the undead.
-model=quest_hauntedmine_inv_crystal_shard_necklace
-2dxof=2
-2dyof=-18
-2dzoom=440
-2dyan=72
-2dxan=172
-iop2=Wear
-wearpos=front
-manwear=man_necklaces_crystal_shard,0
-womanwear=woman_necklaces_crystal_shard,0
-weight=7g
-members=yes
-param=crushdefence,3
-param=magicdefence,3
-param=rangedefence,3
-param=prayerbonus,3
-tradeable=no
-
-[crystalshard_necklace_unstrung]
-name=Salve shard
-desc=An unstrung crystal imbued with the power of Saradomin.
-model=quest_hauntedmine_inv_cyrstal_shard_unstrung
-2dyof=1
-2dzoom=180
-2dyan=2044
-weight=7g
-members=yes
-tradeable=no
-
-[trollromance_toboggon]
-name=Sled
-desc=It needs waxing before I can use it.
-model=quest_trollromance_toboggan
-2dzoom=1960
-2dyan=160
-2dxan=136
-wearpos=righthand
-manwear=human_weapons_toboggan,0
-womanwear=human_weapons_toboggan,0
-weight=18g
-members=yes
-cost=150
-tradeable=no
-
-[trollromance_toboggon_waxed]
-name=Sled
-recol1s=23082
-recol1d=24107
-recol2s=19912
-recol2d=22951
-recol3s=16707
-recol3d=18723
-desc=A waxed sled.
-model=quest_trollromance_toboggan
-2dzoom=1960
-2dyan=160
-2dxan=136
-iop2=Ride
-wearpos=righthand
-wearpos2=lefthand
-manwear=human_weapons_toboggan,0
-womanwear=human_weapons_toboggan,0
-weight=18g
-members=yes
-cost=175
-param=ready_baseanim,trollromance_toboggan_ready
-param=turnonspot_baseanim,trollromance_toboggan_walking
-param=walk_f_baseanim,trollromance_toboggan_walking
-param=walk_b_baseanim,trollromance_toboggan_walking
-param=walk_l_baseanim,trollromance_toboggan_walking
-param=walk_r_baseanim,trollromance_toboggan_walking
-param=running_baseanim,trollromance_toboggan_walking
-param=defend_anim,trollromance_toboggan_defend
-tradeable=no
-
-[trollromance_wax]
-name=Wax
-desc=I can use this to wax my sled.
-model=quest_trollromance_inv_wax
-manwear=human_weapons_sledwax,0
-womanwear=human_weapons_sledwax,0
-2dxof=1
-2dyof=-8
-2dzoom=520
-2dyan=1936
-2dxan=176
-wearpos=lefthand
-weight=25g
-members=yes
-cost=15
-tradeable=no
-
-[trollromance_rare_flower]
-name=Trollweiss
-recol1s=9702
-recol1d=13932
-recol2s=21017
-recol2d=18136
-recol3s=18455
-recol3d=14999
-recol4s=14967
-recol4d=20250
-recol5s=27363
-recol5d=19327
-desc=These are very rare flowers with a pungent odor.
-model=inv_flowerbunch
-2dyof=-2
-2dzoom=840
-2dyan=816
-2dxan=612
-iop2=Wield
-wearpos=righthand
-manwear=human_weapons_flowerbunch,0
-womanwear=human_weapons_flowerbunch,6
-members=yes
-cost=5
-// category=category_55
-weight=1oz
-param=stabattack,-100
-param=slashattack,-100
-param=crushattack,-50
-param=strengthbonus,-10
-param=attackrate,4
-tradeable=no
-
-[dragon_platelegs]
-name=Dragon platelegs
-desc=These look pretty heavy.
-model=obj_4087
-2dyof=-8
-2dzoom=1740
-2dxan=444
-cost=270000
-iop2=Wear
-wearpos=legs
-manwear=obj_4087_manwear,0
-womanwear=obj_4087_womanwear,0
-members=yes
-category=armour_legs
-weight=20lb
-param=magicattack,-21
-param=rangeattack,-7
-param=stabdefence,68
-param=slashdefence,66
-param=crushdefence,63
-param=magicdefence,-4
-param=rangedefence,65

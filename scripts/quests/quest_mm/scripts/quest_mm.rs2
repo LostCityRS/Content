@@ -234,7 +234,9 @@ if_openmain(inter_199);
 p_delay(4);
 if_close;
 if(npc_findexact(1_41_71_54_35, mm_awowogei_cutscene) = true) {
-    p_teleport(1_41_71_47_28);
+    // https://youtu.be/Qr9nNWqN6Y8?si=g2jLc94-ao414-5r&t=3784
+    // cutscene start and facing is different compared to osrs
+    p_teleport(1_41_71_47_35);
     npc_facesquare(1_41_71_53_35);
     if_settab(null, ^tab_magic);
     p_delay(0);
@@ -246,8 +248,8 @@ if(npc_findexact(1_41_71_54_35, mm_awowogei_cutscene) = true) {
         walktrigger(mm_ch4_walktrigger);
         if_settext(music:com_177, "Suspicious");
         midi_song("suspicious");
-        cam_moveto(1_41_71_47_36, 600, 232, 232);
-        cam_lookat(1_41_71_53_35, 160, 232, 232);
+        cam_moveto(1_41_71_47_35, 740, 232, 232);
+        cam_lookat(1_41_71_53_35, 240, 232, 232);
         @mm_ch4_cutscene_dialogue;
     }
 }
@@ -268,6 +270,9 @@ walktrigger(mm_ch2_walktrigger);
 queue(mm_ch2_cutscene_queue, 0, 0);
 
 [queue,mm_ch2_cutscene_queue]
+if(inzone(0_40_71_0_0, 0_40_71_63_63, coord) = false) {
+    return;
+}
 %mm_cutscene_part = add(%mm_cutscene_part, 1);
 @mm_ch2_cutscene_dialogue;
 
@@ -368,6 +373,9 @@ walktrigger(mm_ch3_walktrigger);
 queue(mm_ch3_cutscene_queue, 0, 0);
 
 [queue,mm_ch3_cutscene_queue]
+if(inzone(0_41_71_0_0, 0_41_71_63_63, coord) = false) {
+    return;
+}
 %mm_cutscene_part = add(%mm_cutscene_part, 1);
 @mm_ch3_cutscene_dialogue;
 
@@ -493,6 +501,9 @@ walktrigger(mm_ch4_walktrigger);
 queue(mm_ch4_cutscene_queue, 0, 0);
 
 [queue,mm_ch4_cutscene_queue]
+if(inzone(1_41_71_0_0, 1_41_71_63_63, coord) = false) {
+    return;
+}
 %mm_cutscene_part = add(%mm_cutscene_part, 1);
 @mm_ch4_cutscene_dialogue;
 
@@ -582,7 +593,7 @@ if(npc_findexact(1_41_71_53_34, mm_waydar_cutscene) = true & .npc_findexact(1_41
     }
     if(%mm_cutscene_part = 20) {
         %mm_cutscene_part = add(%mm_cutscene_part, 1);
-        ~chatnpc("<p,neutral>Ignore <text_gender("him", "her")>. My colleague's official mission was to look after a human in the area, but don't worry: it is probably dead already.");
+        ~.chatnpc("<p,neutral>Ignore <text_gender("him", "her")>. My colleague's official mission was to look after a human in the area, but don't worry: it is probably dead already.");
     }
     if(%mm_cutscene_part = 21) {
         %mm_cutscene_part = add(%mm_cutscene_part, 1);
@@ -637,11 +648,12 @@ if(inv_freespace(inv) = 0) {
     ~objbox(mm_reinitialisation_hint, "This crate is full of...  spare controls!|You don't have space to take any.", 250, 0, 0);
     return;
 }
-~objbox(mm_reinitialisation_hint, "This crate is full of ...  spare controls!", 250, 0, 0);
+~objbox(mm_reinitialisation_hint, "This crate is full of ...| spare controls!", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) return;
 inv_add(inv, mm_reinitialisation_hint, 1);
 
+[oploc1,bunker_teleport] @mm_bunker_teleport;
 [oploc1,bunker_teleport_floor] @mm_bunker_teleport;
 [oploc1,bunker_teleport_corner] @mm_bunker_teleport;
 
@@ -729,6 +741,7 @@ switch_int(random(5)) {
 
 npc_add(map_findsquare(coord, 0, 10, ^map_findsquare_lineofsight), $main_guard, 50);
 spotanim_map(smokepuff, npc_coord, 50, 0);
+sound_synth(smokepuff, 0, 0);
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
 
@@ -737,6 +750,7 @@ def_int $count = 0;
 while(random(2) = 0 & $count < 3) {
     npc_add(map_findsquare($main_coord, 1, 1, ^map_findsquare_lineofsight), mm_monkey_guard, 50);
     spotanim_map(smokepuff, npc_coord, 50, 0);
+    sound_synth(smokepuff, 0, 0);
     %npc_aggressive_player = uid;
     npc_setmode(opplayer2);
     $count = add($count,1);
@@ -755,6 +769,36 @@ anim(human_pickupfloor, 0);
 p_delay(1);
 p_teleport(movecoord(coord, 0, -1, 0));
 mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_top_reverse]
+p_delay(0);
+anim(human_reachforladder, 0);
+p_delay(1);
+def_int $dx = 0;
+def_int $dz = 0;
+switch_int(loc_angle) {
+    case ^loc_west : $dx = 1;
+    case ^loc_north : $dz = -1;
+    case ^loc_east : $dx = -1;
+    case ^loc_south : $dz = 1;
+}
+p_teleport(movecoord(loc_coord, $dx, -1, $dz));
+mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_reverse]
+p_delay(0);
+anim(human_reachforladder, 0);
+p_delay(1);
+def_int $dx = 0;
+def_int $dz = 0;
+switch_int(loc_angle) {
+    case ^loc_west : $dx = -1;
+    case ^loc_north : $dz = 1;
+    case ^loc_east : $dx = 1;
+    case ^loc_south : $dz = -1;
+}
+p_teleport(movecoord(loc_coord, $dx, 1, $dz));
+mes("You climb up the ladder.");
 
 [oploc1,mm_bamboo_ladder_watchtower_west]
 p_delay(0);
@@ -800,7 +844,7 @@ inv_add(inv, banana, 1);
 [oploc1,mm_banana_crates_stacked]
 mes("You search the crate.");
 p_delay(2);
-~objbox(banana, "This crate is full of ...  bananas.", 250, 0, 0);
+~objbox(banana, "This crate is full of ...| bananas.", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -810,17 +854,27 @@ inv_add(inv, banana, 1);
 [oploc1,mm_iron_scimitar_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(iron_scimitar, "This crate is full of ...  iron scimitars!", 250, 0, 0);
+~objbox(iron_scimitar, "This crate is full of ...| iron scimitars!", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
 }
 inv_add(inv, iron_scimitar, 1);
 
+[oploc1,mm_bronze_scimitar_crate]
+mes("You search the crate.");
+p_delay(2);
+~objbox(bronze_scimitar, "This crate is full of ...| bronze scimitars!", 250, 0, 0);
+def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
+if($op = 2) {
+    return;
+}
+inv_add(inv, bronze_scimitar, 1);
+
 [oploc1,mm_tinderbox_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(tinderbox, "This crate is full of ...  tinderboxes.", 250, 0, 0);
+~objbox(tinderbox, "This crate is full of ...| tinderboxes.", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -830,7 +884,7 @@ inv_add(inv, tinderbox, 1);
 [oploc1,mm_thread_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(thread, "This crate is full of ...  crafting thread.", 250, 0, divide(^objbox_height, 2));
+~objbox(thread, "This crate is full of ...| crafting thread.", 250, 0, divide(^objbox_height, 2));
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take some?");
 if($op = 2) {
     return;
@@ -840,7 +894,7 @@ inv_add(inv, thread, 1);
 [oploc1,mm_needle_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(needle, "This crate is full of ...  needles.", 250, 0, 0);
+~objbox(needle, "This crate is full of ...| needles.", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -850,7 +904,7 @@ inv_add(inv, needle, 1);
 [oploc1,mm_chisel_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(chisel, "This crate is full of ...  chisels.", 250, 0, 0);
+~objbox(chisel, "This crate is full of ...| chisels.", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -860,7 +914,7 @@ inv_add(inv, chisel, 1);
 [oploc1,mm_hammer_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(hammer, "This crate is full of ...  hammers.", 250, 0, 0);
+~objbox(hammer, "This crate is full of ...| hammers.", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -870,7 +924,7 @@ inv_add(inv, hammer, 1);
 [oploc1,mm_denture_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(mm_monkey_dentures, "This crate is full of ...  magical monkey talking dentures!", 250, 0, divide(^objbox_height, 2));
+~objbox(mm_monkey_dentures, "This crate is full of ...| magical monkey talking dentures!", 250, 0, divide(^objbox_height, 2));
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -880,7 +934,7 @@ inv_add(inv, mm_monkey_dentures, 1);
 [oploc1,mm_monkey_amulet_mould_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(mm_monkey_amulet_mould, "This crate is full of ...  monkey amulet moulds!", 250, 0, divide(^objbox_height, 2));
+~objbox(mm_monkey_amulet_mould, "This crate is full of ...| monkey amulet moulds!", 250, 0, divide(^objbox_height, 2));
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
@@ -890,12 +944,15 @@ inv_add(inv, mm_monkey_amulet_mould, 1);
 [oploc1,mm_eye_of_gnome_crate]
 mes("You search the crate.");
 p_delay(2);
-~objbox(mm_eye_of_gnome, "This crate is full of ...  slimy gnome eyes!", 250, 0, 0);
+~objbox(mm_eye_of_gnome, "This crate is full of ...| slimy gnome eyes!", 250, 0, 0);
 def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Do you wish to take one?");
 if($op = 2) {
     return;
 }
 inv_add(inv, mm_eye_of_gnome, 1);
+
+[oploc2,mm_bookcase]
+mes("You find nothing to suit your reading taste here.");
 
 [oploc1,mm_pineapple_plant_one]
 // no invspace
@@ -986,7 +1043,12 @@ queue(damage_player, 0, 1);
 p_teleport(0_43_42_51_36);
 
 [opobj1,mm_enchanted_gold_bar]
-~objbox(mm_enchanted_gold_bar, "The enchanted gold bar says:|@dbl@<~monkeyspeak_text>", 250, 0, 0);
+def_string $text = "<~monkeyspeak_text>";
+if(inv_total(worn, mm_amulet_of_monkey_speak) > 0) {
+    if(random(2) = 0) $text = "'I'm stuck in this horrible gold bar!'";
+    else $text = "'Argh! Get me out of here!'";
+}
+~objbox(mm_enchanted_gold_bar, "The enchanted gold bar says:|@dbl@<$text>", 250, 0, 0);
 
 [oplocu,mm_pyre]
 if(last_useitem = mm_enchanted_gold_bar) {
@@ -1028,9 +1090,11 @@ mes("You put some string on your amulet. It makes a slight 'Ook' sound.");
 
 [oploc1,mm_stairs_base]
 p_teleport(movecoord(coord, 0, 1, 4));
+mes("You climb up the stairs.");
 
 [oploc1,mm_stairs_top]
 p_teleport(movecoord(coord, 0, -1, -4));
+mes("You climb down the stairs.");
 
 [oploc1,mm_bananatreeempty]
 mes("There are no bananas left on the tree.");
@@ -1104,7 +1168,7 @@ if_openoverlay(null);
 %mm_main = ^mm_complete;
 session_log(^log_adventure, "Quest complete: Monkey Madness");
 queue(mm_complete_dialogue, 0, 0);
-~send_quest_complete(questlist:mm, mm_monkey_in_backpack, 250, ^mm_questpoints, "You have completed the\\nMonkey Madness Quest!");
+~send_quest_complete(questlist:mm, mm_monkey_in_backpack, 250, ^mm_questpoints, "You have completed the\\n'Monkey Madness' Quest!");
 
 [proc,fade_out]
 if_setanim(castlewars_shopside:com_0, null);

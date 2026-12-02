@@ -26,7 +26,7 @@ if (~npc_check_notcombat_self = false) {
 }
 
 def_int $attack_roll = ~npc_ranged_attack_roll;
-def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+def_int $defence_roll = ~pvm_defence_roll(npc_param(damagetype));
 def_int $maxhit = ~npc_ranged_maxhit;
 
 npc_anim(npc_param(attack_anim), 0);
@@ -67,7 +67,7 @@ switch_namedobj ($ammo) {
     case adamant_arrow : $roll = 8;
 }
 if (random(100) < $roll) {
-    world_delay(calc($delay / 30 - 2));
+    world_delay(calc($delay / 30)); // todo: check delay length
     if (map_blocked(coord) = true) {
         return;
     }

@@ -143,10 +143,12 @@ def_int $count = ~castlewars_saradomin_count;
 // no mes
 
 [proc,castlewars_saradomin_cap]
+%castlewars_caps = add(%castlewars_caps, 1);
 def_int $sara = max(getbit_range(%castlewars_saradomin_bits, ^castlewars_score_startbit, ^castlewars_score_endbit), 0);
 %castlewars_saradomin_bits = setbit_range_toint(%castlewars_saradomin_bits, add($sara, 1), ^castlewars_score_startbit, ^castlewars_score_endbit);
 
 [proc,castlewars_zamorak_cap]
+%castlewars_caps = add(%castlewars_caps, 1);
 def_int $zammy = max(getbit_range(%castlewars_zamorak_bits, ^castlewars_score_startbit, ^castlewars_score_endbit), 0);
 %castlewars_zamorak_bits = setbit_range_toint(%castlewars_zamorak_bits, add($zammy, 1), ^castlewars_score_startbit, ^castlewars_score_endbit);
 
@@ -175,7 +177,7 @@ return(max(getbit_range(%castlewars_saradomin_bits2, ^castlewars_wins_startbit, 
 return(max(getbit_range(%castlewars_zamorak_bits2, ^castlewars_wins_startbit, ^castlewars_wins_endbit), 0));
 
 [proc,castlewars_can_enter]()(boolean)
-if (inv_getobj(worn, ^wearpos_back) ! null | inv_getobj(worn, ^wearpos_head) ! null) {
+if (inv_getobj(worn, ^wearpos_back) ! null | inv_getobj(worn, ^wearpos_hat) ! null) {
     mes("You can't wear hats, capes, or helms in the arena."); // https://youtu.be/c0HABEQe41s?t=38
     return(false);
 }
@@ -193,7 +195,7 @@ if (~in_castlewars_waitingroom(coord) = true) {
 }
 if (%castlewars_team = ^castlewars_team_saradomin) {
     if_openoverlay(castlewars_status_overlay_saradomin);
-} else {
+} else if (%castlewars_team = ^castlewars_team_zamorak) {
     if_openoverlay(castlewars_status_overlay_zamorak);
 }
 set_player_op("Attack", 2, ^true);
@@ -209,7 +211,9 @@ set_player_op(null, 5, ^false);
 //     ~castlewars_del_items;
 // }
 
-[mapzone,0_37_148] ~castlewars_mapzone;
+[mapzone,0_37_148]
+~castlewars_mapzone;
+@music_playbyregion(coord);
 
 [mapzoneexit,0_37_48] ~castlewars_mapzoneexit;
 [mapzoneexit,0_37_148] ~castlewars_mapzoneexit;
@@ -221,7 +225,8 @@ if (%castlewars_team = ^castlewars_team_saradomin) {
     ~castlewars_decrement_zamorak_count;
 }
 if (~castlewars_has_flag = true) {
-    ~castlewars_flag_drop(worn, ~castlewars_flag(%castlewars_team));
+    ~castlewars_flag_drop(worn, castlewars_saradomin_banner);
+    ~castlewars_flag_drop(worn, castlewars_zamorak_banner);
 }
 %castlewars_clock = ~castlewars_end_clock;
 
@@ -262,6 +267,7 @@ if (~in_castlewars_waitingroom(coord) = true) {
 if (inzone(0_37_148_0_0, 0_37_148_63_63, $coord) = true) {
     return(true);
 }
+return(false);
 
 [proc,in_castlewars_waitingroom](coord $coord)(boolean)
 if (inzone(0_37_148_0_0, 0_37_148_25_25, $coord) = true | inzone(0_37_148_40_40, 0_37_148_63_63, $coord) = true) {
@@ -272,7 +278,10 @@ return(false);
 [proc,castlewars_waitingroom_saradomin_count]()(int) return (map_playercount(0_37_148_0_0, 0_37_148_25_25));
 [proc,castlewars_waitingroom_zamorak_count]()(int) return (map_playercount(0_37_148_40_40, 0_37_148_63_63));
 
-// [proc,in_castlewars_spawnroom]
+[proc,in_castlewars_spawnroom](coord $coord)(boolean)
+if (%castlewars_team = ^castlewars_team_saradomin) return(inzone(1_37_48_55_0, 1_37_48_63_8, $coord));
+if (%castlewars_team = ^castlewars_team_zamorak) return(inzone(1_37_48_0_55, 1_37_48_8_63, $coord));
+return(false);
 
 [proc,castlewars_del_items]
 ~inv_delenum(inv, castlewars_tools);

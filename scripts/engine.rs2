@@ -507,6 +507,8 @@
 [command,wealth_event](int $eventType, string $name, int $count, int $value)
 // info: Toggle the player's run-mode
 [command,p_run](int $state)
+// info: Temporarily set player to run for 1 tick
+[command,p_temprun]
 // info: Check player's membership status
 [command,playermember]()(int)
 // info: set an option for a player
@@ -1016,6 +1018,10 @@
 [command,atan2_deg](int $x, int $y)(int)
 // info: Get the absolute value of a number
 [command,abs](int $num)(int)
+// info: Get number of minutes elapsed since Unix epoch (Jan 1, 1970)
+[command,date_minutes]()(int)
+// info: Get 'runeday': number of days since membership started (Feb 27, 2002)
+[command,date_runeday]()(int)
 
 // DB ops (7500-7599)
 [command,db_find_with_count](dbrow $row, type $key)(int)

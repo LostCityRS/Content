@@ -84,6 +84,14 @@ if (~in_duel_arena(coord) = true) {
     }
     return(true); // important!! Duel arena doesnt have normal pvp rules
 }
+if (~in_castlewars_game(coord) = true) {
+    if (%castlewars_team = .%castlewars_team) {
+        if (%castlewars_team = ^castlewars_team_saradomin) mes("Saradomin won't let you attack your allies!");
+        else mes("Zamorak wants you to kill your enemies!");
+        return(false);
+    }
+    return(true);
+}
 if (~pvp_level_check = false) {
     return(false);
 }
@@ -125,8 +133,8 @@ if (map_multiway(.coord) = false) {
 return(true);
 
 [proc,pvp_hit_roll](int $damagetype)(boolean)
-def_int $attack_roll = ~player_attack_roll_specific($damagetype);
-def_int $defence_roll = ~.player_defence_roll_specific($damagetype);
+def_int $attack_roll = ~pvp_attack_roll($damagetype);
+def_int $defence_roll = ~.pvp_defence_roll($damagetype);
 //mes("Clock: <tostring(map_clock)>, Player A: <tostring($attack_roll)>, NPC D: <tostring($defence_roll)>, Player Max: <tostring(%com_maxhit)>");
 //mes("Attack roll: <tostring($attack_roll)>, Defence roll: <tostring($defence_roll)>");
 if (randominc($attack_roll) > randominc($defence_roll)) {
