@@ -28,9 +28,6 @@ npc_settimer(0); // npc_cleartimer?
 
 
 [proc,npc_poison_start](int $severity)
-if (npc_param(poison_immune) = ^true) {
-    return;
-}
 if (~npc_is_attackable() = false) {
     return;
 }
