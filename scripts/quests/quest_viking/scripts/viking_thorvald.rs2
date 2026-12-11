@@ -267,7 +267,7 @@ if(finduid(%npc_aggressive_player) = true) {
     queue*(defeat_viking_enemy3, 0)(npc_uid);
     if(p_finduid(uid) = true) p_delay(0);
     // after delay, not in the queue
-    longqueue(viking_fail_notify, 2000, ^accelerate, ^discard);
+    longqueue(viking_fail_notify, 2000, 0, ^discard);
 }
 
 [ai_queue3,viking_enemy4]
