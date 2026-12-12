@@ -98,7 +98,7 @@ if (inv_total(inv, coins) < $cost & $total_hides > $hides_to_be_tanned) {
 
 [label,tan_dragonhide]
 if (map_members = ^false) {
-    mes("You need to be on a members' server to do that."); // guess
+    mes("You need to be on a members' server to do that."); // osrs
     return;
 }
 def_int $total_dragon_hides = calc(inv_total(inv, dragonhide_green) + inv_total(inv, dragonhide_blue) + inv_total(inv, dragonhide_red) + inv_total(inv, dragonhide_black));

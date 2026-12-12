@@ -331,6 +331,10 @@
 [command,midi_jingle](midi $jingle)
 // info: Play a jingle for the secondary player (advancing levels, completing quests, ...)
 [command,.midi_jingle](midi $jingle)
+// info: Change the active_player type of minimap displayed
+[command,minimap_toggle](int $type)
+// info: Change the secondary active_player type of minimap displayed
+[command,.minimap_toggle](int $type)
 // info: Show the hint arrow at $coord
 [command,hint_coord](int $offset, coord $coord, int $height)
 // info: Start a softtimer on the active_player
@@ -473,6 +477,10 @@
 [command,lowmem]()(boolean)
 // info: Set the player's identity kit
 [command,setidkit](idkit $kit, int $color)
+// info: Set the player's skill level for games room
+[command,set_skill_level](int $level)
+// info: Set the player's skill level for games room
+[command,.set_skill_level](int $level)
 // info: Set the active_player to the hero that's done the most damage to the current active_player
 [command,findhero]()(boolean)
 // info: Set the secondary active_player to the hero that's done the most damage to the current secondary active_player
@@ -481,8 +489,8 @@
 [command,both_heropoints](int $damage)
 // info: Set the player's gender
 [command,setgender](int $gender)
-// info: Set the player's skin
-[command,setskincolour](int $skin_colour)
+// info: Set the player's identity kit color based on slot
+[command,setidkcolour](int $slot, int $colour)
 // info: Requires protected access - allow or deny animations to be played
 [command,p_animprotect](int $toggle)
 // info: Requires protected access - allow or deny animations to be played on the secondary pointer
@@ -499,10 +507,14 @@
 [command,wealth_event](int $eventType, string $name, int $count, int $value)
 // info: Toggle the player's run-mode
 [command,p_run](int $state)
+// info: Temporarily set player to run for 1 tick
+[command,p_temprun]
 // info: Check player's membership status
 [command,playermember]()(int)
 // info: set an option for a player
 [command,set_player_op](string $text, int $index, int $primary)
+// info: transform a player into an npc
+[command,p_transmogrify](npc $npc)
 
 // Npc ops (2500-2999)
 // info: Get access to the npc if they are in the world
@@ -651,6 +663,10 @@
 [command,.npc_hasop](int $op)(boolean)
 // info: check if the npc's target is within the npc's maxrange
 [command,npc_inrange]()(boolean)
+// info: Get the current npc's destination
+[command,npc_destination]()(coord)
+// info: Get the secondary npc's destination
+[command,.npc_destination]()(coord)
 
 // Loc ops (3000-3499)
 // info: Spawn a loc at $coord
@@ -1002,6 +1018,10 @@
 [command,atan2_deg](int $x, int $y)(int)
 // info: Get the absolute value of a number
 [command,abs](int $num)(int)
+// info: Get number of minutes elapsed since Unix epoch (Jan 1, 1970)
+[command,date_minutes]()(int)
+// info: Get 'runeday': number of days since membership started (Feb 27, 2002)
+[command,date_runeday]()(int)
 
 // DB ops (7500-7599)
 [command,db_find_with_count](dbrow $row, type $key)(int)
@@ -1038,7 +1058,6 @@
 // [command,controller_findexact](regioncoord $coord, int $type)(boolean)
 // [command,region_getcoord](int $int1, int $int2, int $int3)(regioncoord)
 // [command,sound_area](coord $coord, int $int1, synth $sound, int $int2, int $int3)
-// [command,p_transmogrify](npc $npc)
 // [command,if_setevents](component $component, int $int1, int $int2, boolean $boolean1, int $int3, int $int4, int $int5, boolean $boolean2, boolean $boolean3)
 // [command,runclientscript](string $string)
 // [command,obj_getvar]

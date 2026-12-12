@@ -80,7 +80,7 @@ if ($cooking_source = cooking_oven) {
         $low = $low_range;
         $high = $high_range;
     }
-    $anim = human_potterywheel;
+    $anim = human_cooking;
     if (string_length($cookmessage) < 1 & compare($cookmessage, "0") ! 0) {
         $cookmessage = "You put the <lowercase(oc_name($cooked_item))> on the stove.";
     }
@@ -118,7 +118,7 @@ def_int $experience = db_getfield($data,cooking_generic:experience,0);
 [label,cook_item](boolean $passes_roll, seq $anim, string $cookmessage, string $succesmessage, string $burnmessage, obj $uncooked_item, namedobj $cooked_item, namedobj $burnt_item, namedobj $additional_item, int $experience)
 mes($cookmessage);
 anim($anim, 0);
-sound_synth(fry, 0, 0);
+sound_synth(fry, 1, 0);
 switch_obj($uncooked_item) {
     case half_baked_batta : $cooked_item = ~gnome_batta;
     case half_baked_bowl : $cooked_item = ~gnome_bowl;

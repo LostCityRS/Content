@@ -159,7 +159,12 @@ if (p_finduid(uid) = true) {
                 case 50 : queue(waterfall_quest_complete, 0, 0);
                 case 51 : queue(ball_quest_complete, 0, 0);
                 case 52 : queue(elemental_workshop_quest_complete, 0, 0);
-                case 53 : queue(priestperil_complete, 0, 0);
+                case 53 : queue(druidspirit_quest_complete, 0, 0);
+                case 54 :
+                    queue(priestperil_complete, 0, 0);
+                    %priestperil = ^priestperil_access_holy_barrier;
+                case 55 : queue(death_quest_complete, 0, 0);
+                case 56 : queue(troll_quest_complete, 0, 0);
                 case default : mes("Quest not found.");
             }
         } else if ($choice3 = 1) {
@@ -265,11 +270,23 @@ if (p_finduid(uid) = true) {
                     %itwatchtower = 0;
                     %itwatchtower_bits = 0;
                 case 50 :
-                    %waterfall_golrie_and_puzzle = 0;
+                    %pillar_waterfall_quest = 0;
                     %waterfall_quest = 0;
                 case 51 : %ballquest = 0;
                 case 52 : %elemental_workshop_bits = 0;
-                case 53 : %priestperil = 0;
+                case 53 :
+                    %druidspirit = 0;
+                    %druidspirit_bits = null;
+                case 54 :
+                    %priestperil = 0;
+                    %priestperilvar = null;
+                case 55 :
+                    %death_equiproom = 0;
+                    %death_map = 0;
+                    %death_bits = null;
+                case 56 :
+                    %troll_quest = 0;
+                    %troll_varbit = null;
                 case default : mes("Quest not found.");
             }
             ~update_questlist;
@@ -373,7 +390,11 @@ if ($arrav_choice = 0) {
     %blackarmgang = 0;
 }
 queue(elemental_workshop_quest_complete, 0, 0);
+queue(druidspirit_quest_complete, 0, 0);
 queue(priestperil_complete, 0, 0);
+%priestperil = ^priestperil_access_holy_barrier;
+queue(death_quest_complete, 0, 0);
+queue(troll_quest_complete, 0, 0);
 
 ~update_questlist;
 mes("All quests have been completed.");
@@ -464,11 +485,36 @@ return;
 %ibanmulti = 0;
 %itwatchtower = 0;
 %itwatchtower_bits = 0;
-%waterfall_golrie_and_puzzle = 0;
+%pillar_waterfall_quest = 0;
 %waterfall_quest = 0;
 %ballquest = 0;
 %elemental_workshop_bits = 0;
 %priestperil = 0;
+%priestperilvar = null;
+%druidspirit = 0;
+%druidspirit_bits = null;
+%death_equiproom = 0;
+%death_map = 0;
+%death_bits = null;
+%troll_quest = 0;
+%troll_varbit = null;
 ~update_questlist;
 mes("All quests have been reset.");
 return;
+
+//temple of ikov
+[debugproc,iku]
+if (p_finduid(uid) = false) { return; }
+%ikov = calc(%ikov + 10);
+~send_quest_progress(questlist:ikov, %ikov, ^ikov_completed_armadyl);
+mes("Ikov stage increased to <tostring(%ikov)>");
+
+[debugproc,ikd]
+if (p_finduid(uid) = false) { return; }
+%ikov = calc(%ikov - 10);
+~send_quest_progress(questlist:ikov, %ikov, ^ikov_completed_armadyl);
+mes("Ikov stage decreased to <tostring(%ikov)>");
+
+//elemental workshop
+[debugproc,tew]
+queue(elemental_workshop_quest_complete, 0, 0);

@@ -52,7 +52,7 @@ if (afk_event = ^true) {
     return;
 }
 anim(human_furnace, 0);
-sound_synth(furnace, 0, 0);
+sound_synth(furnace, 1, 0);
 mes(struct_param($struct, processmessage));
 
 p_delay(3);

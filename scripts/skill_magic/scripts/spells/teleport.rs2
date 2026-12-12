@@ -28,7 +28,7 @@ if (p_finduid(uid) = true) {
     }
     // https://www.reddit.com/r/2007scape/comments/b4vdki/watchtower_teleport_not_working_despite/, https://runescape.salmoneus.net/forums/topic/212538-cant-do-ardougne-tele-why-is-it-so/
     if(($spell = ^ardougne_teleport & %elenaquest < ^elena_complete_read_scroll) | ($spell = ^watchtower_teleport & %itwatchtower < ^itwatchtower_complete_read_scroll)) {
-        mes("You havn't learnt how to cast this spell yet.");
+        mes("You haven't learnt how to cast this spell yet.");
         return;
     }
     if (~pre_tele_checks(coord) = false) {
@@ -50,7 +50,7 @@ if (p_finduid(uid) = true) {
 if_close;
 p_stopaction;
 ~tele_checks;
-sound_synth(teleport_all, 0, 0);
+sound_synth(teleport_all, 1, 0);
 anim(human_castteleport, 0);
 spotanim_pl(teleport_casting, 92, 0);
 p_delay(2);
@@ -64,12 +64,16 @@ p_telejump($coord);
 cam_reset;
 anim(null, 0);
 // todo: ensure this proc is used for other teleports too
+~post_tele_checks;
+
+[proc,post_tele_checks]
+~reset_haunted_levers;
 def_int $rum = inv_total(inv, karamja_rum);
 if ($rum > 0) {
     inv_del(inv, karamja_rum, $rum);
     mes("Your Karamjan rum gets broken and spilled.");
 }
-if(inv_total(inv, plaguesample) > 0) {
+if(inv_total(inv, plaguesample) > 0) { // Biohazard plague sample
     inv_del(inv, plaguesample, ^max_32bit_int);
     mes("The plague sample is too delicate...it disintegrates in the crossing.");
 }
@@ -77,7 +81,7 @@ if(inv_total(inv, plaguesample) > 0) {
 [proc,tele_checks]()
 if(inv_total(inv, thanainabarrel) > 0) {
     inv_del(inv, thanainabarrel, ^max_32bit_int);
-    mes("Your drop 'Ana in a barrel' before you teleport.");
+    mes("You drop 'Ana in a barrel' before you teleport.");
 }
 
 [proc,pre_tele_checks](coord $coord)(boolean)

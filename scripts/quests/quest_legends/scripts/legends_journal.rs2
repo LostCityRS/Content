@@ -242,7 +242,7 @@ if(%legendsquest >= ^legends_enter_lower_dungeon) {
     if(inv_total(inv, bravery_pot) > 0) {
         $text = append($text, "|@str@Gujuo said the sacred water source is in the Viyeldi caves.");
         $text = append($text, "|@str@I have made a bravery potion in order to enter the caves.");
-        $text = append($text, "|@dbl@I need to find the @dre@Viyeldi @dbl@caves and the source of the @dre@sacred water@dbl@.");
+        $text = append($text, "|@dbl@I need to find the @dre@Viyeldi@dbl@ caves and the source of the @dre@sacred water@dbl@.");
     } else {
         if(inv_total(inv, snake_weed) > 0 & inv_total(inv, ardrigal) > 0) {
             $text = append($text, "|@dbl@I need to make the @dre@bravery potion@dbl@ using @dbl@the @dre@Snake weed @dbl@and @dre@Ardrigal @dbl@I have.");

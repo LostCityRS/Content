@@ -128,7 +128,12 @@ npc_queue(2, $damage, divide($duration, 30)); // ai_queue2 takes uncapped damage
 // "I would add in that if you take it to the King Black Dragon it explodes and cannot be used."
 // https://youtu.be/-wgfwyeRSmA?t=117
 
-if (npc_type = king_dragon) {
+// KQ:
+// https://web.archive.org/web/20061026033854/http://www.global-rs.com/database/monsters/viewmonster.php?id=4
+// "Do not attempt to kill it with a cannon, it will be destroyed!"
+// https://www.youtube.com/watch?v=pwmUi-69JjA
+
+if (npc_type = king_dragon | npc_type = kalphite_queen | npc_type = kalphite_flyingqueen) {
     // guessing 1/4 chance
     if (random(4) = 0) {
         ~destroy_cannon;

@@ -52,8 +52,9 @@ if(%junglepotion >= ^junglepotion_complete) {
             ~chatnpc("<p,neutral>This is an ancient artefact!");
             ~mesbox("Trufitus looks at the item in awe.");
             ~chatnpc("<p,neutral>I can certainly try! Hmm, incredible, it seems very ancient and mentions something about Zadimus and Ah Za Rhoon. It says, 'Here lies the traitor Zadimus, let his spirit be forever tormented'.");
-            if(testbit(%zq_map_mechanisms, ^zq_deciphered_plaque) = ^false) %zq_map_mechanisms = setbit(%zq_map_mechanisms, ^zq_deciphered_plaque); // todo: is this set here or before?
             ~mesbox("Trufitus hands the Stone Plaque back.");
+            ~chatnpc("<p,neutral>If you have found anything else that you need help with, please just let me know.");
+            if(testbit(%zq_map_mechanisms, ^zq_deciphered_plaque) = ^false) %zq_map_mechanisms = setbit(%zq_map_mechanisms, ^zq_deciphered_plaque);
         case zqcrystal :
             if(%zombiequeen >= ^zombiequeen_complete) @trufitus_postquest_item;
             ~mesbox("You show Trufitus the Locating Crystal.");
@@ -417,7 +418,7 @@ switch_namedobj($herb) {
 queue(junglepotion_quest_complete, 0, 0);
 
 [label,trufitus_greatest_respects]
-// this dialogue repeats until talking to Timfraku (sept 2004+), in RSC it will go to trifitus_post_quest
+// this dialogue repeats until talking to Timfraku (sept 2004+, Tai Bwo Wannai Trio quest), in RSC it will go to trifitus_post_quest
 ~chatnpc("<p,neutral>My greatest respects Bwana,|I have communed with my gods and the future");
 ~chatnpc("<p,neutral>looks good for my people.|We are happy now that the gods are not angry with us.");
 ~chatnpc("<p,neutral>With some blessings we will be safe here.");

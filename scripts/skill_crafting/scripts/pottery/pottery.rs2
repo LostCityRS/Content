@@ -60,7 +60,7 @@ if (stat(crafting) < $level) {
     ~objbox($item, "You need a Crafting level of <tostring($level)> to make a <$name>.", 250, 0, divide(^objbox_height, 2));
     return;
 }
-sound_synth(pottery, 0, 0);
+sound_synth(pottery, 1, 0);
 anim(human_potterywheel, 0);
 p_delay(2);
 inv_del(inv, softclay, 1);
@@ -69,11 +69,13 @@ stat_advance(crafting, struct_param($struct, processexp));
 mes("You make the clay into a <substring($name, 8, string_length($name))>.");
 
 // No level req for some reason (does have a success chance though)
+// firing through oplocu continues to work this way, even on OSRS release
+// https://youtu.be/WGbO-Xwk8b8?si=WZmf_PFFznYtgq1O&t=191, this vid shows it very evidently
 [label,fire_pottery](int $last)
 def_obj $last_obj = inv_getobj(inv, $last);
 def_struct $struct = oc_param($last_obj, crafting_pottery_struct);
 mes("You put the <oc_name(struct_param($struct, product))> in the oven.");
-sound_synth(furnace, 0, 0);
+sound_synth(furnace, 1, 0);
 anim(human_furnace, 0);
 
 p_delay(2);
