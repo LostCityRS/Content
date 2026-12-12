@@ -42,7 +42,6 @@ switch_int(oc_param(last_useitem, gnome_cooking_type)) {
     case ^gnome_bowl, ^gnome_batta, ^gnome_crunchies : @finish_gnome_food(last_useitem, last_item);
 }
 switch_obj (last_useitem) {
-    case cake : @make_chocolate_cake(last_slot);
     case bucket_milk : @make_chocolate_milk(last_slot);
     case default : ~displaymessage(^dm_default);
 }
@@ -53,9 +52,10 @@ switch_obj (last_useitem) {
     case default : ~attempt_brew_potion(last_useslot, last_slot);
 }
 
+// using chocolate dust to make cakes seem to be added with this update (18 Apr 2005): https://oldschool.runescape.wiki/w/Update:Desert_Treasure
 [opheldu,cake]
 switch_obj (last_useitem) {
-    case chocolate_bar, chocolate_dust : @make_chocolate_cake(last_useslot);
+    case chocolate_bar : @make_chocolate_cake(last_useslot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -123,7 +123,7 @@ inv_del(inv, cake, 1);
 inv_add(inv, chocolate_cake, 1);
 // doesnt give xp https://web.archive.org/web/20040905213850/http://www.runehq.com/CookingSkillGuide.php
 // https://classic.runescape.wiki/w/Chocolate_Cake
-//stat_advance(cooking, 300);
+stat_advance(cooking, 300);
 // display message
 mes("You make a chocolate cake.");
 

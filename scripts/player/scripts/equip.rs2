@@ -34,14 +34,12 @@ if (p_finduid(uid) = true) {
         return;
     }
     // todo: this needs a better home...
-    if (%tutorial < ^tutorial_complete) {
-     if (%tutorial = ^newbie_combat_instructor_unequipping_items) {
-            def_obj $shield = inv_getobj(worn, ^wearpos_lhand);
+    if (~in_tutorial_island(coord) = true & %tutorial = ^newbie_combat_instructor_unequipping_items) {
+        def_obj $shield = inv_getobj(worn, ^wearpos_lhand);
 
-            if ($previous = bronze_sword & $shield = wooden_shield) {
-                %tutorial = ^newbie_combat_instructor_open_combat_interface;
-                ~set_tutorial_progress;
-            }
+        if ($previous = bronze_sword & $shield = wooden_shield) {
+            %tutorial = ^newbie_combat_instructor_open_combat_interface;
+            ~set_tutorial_progress;
         }
     }
 
@@ -345,6 +343,7 @@ if (~unequip_conflicts_space($equip_obj) = false) { // check if enough space
 }
 
 inv_movetoslot(inv, worn, $inv_slot, $worn_slot); // equip item! this performs a swap
+
 if (inv_getobj(inv, $inv_slot) ! null) {
     // presumably, they added this as an easy way for stackable objs to stack in the inv (instead of directly swapping)
     // seems like in late 2006 they removed this line of code and it produced this bug: https://youtu.be/EYXp7GMFWEw, https://youtu.be/DwzDt3yw6k4
@@ -404,10 +403,17 @@ if(inv_total(worn, ikov_bootsoflightness) > 0 & map_members = ^true) { // conver
     inv_setslot(worn, ^wearpos_feet, ikov_bootsoflightness, 1);
 }
 
+def_int $count;
 if(inv_total(inv, ikov_bootsoflightnessworn) > 0) {
-    def_int $count = inv_total(inv, ikov_bootsoflightnessworn); // shouldnt ever be above 1?
+    $count = inv_total(inv, ikov_bootsoflightnessworn); // shouldnt ever be above 1?
     inv_del(inv, ikov_bootsoflightnessworn, $count); // should use inv_changeslot probably
     inv_add(inv, ikov_bootsoflightness, $count);
+}
+
+if(inv_total(bank, ikov_bootsoflightnessworn) > 0) {
+    $count = inv_total(bank, ikov_bootsoflightnessworn);
+    inv_del(bank, ikov_bootsoflightnessworn, $count);
+    inv_add(bank, ikov_bootsoflightness, $count);
 }
 
 // checks if two weapons have the same wearpos

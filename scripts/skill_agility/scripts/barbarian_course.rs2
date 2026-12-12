@@ -41,7 +41,7 @@ if(stat_random(agility, 180, 260) = false) {
     facesquare(movecoord(coord, 0, 0, -2));
     p_delay(0);
     mes("Something in the water bites you!");
-    sound_synth(watersplash, 0, 0);
+    sound_synth(watersplash, 1, 0);
     p_exactmove(movecoord(coord, -1, 0, 0), movecoord(coord, 0, 0, -1), 0, 5, ^exact_south);
     spotanim_map(watersplash, movecoord(coord, 0, 0, -1), 0, 3);
     ~set_readywalkturn_bas(human_swim_ready, human_swim_ready, human_swim);
@@ -68,7 +68,7 @@ mes("You climb the netting...");
 ~agility_climb_up(75, movecoord(loc_coord, -1, 1, 1));
 ~update_barbarian_varp(3);
 
-[oploc1,barbarian_ledge]
+[oploc1,balancing_ledge1]
 p_delay(0);
 mes("You put your foot on the ledge and try to edge across...");
 anim(human_into_sidestepl, 0);
@@ -94,13 +94,14 @@ p_delay(0);
 stat_advance(agility, 200);
 ~update_barbarian_varp(4);
 
-[oploc1,castlecrumbly1] @climb_barbarian_crumblingwall;
-
-[label,climb_barbarian_crumblingwall]
+[oploc1,castlecrumbly1]
 if(coordx(coord) > coordx(loc_coord)) {
     mes("You cannot climb that from this side.");
     return;
 }
+@climb_barbarian_crumblingwall;
+
+[label,climb_barbarian_crumblingwall]
 mes("You climb the low wall...");
 def_coord $start = movecoord(loc_coord, -1, 0, 0);
 ~forcewalk2($start);

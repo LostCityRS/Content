@@ -19,7 +19,7 @@ def_int $is_empty = loc_param(mining_rock_empty);
 if ($is_empty = ^true) {
     anim(null, 0);
     mes("There is no ore currently available in this rock.");
-    sound_synth(prospect, 0, 0);
+    sound_synth(prospect, 1, 0);
     return;
 }
 db_find(mining_table:rock, loc_type);
@@ -36,7 +36,7 @@ if (inv_freespace(inv) < 1) {
 def_int $levelreq = db_getfield($data, mining_table:rock_level, 0);
 if (stat(mining) < $levelreq) {
     anim(null, 0);
-    ~mesbox("You need a mining level of <tostring($levelreq)> to mine this rock.");
+    ~mesbox("You need a Mining level of <tostring($levelreq)> to mine this rock."); // https://www.youtube.com/watch?v=0U6sd3J_Ngo&t=64s
     return;
 }
 // Macro events
@@ -79,7 +79,7 @@ if (inv_freespace(inv) < 1) {
 def_int $levelreq = db_getfield($data, mining_table:rock_level, 0);
 if (stat(mining) < $levelreq) {
     anim(null, 0);
-    ~mesbox("You need a mining level of <tostring($levelreq)> to mine this rock.");
+    ~mesbox("You need a Mining level of <tostring($levelreq)> to mine this rock."); // https://www.youtube.com/watch?v=0U6sd3J_Ngo&t=64s
     return;
 }
 def_obj $pickaxe = ~pickaxe_checker;
@@ -91,7 +91,7 @@ if ($pickaxe = null) {
 def_int $mining_rate = oc_param($pickaxe, mining_rate);
 
 // sounds and skill anim is based off https://youtu.be/ix4_VVi9Xm4
-sound_synth(mine_quick, 0, 0);
+sound_synth(mine_quick, 1, 0);
 
 // if roll is due
 if (%action_delay < map_clock) {
@@ -128,7 +128,7 @@ if (random($chance) = ^true) {
     def_int $respawn = ~scale_by_playercount(db_getfield($data, mining_table:rock_respawnrate, 0));
     // Temp note: dur does not need updated
     loc_change(loc_param(next_loc_stage_mining), $respawn);
-    sound_synth(sound_230, 0, 0); // Sudden says its sound_230
+    sound_synth(mine, 1, 0); // Sudden says its mine
     anim(null, 0);
     // The 'perfect' gold rocks in Family Crest are the same ID as regular gold rocks, so check to 
     // give out the right ore if we're in that location. Only gold rocks are in this room.
@@ -171,7 +171,7 @@ if (random($chance) = ^true) {
     def_int $respawn = ~scale_by_playercount(db_getfield($data, mining_table:rock_respawnrate, 0));
     // Temp note: dur does not need updated
     loc_change(loc_param(next_loc_stage_mining), $respawn);
-    sound_synth(sound_230, 0, 0); // Sudden says its sound_230
+    sound_synth(mine, 1, 0); // Sudden says its mine
     anim(null, 0);
     inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
     stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
@@ -217,7 +217,7 @@ if (stat_random(mining, $low, $high) = true) {
     // Temp note: dur does not need updated
     loc_change(loc_param(next_loc_stage_mining), $respawn);
     // stop mining, give ore and xp.
-    sound_synth(found_gem, 0, 0);
+    sound_synth(found_gem, 1, 0);
     anim(null, 0);
     def_namedobj $gem;
     def_int $count;

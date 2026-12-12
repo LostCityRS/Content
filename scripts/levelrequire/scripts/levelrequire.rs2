@@ -140,14 +140,12 @@ return(true);
 [proc,levelrequire_zanaris_quest]()(boolean)
 if (%zanaris < ^zanaris_complete) {
     mes("You have not earned the right to wear this yet.");
-    mes("You need to complete the Lost City of Zanaris Quest."); // todo confirm for 2004
+    mes("You need to complete the Lost City Of Zanaris Quest."); // todo confirm for 2004
     return(false);
 }
 return(true);
 
 [label,levelrequire_iban_staff](int $slot)
-// https://oldschool.runescape.wiki/w/Update:Various_tweaks_to_the_game
-// > Fixed a bug which meant the Iban-staff could be wielded at level 49, despite stating a requirement of 50.
 // https://youtu.be/FKFdDdH5rlE?si=rTj214wpX9RKHiMy&t=188
 if (stat(magic) < 50) {
     mes("You are not a high enough level to use this item,");

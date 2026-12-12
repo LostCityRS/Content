@@ -23,12 +23,12 @@ if (p_finduid(uid) = true) {
         return;
     }
     if($spell = ^watchtower_teleport & %itwatchtower < ^itwatchtower_complete) {
-        mes("You must have completed Watch Tower to use this spell.");
+        mes("You need to have completed the Watchtower Quest to use this spell."); // https://i.imgur.com/FelStNH.png (2006)
         return;
     }
     // https://www.reddit.com/r/2007scape/comments/b4vdki/watchtower_teleport_not_working_despite/, https://runescape.salmoneus.net/forums/topic/212538-cant-do-ardougne-tele-why-is-it-so/
     if(($spell = ^ardougne_teleport & %elenaquest < ^elena_complete_read_scroll) | ($spell = ^watchtower_teleport & %itwatchtower < ^itwatchtower_complete_read_scroll)) {
-        mes("You havn't learnt how to cast this spell yet.");
+        mes("You haven't learnt how to cast this spell yet.");
         return;
     }
     if (~pre_tele_checks(coord) = false) {
@@ -49,7 +49,8 @@ if (p_finduid(uid) = true) {
 [proc,player_teleport_normal](coord $coord)
 if_close;
 p_stopaction;
-sound_synth(teleport_all, 0, 0);
+~tele_checks;
+sound_synth(teleport_all, 1, 0);
 anim(human_castteleport, 0);
 spotanim_pl(teleport_casting, 92, 0);
 p_delay(2);
@@ -62,20 +63,29 @@ if (stat(hitpoints) = 0) {
 p_telejump($coord);
 anim(null, 0);
 // todo: ensure this proc is used for other teleports too
+~post_tele_checks;
+
+[proc,post_tele_checks]
+~reset_haunted_levers;
 def_int $rum = inv_total(inv, karamja_rum);
 if ($rum > 0) {
     inv_del(inv, karamja_rum, $rum);
     mes("Your Karamjan rum gets broken and spilled.");
 }
-if(inv_total(inv, plaguesample) > 0) {
+if(inv_total(inv, plaguesample) > 0) { // Biohazard plague sample
     inv_del(inv, plaguesample, ^max_32bit_int);
     mes("The plague sample is too delicate...it disintegrates in the crossing.");
-    return;
+}
+
+[proc,tele_checks]()
+if(inv_total(inv, thanainabarrel) > 0) {
+    inv_del(inv, thanainabarrel, ^max_32bit_int);
+    mes("You drop 'Ana in a barrel' before you teleport.");
 }
 
 [proc,pre_tele_checks](coord $coord)(boolean)
-if(inv_total(inv, thanainabarrel) > 0) {
-    ~chatnpc_specific("Ana (in a Barrel)", anabarrel, "<p,idle>@dbl@-- You can't teleport while holding the barrel, it's just @dbl@too difficult to concentrate. --");
+if (~in_tutorial_island(coord) = true) {
+    ~mesbox("You cannot teleport from Tutorial Island!"); // https://youtu.be/tt38tH6X30E?t=64
     return(false);
 }
 if (~inzone_coord_pair_table(trawler_wreck_zones, $coord) = true) {
@@ -90,5 +100,10 @@ if (~in_duel_arena($coord) = true) {
     mes("Coward! You can't teleport from a duel."); //RS3 message: https://archive.org/details/runelibris
     //Colored in #AB0908 in RS3, but was likely not colored in 2004
     return(false);
+}
+
+if(inv_total(inv, thanainabarrel) > 0) {
+    ~chatnpc_specific("Ana (in a Barrel)", anabarrel, "<p,idle>@dbl@-- You can't teleport while holding the barrel, it's just @dbl@too difficult to concentrate. --");
+    return (true);
 }
 return(true);

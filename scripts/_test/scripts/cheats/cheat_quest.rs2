@@ -263,7 +263,7 @@ if (p_finduid(uid) = true) {
                     %itwatchtower = 0;
                     %itwatchtower_bits = 0;
                 case 50 :
-                    %waterfall_golrie_and_puzzle = 0;
+                    %pillar_waterfall_quest = 0;
                     %waterfall_quest = 0;
                 case 51 : %ballquest = 0;
                 case default : mes("Quest not found.");
@@ -458,9 +458,22 @@ return;
 %ibanmulti = 0;
 %itwatchtower = 0;
 %itwatchtower_bits = 0;
-%waterfall_golrie_and_puzzle = 0;
+%pillar_waterfall_quest = 0;
 %waterfall_quest = 0;
 %ballquest = 0;
 ~update_questlist;
 mes("All quests have been reset.");
 return;
+
+//temple of ikov
+[debugproc,iku]
+if (p_finduid(uid) = false) { return; }
+%ikov = calc(%ikov + 10);
+~send_quest_progress(questlist:ikov, %ikov, ^ikov_completed_armadyl);
+mes("Ikov stage increased to <tostring(%ikov)>");
+
+[debugproc,ikd]
+if (p_finduid(uid) = false) { return; }
+%ikov = calc(%ikov - 10);
+~send_quest_progress(questlist:ikov, %ikov, ^ikov_completed_armadyl);
+mes("Ikov stage decreased to <tostring(%ikov)>");

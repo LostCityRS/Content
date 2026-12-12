@@ -1,4 +1,4 @@
-[oploc1,loc_1722]
+[oploc1,stairs]
 p_arrivedelay;
 // Climb up
 switch_coord (loc_coord) {
@@ -40,7 +40,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1723]
+[oploc1,stairstop]
 p_arrivedelay;
 // Climb down
 switch_coord (loc_coord) {
@@ -83,7 +83,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1728]
+[oploc1,yanillestairsdown]
 // no arrive delay on these stairs
 // Climb up
 switch_coord (loc_coord) {
@@ -91,7 +91,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1729]
+[oploc1,yanillestairsup]
 // no arrive delay on these stairs
 // Climb up
 switch_coord (loc_coord) {
@@ -99,7 +99,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1730]
+[oploc1,spookystairs]
 p_arrivedelay;
 // Climb up
 switch_coord (loc_coord) {
@@ -109,7 +109,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1731]
+[oploc1,spookystairstop]
 p_arrivedelay;
 // Climb down
 switch_coord (loc_coord) {
@@ -120,7 +120,7 @@ switch_coord (loc_coord) {
 }
 
 
-[oploc1,loc_1733]
+[oploc1,stairs_cellar]
 p_arrivedelay;
 // Climb down
 switch_coord (loc_coord) {
@@ -160,7 +160,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1737]
+[oploc1,outdoorstairs_wooden_bottom]
 p_arrivedelay;
 // Climb up
 switch_coord (loc_coord) {
@@ -174,7 +174,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1738]
+[oploc1,spiralstairs]
 // Climb up
 switch_coord (loc_coord) {
     case 0_50_50_4_7 : p_telejump(1_50_50_5_9); // Lumbridge Castle South - level 0
@@ -216,7 +216,6 @@ switch_coord (loc_coord) {
     case 0_47_50_18_48 : p_telejump(1_47_50_18_47); // Port Sarim
     case 0_51_49_48_49 : p_telejump(1_51_49_50_49); // Al Kharid General Store
     case 0_45_52_27_6 : p_telejump(1_45_52_28_8); // Dark Wizard's Tower - Ground Floor
-    case 1_45_52_27_6 : p_telejump(2_45_52_28_8); // Dark Wizard's Tower - First Floor
     case 0_45_51_51_18 : p_telejump(1_45_51_53_18); // Crafting Guild
     case 0_39_53_21_37 : p_telejump(1_39_53_22_39); // Hadley house - ground floor
     case 0_48_48_10_52 : p_telejump(1_48_48_12_52); // Tutorial island Quest Guide house - ground floor
@@ -229,7 +228,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1739]
+[oploc1,spiralstairsmiddle]
 // Option for up/down
 switch_coord (loc_coord) {
     case 1_50_50_4_7 : @stair_options(2_50_50_5_9, 0_50_50_5_9); // Lumbridge Castle South - level 1
@@ -237,6 +236,7 @@ switch_coord (loc_coord) {
     case 1_40_50_12_40 : @stair_options(2_40_50_11_41, 0_40_50_12_42); // Clock Tower - level 1
     case 1_50_54_2_41 : @stair_options(2_50_54_4_41, 0_50_54_3_40); // Varrock Palace Northwest Tower - level 1
     case 1_48_49_31_23 : @stair_options(2_48_49_32_25, 0_48_49_33_24); // Wizard Tower - level 1
+    case 1_45_52_27_6 : @stair_options(2_45_52_28_8, 0_45_52_28_8); // Dark Wizard's Tower - First Floor
     case 1_51_61_16_32 : @stair_options(2_51_61_18_32, 0_51_61_18_32); // Rogues Castle - level 1
     case 2_51_61_16_32 : @stair_options(3_51_61_17_32, 1_51_61_18_32); // Rogues Castle - level 2
     case 1_50_54_58_31 : @stair_options(2_50_54_58_30, 0_50_54_58_30); // Varrock church
@@ -244,7 +244,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc2,loc_1739]
+[oploc2,spiralstairsmiddle]
 // Climb-up
 switch_coord (loc_coord) {
     case 1_50_50_4_7 : p_telejump(2_50_50_5_9); // Lumbridge Castle South - level 1
@@ -252,6 +252,7 @@ switch_coord (loc_coord) {
     case 1_40_50_12_40 : p_telejump(2_40_50_11_41); // Clock Tower - level 1
     case 1_50_54_2_41 : p_telejump(2_50_54_4_41); // Varrock Palace Northwest Tower - level 1
     case 1_48_49_31_23 : p_telejump(2_48_49_32_25); // Wizard Tower - level 1
+    case 1_45_52_27_6 : p_telejump(2_45_52_28_8); // Dark Wizard's Tower - First Floor
     case 1_51_61_16_32 : p_telejump(2_51_61_18_32); // Rogues Castle - level 1
     case 2_51_61_16_32 : p_telejump(3_51_61_17_32); // Rogues Castle - level 2
     case 1_50_54_58_31 : p_telejump(2_50_54_58_30); // Varrock church
@@ -259,7 +260,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc3,loc_1739]
+[oploc3,spiralstairsmiddle]
 // Climb-down
 switch_coord (loc_coord) {
     case 1_50_50_4_7 : p_telejump(0_50_50_5_9); // Lumbridge Castle South - level 1
@@ -267,6 +268,7 @@ switch_coord (loc_coord) {
     case 1_40_50_12_40 : p_telejump(0_40_50_12_42); // Clock Tower - level 1
     case 1_50_54_2_41 : p_telejump(0_50_54_3_40); // Varrock Palace Northwest Tower - level 1
     case 1_48_49_31_23 : p_telejump(0_48_49_33_24); // Wizard Tower - level 1
+    case 1_45_52_27_6 : p_telejump(0_45_52_28_8); // Dark Wizard's Tower - First Floor
     case 1_51_61_16_32 : p_telejump(0_51_61_18_32); // Rogues Castle - level 1
     case 2_51_61_16_32 : p_telejump(1_51_61_18_32); // Rogues Castle - level 2
     case 1_50_54_58_31 : p_telejump(0_50_54_58_30); // Varrock church
@@ -274,7 +276,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1740]
+[oploc1,spiralstairstop]
 // Climb down
 switch_coord (loc_coord) {
     case 2_50_50_5_8 : p_telejump(1_50_50_5_9); // Lumbridge Castle South - level 2
@@ -315,7 +317,6 @@ switch_coord (loc_coord) {
     case 1_47_50_16_61 : p_telejump(0_47_50_17_61); // Port Sarim
     case 1_47_50_18_48 : p_telejump(0_47_50_17_48); // Port Sarim
     case 1_51_49_49_49 : p_telejump(0_51_49_49_48); // Al Kharid General Store
-    case 1_45_52_28_7 : p_telejump(0_45_52_28_8); // Dark Wizard's Tower - level 1
     case 2_45_52_28_7 : p_telejump(1_45_52_28_8); // Dark Wizard's Tower - level 2
     case 1_45_51_52_18 : p_telejump(0_45_51_52_17); // Crafting Guild - level 1
     case 1_39_53_22_38 : p_telejump(0_39_53_23_38); // Hadley house - level 1
@@ -329,7 +330,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1742]
+[oploc1,spiralstairs_wooden]
 // Climb up - Tree Gnome Stronghold stairs
 switch_int (loc_angle) {
     case 0 : p_telejump(movecoord(loc_coord, 2, 1, 0));
@@ -339,7 +340,7 @@ switch_int (loc_angle) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1744]
+[oploc1,spiralstairstop_wooden]
 // Climb down - Tree Gnome Stronghold stairs
 switch_int (loc_angle) {
     case 0 : p_telejump(movecoord(loc_coord, 0, -1, -1));
@@ -349,7 +350,7 @@ switch_int (loc_angle) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_2316]
+[oploc1,balance40up]
 // no arrive delay on these stairs
 // Climb up
 switch_coord (loc_coord) {
@@ -364,8 +365,11 @@ switch_coord (loc_coord) {
 p_arrivedelay;
 // 0 43 29: 2616 10 2
 switch_coord (loc_coord) {
-    case 0_48_52_43_29 : p_telejump(0_48_152_5_43); // draynor manor stairs to the vampire
-    case default : @unhandled_stairs(loc_coord);
+    case 0_48_52_43_29 : // draynor manor stairs to the vampire // https://youtu.be/JmlR1NcDkGI?si=vd58QL7jZd1weQAi&t=168
+        p_telejump(0_48_152_5_43);
+        mes("You walk down the stairs...");
+    case default : @unhandled_stairs(loc_coord);     
+
 }
 
 [oploc1,cryptstairsup]
@@ -376,7 +380,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1725]
+[oploc1,woodenstairs]
 // No arrive delay
 switch_coord (loc_coord) {
     case 0_50_53_27_1 : p_telejump(1_50_53_30_1); // Blue moon inn - level 0
@@ -391,7 +395,7 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,loc_1726]
+[oploc1,woodenstairstop]
 // No arrive delay
 switch_coord (loc_coord) {
     case 1_50_53_28_1 : p_telejump(0_50_53_26_1); // Blue moon inn - level 1

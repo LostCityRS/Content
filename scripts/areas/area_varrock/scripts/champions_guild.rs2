@@ -22,13 +22,13 @@ if ($entering = true) {
         // initially thought p_delay(0); was the right speed.
         // but it seems to have buggy clipping; you move through too early
         p_delay(1);
-        sound_synth(door_open, 0, 0);
+        sound_synth(door_open, 1, 0);
     } else {
-        sound_synth(door_open, 0, 0);
+        sound_synth(door_open, 1, 0);
     }
     $dest = movecoord($loc_coord, $x, 0, $z);
 } else {
-    sound_synth(door_open, 0, 0);
+    sound_synth(door_open, 1, 0);
 }
 
 p_teleport($dest);
@@ -38,5 +38,6 @@ loc_add($loc_coord, inviswall, $angle, $shape, 3);
 loc_add(movecoord($loc_coord, $x, 0, $z), $replacement, modulo(add($angle, 1), 4), $shape, 3);
 
 if ($entering = true) {
-    ~chatnpc_specific("Guild master", guildmaster, "<p,happy>Greetings bold adventurer. Welcome to the guild of Champions.");
+    ~chatnpc_specific("Guild master", guildmaster, "<p,happy>Greetings bold adventurer.|Welcome to the guild of Champions.");
 }
+// https://web.archive.org/web/20250127235043im_/http://runers2.fc2web.com/2005y04m02d_174500812.jpg

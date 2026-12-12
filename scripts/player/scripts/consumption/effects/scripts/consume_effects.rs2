@@ -80,9 +80,9 @@ while ($i < db_getfieldcount($effect_data, consume_table:stat_heal)) {
 
 [proc,consume_effect_sound](synth $sound)
 if ($sound = null) {
-    sound_synth(liquid, 0, 0);
+    sound_synth(liquid, 1, 0);
 } else {
-    sound_synth($sound, 0, 0);
+    sound_synth($sound, 1, 0);
 }
 
 [proc,consume_effect_messages](obj $consumable, int $hitpoints, boolean $say)
@@ -108,7 +108,7 @@ if ($message_data ! null) {
 }
 
 // if potion then display doses left instead of consume_message2
-if ($consumable ! null & oc_category($consumable) = category_69) {
+if ($consumable ! null & oc_category($consumable) = potion) {
     $consumable = oc_param($consumable, next_obj_stage);
     if (compare($consume_message1, "0") ! 0) {
         if (string_length($consume_message1) > 0) {
