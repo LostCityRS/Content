@@ -1,5 +1,9 @@
 // add	npc=(index=48696, id=castlewars_barricade_saradomin_render_under (15582), coord=(0_37_48_60_5)), creationcycle=226299, spawnangle=south
 [opheld1,castlewars_barricade]
+if (~in_castlewars_game(coord) = false) {
+    mes("You can only set up a barricade inside the Castle Wars arena.");
+    return;
+}
 if (~in_castlewars_spawnroom(coord) = true) {
     mes("You can't set up a barricade here - there's no need."); // osrs
     return;
