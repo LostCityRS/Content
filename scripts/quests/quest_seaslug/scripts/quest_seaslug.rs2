@@ -9,7 +9,7 @@ say("Ouch!");
 ~damage_self(3);
 
 [opheldu,swamp_tar]
-if(last_useitem = pot_flour) {
+if(last_useitem = pot_flour) { // Sea Slug quest
     @make_swamp_paste;
 }
 ~displaymessage(^dm_default);
