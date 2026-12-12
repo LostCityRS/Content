@@ -264,7 +264,7 @@ if (p_finduid(uid) = true) {
                     %itwatchtower = 0;
                     %itwatchtower_bits = 0;
                 case 50 :
-                    %waterfall_golrie_and_puzzle = 0;
+                    %pillar_waterfall_quest = 0;
                     %waterfall_quest = 0;
                 case 51 : %ballquest = 0;
                 case 52 : %elemental_workshop_bits = 0;
@@ -452,7 +452,7 @@ return;
 %ernestlever = 0;
 %haunted_manor_fountain_poisoned = 0; 
 %ikov = 0;
-%cog_cooled = 0;
+%cog_bits = 0;
 %desertrescue_map_mechanisms = 0;
 %desertrescue = 0;
 %treequest = 0;
@@ -461,10 +461,27 @@ return;
 %ibanmulti = 0;
 %itwatchtower = 0;
 %itwatchtower_bits = 0;
-%waterfall_golrie_and_puzzle = 0;
+%pillar_waterfall_quest = 0;
 %waterfall_quest = 0;
 %ballquest = 0;
 %elemental_workshop_bits = 0;
 ~update_questlist;
 mes("All quests have been reset.");
 return;
+
+//temple of ikov
+[debugproc,iku]
+if (p_finduid(uid) = false) { return; }
+%ikov = calc(%ikov + 10);
+~send_quest_progress(questlist:ikov, %ikov, ^ikov_completed_armadyl);
+mes("Ikov stage increased to <tostring(%ikov)>");
+
+[debugproc,ikd]
+if (p_finduid(uid) = false) { return; }
+%ikov = calc(%ikov - 10);
+~send_quest_progress(questlist:ikov, %ikov, ^ikov_completed_armadyl);
+mes("Ikov stage decreased to <tostring(%ikov)>");
+
+//elemental workshop
+[debugproc,tew]
+queue(elemental_workshop_quest_complete, 0, 0);

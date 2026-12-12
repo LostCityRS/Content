@@ -1,3 +1,8 @@
+[proc,npc_poison_player]
+if (npc_param(poison_severity) > 0) {
+    queue(poison_player, 0, npc_param(poison_severity));
+}
+
 [queue,poison_player](int $severity)
 if (map_members = ^false) {
     // nothing poisons in f2p
@@ -25,6 +30,9 @@ queue(poison_damage,0,calc((%poison + 4)/5));
 %poison = calc(%poison - 1);
 
 [queue,poison_damage](int $damage)
+if (stat(hitpoints) < 1) {
+    return;
+}
 if_close;
 def_synth $sound;
 def_int $rand;
@@ -46,7 +54,7 @@ if (gender() = 0) {
         case default : $sound = female_hit;
     }
 }
-sound_synth($sound, 0, 20);
+sound_synth($sound, 1, 20);
 
 if (stat(hitpoints) = 0) {
     queue(player_death, 0, 0);
@@ -54,6 +62,7 @@ if (stat(hitpoints) = 0) {
 
 
 [proc,clear_poison]
+clearqueue(poison_damage);
 %poison = 0;
 cleartimer(poison);
 

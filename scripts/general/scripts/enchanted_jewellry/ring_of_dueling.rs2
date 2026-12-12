@@ -3,6 +3,11 @@
 mes("You rub the ring...");
 def_obj $item = last_item;
 def_int $slot = last_slot;
+p_delay(1);
+def_int $choice = ~p_choice2_header("Al Kharid Duel Arena.", 1, "Nowhere.", 2, "Where would you like to teleport to?");
+if($choice = 2) {
+    return;
+}
 if (~wilderness_level(coord) > 20) {
     // yes it actually says this in osrs
     mes("A mysterious force blocks your teleport spell!");

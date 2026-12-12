@@ -10,7 +10,7 @@ if(coordz(coord) < coordz($start_pos)) {
     return;
 }
 p_delay(0);
-if(stat_random(agility, 200, 260) = false) {
+if(stat_random(agility, 200, 280) = false) {
     // todo: actual rates (same for every other fail on this course)
     ~agility_instant_fail(0_39_155_54_29, calc(((stat(hitpoints) * 15) / 100) + 1), "You slip and fall to the pit below.");
     p_teleport(movecoord(coord, 1, 0, -1));
@@ -26,7 +26,7 @@ if($delay > 0) p_delay($delay);
 loc_anim(ropeswing_long);
 ~agility_exactmove(human_ropeswing_long, 20, 0, $start_pos, movecoord($start_pos, 0, 0, -5), 45, 70, ^exact_south, false);
 mes("You skillfully swing across.");
-sound_synth(swing_across, 0, 0);
+sound_synth(swing_across, 1, 0);
 stat_advance(agility, 200);
 ~update_barbarian_varp(1);
 
@@ -38,14 +38,14 @@ mes("You walk carefully across the slippery log...");
 ~forcemove(movecoord(coord, -2, 0, 0));
 sound_synth(log_balance, 4, 0);
 ~forcemove(movecoord(coord, -4, 0, 0));
-if(stat_random(agility, 185, 260) = false) {
+if(stat_random(agility, 180, 260) = false) {
     mes("...You lose your footing and fall into the water.");
     anim(human_walk_logbalance_stumble, 0);
     sound_synth(stumble_loop, 10, 0);
     facesquare(movecoord(coord, 0, 0, -2));
     p_delay(0);
     mes("Something in the water bites you!");
-    sound_synth(watersplash, 0, 0);
+    sound_synth(watersplash, 1, 0);
     p_exactmove(movecoord(coord, -1, 0, 0), movecoord(coord, 0, 0, -1), 0, 5, ^exact_south);
     spotanim_map(watersplash, movecoord(coord, 0, 0, -1), 0, 3);
     ~set_readywalkturn_bas(human_swim_ready, human_swim_ready, human_swim);
@@ -73,7 +73,7 @@ mes("You climb the netting...");
 ~agility_climb_up(75, movecoord(loc_coord, -1, 1, 1));
 ~update_barbarian_varp(3);
 
-[oploc1,barbarian_ledge]
+[oploc1,balancing_ledge1]
 p_delay(0);
 mes("You put your foot on the ledge and try to edge across...");
 anim(human_into_sidestepl, 0);
@@ -81,7 +81,7 @@ anim(human_into_sidestepl, 0);
 ~forcemove(movecoord(coord, -1, 0, 0));
 sound_synth(balancing_ledge, 2, 10);
 ~forcemove(movecoord(coord, -1, 0, 0));
-if(stat_random(agility, 210, 260) = false) {
+if(stat_random(agility, 200, 280) = false) {
     anim(human_walk_logbalance_stumble, 0);
     sound_synth(stumble_loop, 10, 0);
     mes("You slip and fall onto the spikes below.");
@@ -104,17 +104,18 @@ p_delay(0);
 stat_advance(agility, 200);
 ~update_barbarian_varp(4);
 
-[oploc1,castlecrumbly1] @climb_barbarian_crumblingwall;
-
-[label,climb_barbarian_crumblingwall]
+[oploc1,castlecrumbly1]
 if(coordx(coord) > coordx(loc_coord)) {
     mes("You cannot climb that from this side.");
     return;
 }
+@climb_barbarian_crumblingwall;
+
+[label,climb_barbarian_crumblingwall]
 mes("You climb the low wall...");
 def_coord $start = movecoord(loc_coord, -1, 0, 0);
 ~forcewalk2($start);
-sound_synth(climb_wall, 0, 40);
+sound_synth(climb_wall, 1, 40);
 ~agility_exactmove(human_walk_crumbledwall, 30, 2, $start, movecoord($start, 2, 0, 0), 30, 100, ^exact_east, true);
 stat_advance(agility, 125);
 if(loc_coord = 0_39_55_46_33) {
@@ -141,7 +142,7 @@ if(%barb_obstacle_pipe_used >= map_clock) {
 }
 %barb_obstacle_pipe_used = calc(map_clock + 4);
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, $start_coord, movecoord($start_coord, 0, 0, $dist), 30, 126, $dir, true);
-sound_synth(squeeze_in, 0, 0);
+sound_synth(squeeze_in, 1, 0);
 stat_advance(agility, 100);
 p_delay(0);
 

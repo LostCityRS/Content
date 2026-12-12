@@ -69,7 +69,7 @@ switch_int (~p_choice2("Well, you can give me a try can't you?", 1, "Well, peopl
 switch_int (~p_choice2("Ok, no problem.", 1, "Sounds a little tricky. Got anything easier?", 2)) {
     case 1 :
         ~chatplayer("<p,happy>Ok, no problem.");
-        %blackarmgang = 2;
+        %blackarmgang = ^blackarmgang_spoken_katrine;
         ~chatnpc("<p,neutral>Great! You'll find the Phoenix gang's weapon stash just next to a temple, due east of here.");
     case 2 :
         ~chatplayer("<p,confused>Sounds a little tricky...");
@@ -94,7 +94,7 @@ if(inv_total(inv,phoenix_crossbow) >= 2) {
     ~mesbox("You give the crossbows to Katrine.");
     inv_del(inv, phoenix_crossbow, 2);
     %blackarmgang = ^blackarmgang_joined;
-    ~chatnpc("<p,neutral>Ok. You can join our gang now.|Feel free to enter any of the rooms of the ganghouse.");
+    ~chatnpc("<p,neutral>Ok. You can join our gang now.|Feel free to enter any the rooms of the ganghouse."); // https://rsrclan.com/media/quests/F2P/sldarrav/10222.png
     return;
 } else if(inv_total(inv,phoenix_crossbow) = 1) {
     ~chatplayer("<p,neutral>I have one...");

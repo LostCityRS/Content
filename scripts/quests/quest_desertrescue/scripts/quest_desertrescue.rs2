@@ -1,30 +1,30 @@
 [oploc2,miningcampgateclosedl] @search_desertcamp_gate;
 [oploc2,miningcampgateclosedr] @search_desertcamp_gate;
 
-[oploc1,miningcampgateclosedl] @open_desertcamp_gate(^left);
-[oploc1,miningcampgateclosedr] @open_desertcamp_gate(^right);
+[oploc1,miningcampgateclosedl] ~open_desertcamp_gate(^left);
+[oploc1,miningcampgateclosedr] ~open_desertcamp_gate(^right);
 
 [oplocu,miningcampgateclosedl] 
 if(last_useitem = metal_key) {
     // this is to replicate osrs behaviour where you get nothing interesting happens after opening gate to leave w/key
     // this could just be a rework bug
     def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
-    if($entering = false) {
-        ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), ^left, grate_open);
-    } else {
-        @open_desertcamp_gate(^left);
+    if($entering = true) {
+        ~open_desertcamp_gate(^left);
+        return;
     }
+    ~open_desertcamp_gate(^left);
 }
 ~displaymessage(^dm_default);
 
 [oplocu,miningcampgateclosedr]
 if(last_useitem = metal_key) {
     def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
-    if($entering = false) {
-        ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), ^right, grate_open);
-    } else {
-        @open_desertcamp_gate(^right);
+    if($entering = true) {
+        ~open_desertcamp_gate(^right);
+        return;
     }
+    ~open_desertcamp_gate(^right);
 }
 ~displaymessage(^dm_default);
 
@@ -55,17 +55,17 @@ p_delay(2);
 mes("But you might be able to sneak past them if you try to blend in.");
 
 [proc,player_wearing_armour]()(boolean)
-def_obj $head = inv_getobj(worn, ^wearpos_head);
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
 def_obj $body = inv_getobj(worn, ^wearpos_torso);
 def_obj $legs = inv_getobj(worn, ^wearpos_legs);
 def_obj $lhand = inv_getobj(worn, ^wearpos_lhand);
 def_obj $hands = inv_getobj(worn, ^wearpos_hands);
-if(($lhand ! null & oc_category($lhand) = armour_shield) | ($hands ! null & oc_category($hands) = armour_hands) | ($head ! null & oc_category($head) = armour_helmet) | ($body ! null & oc_category($body) = armour_body) | ($legs ! null &oc_category($legs) = armour_legs)) {
+if(($lhand ! null & oc_category($lhand) = armour_shield) | ($hands ! null & oc_category($hands) = armour_hands) | ($hat ! null & oc_category($hat) = armour_helmet) | ($body ! null & oc_category($body) = armour_body) | ($legs ! null &oc_category($legs) = armour_legs)) {
     return (true);
 }
 return (false);
 
-[label,open_desertcamp_gate](int $side)
+[proc,open_desertcamp_gate](int $side)
 def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
 def_loc $loc_type = loc_type;
 def_locshape $loc_shape = loc_shape;
@@ -274,12 +274,12 @@ if(stat_random(agility, 150, 250) = false) {
 ~forcemove(movecoord(loc_coord, -1, 0, 0));
 
 [oploc1,capt_siad_cell_door]
-sound_synth(locked, 0, 0);
+sound_synth(locked, 1, 0);
 mes("The door seems to be pretty locked.");
 
 [oplocu,capt_siad_cell_door]
 if(last_useitem = thcelldoorkey) {
-    ~open_and_close_door2(poshdooropen, ~check_axis(coord, loc_coord, loc_angle), door_open);
+    ~open_and_close_door2(loc_1541, ~check_axis(coord, loc_coord, loc_angle), door_open);
     return;
 }
 ~displaymessage(^dm_default);
@@ -431,7 +431,7 @@ if(~wearing_slave_robes = true) {
         p_teleport(0_51_47_37_28);
         return;
     }
-    sound_synth(door_open, 0, 0); // this is supposed to play the door open sound twice (bigdoor_open), might be an issue with the rework though
+    sound_synth(door_open, 1, 0); // this is supposed to play the door open sound twice (bigdoor_open), might be an issue with the rework though
     p_teleport(0_51_147_14_18);
     p_delay(0);
     if(loc_find(coord, thttmineexitl) = true) {

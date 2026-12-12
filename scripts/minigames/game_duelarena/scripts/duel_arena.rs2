@@ -1,6 +1,6 @@
 [opplayer1,_]
 if (.busy = true) {
-    mes("<.displayname> is busy at the moment."); // https://youtu.be/YkJQDvB14-U?t=26
+    mes("Other player is busy at the moment."); // https://youtu.be/YkJQDvB14-U?t=26
     return;
 }
 // prevent people from dueling in a duel or if you arent in the duel area
@@ -131,13 +131,10 @@ if (.finduid(%duel2accept) = true & ~enough_duel_space = true) { // https://yout
         if_settext(duel_confirm:status, "");
         .if_settext(duel_confirm:status, "");
 
-        if_settext(duel_confirm:com_97, "Are you sure you want to fight this duel?");
-        .if_settext(duel_confirm:com_97, "Are you sure you want to fight this duel?");
-
         %duelstatus = ^duelstatus_accept;
         .%duelstatus = ^duelstatus_accept;
     } else {
-        .if_settext(duel_select_type:status, "Other player has accepted...");
+        .if_settext(duel_select_type:status, "Other player has accepted.");
         if_settext(duel_select_type:status, "Waiting for other player...");
     }
 }
@@ -157,8 +154,7 @@ if ($space_needed > inv_freespace(inv)) {
     if_settext(duel_select_type:status, "You do not have enough space for the items removed.");
     return(false);
 }
-$space_needed = add($space_needed, ~moveallinv_itemspace2(dueloffer, inv));
-$space_needed = add($space_needed, ~both_moveallinv_itemspace2(dueloffer, inv));
+$space_needed = add($space_needed, ~both_moveallinv_itemspace(dueloffer, dueloffer, inv));
 if ($space_needed > inv_freespace(inv)) {
     if_settext(duel_select_type:status, "You do not have enough space for the stake.");
     return(false);
@@ -180,8 +176,7 @@ if ($space_needed > .inv_freespace(inv)) {
     .if_settext(duel_select_type:status, "You do not have enough space for the items removed.");
     return(false);
 }
-$space_needed = add($space_needed, ~.moveallinv_itemspace2(dueloffer, inv));
-$space_needed = add($space_needed, ~.both_moveallinv_itemspace2(dueloffer, inv));
+$space_needed = add($space_needed, ~.both_moveallinv_itemspace(dueloffer, dueloffer, inv));
 if ($space_needed > .inv_freespace(inv)) {
     .if_settext(duel_select_type:status, "You do not have enough space for the stake.");
     return(false);
@@ -206,7 +201,7 @@ if (.finduid(%duel2accept) = true) {
         .queue(duel_arena_prepare_start, 0, 0);
     } else {
         .if_settext(duel_confirm:status, "Other player has accepted."); // https://youtu.be/HFp6hOkiCns?t=481
-        if_settext(duel_confirm:status, "Waiting for other player."); 
+        if_settext(duel_confirm:status, "Waiting for other player..."); 
     }
 }
 
@@ -274,7 +269,6 @@ if (.finduid(%duel2accept) = true) {
     .if_settext(duel_select_type:status, "");
 }
 
-// ---
 
 [proc,duel_arena_checks]()(boolean)
 if (~inzone_coord_pair_table(duel_arena_zones, coord) = true & ~in_duel_arena(coord) = false) {

@@ -70,7 +70,7 @@ if (%chompybird = ^chompybird_shown_toad) {
 
 if (p_finduid(uid) = true) {
     npc_add(coord, bloated_toad, 101);
-    %quest_chompybird_baiter = uid;
+    %npc_attacking_uid = uid;
     npc_queue(4, 0, 25);
 
     mes("You carefully place the bloated toad bait.");
@@ -113,7 +113,7 @@ if ($toad_should_explode = true) {
 }
 
 if ($should_spawn_chompy = true) {
-    ~spawn_chompy_bird(npc_coord, %quest_chompybird_baiter);
+    ~spawn_chompy_bird(npc_coord, %npc_attacking_uid);
 }
 
 [proc,toad_explode]()
@@ -124,18 +124,7 @@ huntall(npc_coord, 1, 1);
 while (.huntnext = true) {
     .mes("You're hit by bits of exploding toad!");
 
-    .sound_synth(toad_burst, 0, 20);
+    .sound_synth(toad_burst, 1, 20);
     // is damage random per-player or per-toad?
     .queue(damage_player, calc(random(1) + 1), 0);
 }
-
-// The toad is being eaten by the Chompy
-[ai_queue5,bloated_toad]
-npc_delay(3);
-
-// todo do we need to check that the Chompy is still there and eating the toad?
-//      should test on OSRS to confirm
-
-npc_say("!!Croak!!");
-npc_delay(2);
-npc_del;
