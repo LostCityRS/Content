@@ -296,7 +296,7 @@ data=runesrequired,naturerune,2,waterrune,3,earthrune,3
 data=experience,300
 data=anim,human_castentangle
 data=spotanim_origin,entangle_casting
-data=spotanim_proj,entangle_travel,45,0,51,16,-5,64,10
+data=spotanim_proj,entangle_travel,45,0,75,16,-24,64,10
 data=spotanim_target,bind_impact,124
 data=sound_success,bind_all
 data=freeze_time,8
@@ -312,7 +312,7 @@ data=runesrequired,naturerune,3,waterrune,4,earthrune,4
 data=experience,600
 data=anim,human_castentangle
 data=spotanim_origin,entangle_casting
-data=spotanim_proj,entangle_travel,45,0,51,16,-5,64,10
+data=spotanim_proj,entangle_travel,45,0,75,16,-24,64,10
 data=spotanim_target,snare_impact,124
 data=sound_success,snare_all
 data=freeze_time,16
@@ -329,7 +329,7 @@ data=runesrequired,naturerune,4,waterrune,5,earthrune,5
 data=experience,890
 data=anim,human_castentangle
 data=spotanim_origin,entangle_casting
-data=spotanim_proj,entangle_travel,45,0,51,16,-5,64,10
+data=spotanim_proj,entangle_travel,45,0,75,16,-24,64,10
 data=spotanim_target,entangle_impact,124
 data=sound_success,entangle_all
 data=freeze_time,24
@@ -434,9 +434,6 @@ data=stat_change,attack,-1,-10
 data=continue_by_autocast,false
 
 [magic_spell_crumble_undead]
-// damage was increased, xp was decreased in dec 2004 https://oldschool.runescape.wiki/w/Update:Various_Small_Changes.
-// fansites say it had a base xp of 49
-// only one fansite has the maxhit (8), it seems credible: https://web.archive.org/web/20050416144009/http://www.trillionareguild.com/runescape/magic.php
 table=magic_spell_table
 data=spell,^crumble_undead
 data=spellcom,magic:crumble_undead
@@ -554,3 +551,36 @@ data=spotanim_target,nezik_flamestrike,0
 data=sound_success,earth_strike_all
 data=sound_fail,earth_strike_fail
 data=continue_by_autocast,false
+
+[magic_spell_saradomin_strike_npc]
+table=magic_spell_table
+data=spell,^saradomin_strike_npc
+data=levelrequired,0
+data=anim,human_casting
+data=spotanim_target,saradomin_lightning,128
+data=sound_success,saradomin_strike
+data=sound_fail,saradomin_strike_fail
+data=continue_by_autocast,true
+data=maxhit,20
+
+[magic_spell_claws_of_guthix_npc]
+table=magic_spell_table
+data=spell,^claws_of_guthix_npc
+data=levelrequired,0
+data=anim,human_casting
+data=spotanim_target,gunthix_claw,96
+data=sound_success,claws_of_guthix
+data=sound_fail,claws_of_guthix_fail
+data=continue_by_autocast,true
+data=maxhit,20
+
+[magic_spell_flames_of_zamorak_npc]
+table=magic_spell_table
+data=spell,^flames_of_zamorak_npc
+data=levelrequired,0
+data=anim,human_casting
+data=spotanim_target,zamorak_flame,0
+data=sound_success,flames_of_zamorak
+data=sound_fail,flames_of_zamorak_fail
+data=continue_by_autocast,true
+data=maxhit,20

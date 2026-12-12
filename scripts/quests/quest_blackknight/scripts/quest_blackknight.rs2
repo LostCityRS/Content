@@ -94,7 +94,7 @@ switch_obj (last_useitem)
     case cabbage : @black_knights_fortress_correct_cabbage;
     case magic_cabbage : @black_knights_fortress_incorrect_cabbage;
     case default : ~displaymessage(^dm_default);
-};
+}
 
 [label,black_knights_fortress_correct_cabbage]
 if (%spy = 2) {
@@ -138,7 +138,7 @@ if (%spy = 1) {
     ~chatnpc_specific("Witch", fortwitch, "<p,neutral>It's a specially grown cabbage.|Grown by my cousin Helda who lives in Draynor Manor.");
     ~chatnpc_specific("Witch", fortwitch, "<p,neutral>The soil there is slightly magical.|And it gives the cabbages slight magic properties.");
     ~chatnpc_specific("Witch", fortwitch, "<p,shock>Not to mention the trees!");
-    ~chatnpc_specific("Witch", fortwitch, "<p,neutral>Now remember Greldo only a Draynor Manor| cabbage will do! Don't get lazy| and bring any old cabbage, THAT| would ENTIRELY wreck the potion!"); // https://web.archive.org/web/*/http://zybez.com/img/qimg/blackknight/6_grill.jpg
+    ~chatnpc_specific("Witch", fortwitch, "<p,neutral>Now remember Greldo, only a Draynor Manor| cabbage will do! Don't get lazy| and bring any old cabbage, THAT| would ENTIRELY wreck the potion!"); // https://web.archive.org/web/*/http://zybez.com/img/qimg/blackknight/6_grill.jpg
     ~chatnpc_specific("Greldo", greldo, "<p,goblinchat>Yes mithreth."); // neutral in osrs
     ~update_blackknight_progress;
 } else {
@@ -154,7 +154,7 @@ if (%spy = 1) {
 inv_add(inv, coins, 2500);
 mes("Sir Amik hands you 2500 coins.");
 session_log(^log_adventure, "Quest complete: Black Knight's Fortress");
-~send_quest_complete(questlist:fortress, coins, 250, ^blackknight_questpoints, "You have completed the\\nBlack Knights' Fortress Quest!");
+~send_quest_complete(questlist:fortress, coins, 260, ^blackknight_questpoints, "You have completed the\\nBlack Knights' Fortress Quest!");
 
 [proc,black_knights_aggro](coord $first_search_coord, coord $all_search_coord)
 if (npc_find($first_search_coord, aggressive_black_knight, 5, 0) = true) {

@@ -83,27 +83,21 @@ if (npc_finduid(%macro_event_uid) = true) {
 }
 
 [proc,macro_event_npc](int $event)(npc)
-def_npc $event_npc;
-if (map_members = ^true) {
-    $event_npc = enum(int, npc, general_macro_events_members, $event);
-} else {
-    $event_npc = enum(int, npc, general_macro_events_free, $event);
-}
-return($event_npc);
+return(enum(int, npc, general_macro_events, $event));
 
 [proc,macro_event_set_random]()(int)
-if (map_members = ^true) {
-    return(~random_range(1, enum_getoutputcount(general_macro_events_members)));
-} else {
-    return(~random_range(1, enum_getoutputcount(general_macro_events_free)));
+def_int $random = ~random_range(1, enum_getoutputcount(general_macro_events));
+
+if(map_members = ^false) {
+    while($random = ^macro_triffidseed) $random = ~random_range(1, enum_getoutputcount(general_macro_events));
 }
+return($random);
 
 // used for skilling random events
 [proc,macro_event_general_count]()(int)
-if (map_members = ^true) {
-    return(enum_getoutputcount(general_macro_events_members));
-}
-return(enum_getoutputcount(general_macro_events_free));
+def_int $count = enum_getoutputcount(general_macro_events);
+if(map_members = ^false) $count = sub($count, ^members_macro_count);
+return($count);
 
 // teleports the player to a random location, using the coords in configs/macro_events_teleports.enum
 [queue,macro_event_fail_teleport]
@@ -120,14 +114,15 @@ if (map_members = ^true) {
 p_delay(1);
 // https://youtu.be/g5k3XuXxyYQ?list=PLn23LiLYLb1Y3P9S9qZbijcJihiD416jT&t=37
 spotanim_map(smokepuff, coord, 124, 0);
-sound_synth(smokepuff2, 0, 0);
+sound_synth(smokepuff2, 1, 0);
+~tele_checks;
 //--
 ~p_telejump_safe($teleport_coord); // todo: Confirm this
 
 // called when the npc needs to be poofed away
 [proc,macro_event_disappear]
 if (npc_findhero = ^true) {
-    sound_synth(smokepuff2, 0, 0);
+    sound_synth(smokepuff2, 1, 0);
 }
 spotanim_map(smokepuff, npc_coord, 124, 0);
 npc_del;
@@ -144,7 +139,7 @@ if (finduid(%npc_macro_event_target) = true) {
     if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
         npc_tele(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
         spotanim_map(smokepuff, npc_coord, 124, 0);
-        sound_synth(smokepuff, 0, 0);
+        sound_synth(smokepuff, 1, 0);
     }
     npc_setmode(playerfollow);
     return(false);

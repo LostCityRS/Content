@@ -16,12 +16,13 @@ if ($progress = 0) {
 // Random quest complete jingle.
 def_int $random = random(128);
 if ($random < 32) {       // The least common music that plays when completing a quest.
-    midi_jingle(^quest_complete_3_jingle, ^quest_complete_3_millis);
+    midi_jingle("quest complete 3");
 } else if ($random < 64) {// A less common music that plays when completing a quest.
-    midi_jingle(^quest_complete_2_jingle, ^quest_complete_2_millis);
+    midi_jingle("quest complete 2");
 } else {                 // The most common music that plays when completing a quest.
-    midi_jingle(^quest_complete_1_jingle, ^quest_complete_1_millis);
+    midi_jingle("quest complete 1");
 }
+~update_questpoints;
 // Send Quest Scroll
 switch_component ($component) {
     case questlist:itgronigen ://Obveratory: Updates QP before quest scroll is queued & uses custom quest scroll
@@ -35,7 +36,6 @@ switch_component ($component) {
         if_setobject(questscroll:com_4, $obj, $objscale);
         if_openmain(questscroll);
     case default ://All other quests
-        ~update_questpoints;
         if_settext(questscroll:com_3, $questmessage);
         if_settext(questscroll:com_9, tostring($questpoints));
         if_settext(questscroll:com_10, "Quest points.");
@@ -250,7 +250,7 @@ return ($questpoints);
 ~send_quest_progress_colour(questlist:scorpcatcher, %scorpcatcher, ^scorpcatcher_complete);
 ~send_quest_progress_colour(questlist:zanaris, %zanaris, ^zanaris_complete);
 ~send_quest_progress_colour(questlist:dragon, %dragonquest, ^dragon_complete);
-if (%phoenixgang > 0 & %blackarmgang ! ^blackarmgang_complete) { // shield of arrav
+if (%phoenixgang > ^phoenixgang_not_started & %blackarmgang ! ^blackarmgang_complete) { // shield of arrav
     ~send_quest_progress_colour(questlist:blackarmgang, %phoenixgang, ^phoenixgang_complete);
 } else {
     ~send_quest_progress_colour(questlist:blackarmgang, %blackarmgang, ^blackarmgang_complete);
@@ -289,7 +289,3 @@ if (testbit(%ibanmulti, ^upass_started_bit) = ^true & %upass ! ^upass_complete) 
 ~send_quest_progress_colour(questlist:priestperil, %priestperil, ^priestperil_complete);
 ~send_quest_progress_colour(questlist:druidspirit, %druidspirit, ^druidspirit_complete);
 if_settab(questlist, ^tab_quest_journal);
-
-if (%drunkmonkquest >= ^drunkmonk_spoken_to_omad) {
-    settimer(blanket_ladder, 1);
-}
