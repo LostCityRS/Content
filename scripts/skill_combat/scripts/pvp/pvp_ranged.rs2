@@ -20,8 +20,12 @@ if ($rhand = null) {
 if (%damagestyle = ^style_ranged_rapid) {
     %action_delay = sub(%action_delay, 1);
 }
-def_obj $ammo = ~player_ranged_check_ammo($rhand);
-if ($ammo = null) {
+def_category $weapon_cat = oc_category($rhand);
+def_obj $ammo = null;
+if ($weapon_cat ! weapon_chargebow) {
+    $ammo = ~player_ranged_check_ammo($rhand);
+}
+if ($ammo = null & $weapon_cat ! weapon_chargebow) {
     p_stopaction;
     ~update_all($rhand);
     return;
@@ -42,9 +46,11 @@ if (~pvp_hit_roll(%damagetype) = true) {
     ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
     both_heropoints($damage);
 }
-def_int $poison_severity = oc_param($ammo, poison_severity); // ammo will never be null
-if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poison
-    .queue(poison_player, 0, $poison_severity);
+if ($ammo ! null) {
+    def_int $poison_severity = oc_param($ammo, poison_severity);
+    if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poison
+        .queue(poison_player, 0, $poison_severity);
+    }
 }
 
 def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
@@ -61,10 +67,14 @@ sound_synth(%com_attacksound, 0, 0);
 
 
 [proc,pvp_ranged_use_weapon](obj $rhand, obj $ammo)(int)
-if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
+if (oc_category($rhand) = weapon_chargebow) spotanim_pl(sp_attack_glow_arrow_launch, 96, 0);
+else if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
 else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
+    case weapon_chargebow :
+        $delay = ~player_projectile(coord, .coord, .uid, sp_attack_glow_arrow_travel, 40, 36, 41, 15, 5, 11, 5);
+        ~roving_crystal_use(^wearpos_rhand);
     case weapon_bow, weapon_crossbow :
         $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
         ~ranged_dropammo_pvp($ammo, calc($delay / 30));
@@ -88,7 +98,8 @@ if (random(^dropammo_chance) ! 0) {
     if (~in_duel_arena(coord) = true) {
         inv_moveitem(worn, duelarrows, $ammo, 1);
         return;
-    } else if (map_blocked(.coord) = false) {
+    }
+    if (map_blocked(.coord) = false) {
         inv_dropitem_delayed(worn, .coord, $ammo, 1, ^lootdrop_duration, max($delay, 0));
         return;
     }
@@ -104,7 +115,8 @@ if (random(^dropammo_chance) ! 0) {
     if (~in_duel_arena(coord) = true) {
         inv_moveitem(worn, duelarrows, $ammo, 1);
         return;
-    } else if (map_blocked($coord) = false) {
+    }
+    if (map_blocked($coord) = false) {
         inv_dropitem_delayed(worn, $coord, $ammo, 1, ^lootdrop_duration, max($delay, 0));
         return;
     }

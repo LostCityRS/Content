@@ -34,7 +34,7 @@ if_close;
 def_synth $sound;
 def_int $rand;
 // not sure if this damage is supposed to be queued or not
-damage(uid, ^hitmark_poison, $damage);
+~player_damage_splat(^hitmark_poison, $damage);
 if (gender() = 0) {
     $rand = random(3);
     switch_int($rand) {

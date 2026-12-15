@@ -1,0 +1,38 @@
+// Description: Handles opening and reading the crystal singing book.
+// Author: thing1
+// Created: 2026-12-13
+// Version: 1.0.0
+
+// I used the archived wiki transcript for the book text.
+// wiki: https://oldschool.runescape.wiki/w/Transcript:Crystal_singing_for_beginners?oldid=9907072
+// guess: I couldn't verify the original title capitalization or page breaks so I split the text to fit the 377 book interface.
+
+// ====================================================================================================
+// Opening the book
+// ====================================================================================================
+[opheld1,roving_crystal_book]
+%book_page = 0;
+%open_book = roving_crystal_book;
+@book_flip_page(0, 0, ^roving_crystal_book_pages, roving_crystal_book);
+
+
+// ====================================================================================================
+// Book pages
+// ====================================================================================================
+[proc,roving_crystal_book]
+switch_int (%book_page) {
+    case 0 :
+        ~book("Crystal Singing for Beginners", "Preface||This book is written to preserve the knowledge of crystal singing. It is by no means meant to cover the advanced concepts required to carry out a chant.||Chapter 1||What is a Crystal seed?||As you may know all crystal equipment is grown from a crystal seed. You may not know that all crystal seeds come from the same place; the ancestral");
+    case 1 :
+        ~book("Crystal Singing for Beginners", "home of Seren. Reading the Cerddi tells us that crystal seed is sentient, although no-one has ever been able to converse with any crystal consciousness other than that of Seren. One of the ways we can see this consciousness in action is in the way that crystal equipment, when first used, becomes aligned with that person.||Chapter 2||Crystal");
+    case 2 :
+        ~book("Crystal Singing for Beginners", "chanting||As far as we can tell there have always been those with the ability to chant crystal, these tend to be from the Ithell family, but it has been known for these 'Crystal Chanters' to be born to other families. The thing that makes these 'Crystal Chanters' special is their ability to vocalise perfect pitches beyond that which humans can");
+    case 3 :
+        ~book("Crystal Singing for Beginners", "hear.||The idea behind chanting is quite simple; different pitches can change the shape and size of any facet of the seed. This allows a practiced Chanter to make any number of shapes. It is also possible for particularly gifted individuals to imbue powers into these objects. The only problem with this process is that it is very costly and time");
+    case 4 :
+        ~book("Crystal Singing for Beginners", "consuming. The process can, however, be made more economical: the better the Chanter knows the person for whom they are creating items, the easier it is to make.||Chapter 3||Crystal properties||Although crystal seeds are highly convenient they do have some drawbacks, the foremost being their brittleness. This will mean that any equipment made from");
+    case 5 :
+        ~book("Crystal Singing for Beginners", "a crystal seed will get weaker as it takes damage until eventually it reverts back to its original form, which can be reused to create any new crystal equipment. Unfortunately it is not possible to repair any Crystal items; it will need to return to seed before it can be made whole again.||Crystal Seed is one of our most valuable assets but with");
+    case 6 :
+        ~book("Crystal Singing for Beginners", "the loss of the 'World Gate' in the 2nd age access to this resource has been lost. Luckily there is no known way to destroy a crystal seed.");
+}

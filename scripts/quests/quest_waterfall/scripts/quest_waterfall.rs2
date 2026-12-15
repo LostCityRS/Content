@@ -254,6 +254,11 @@ if(inv_total(worn, glarials_amulet_waterfall_quest) > 0 | inv_total(inv, glarial
     if(%waterfall_quest = ^waterfall_entered_glarial_tomb) {
         %waterfall_quest = ^waterfall_entered_waterfall;
     }
+    // rsprox verified: Entering the Waterfall Dungeon at the enchanted seed stage sets varbit 3272 (varp 403, bit 4).
+    // This records the entry so the quest advances when the player plants the seed.
+    if (%roving_elves_quest = ^roving_enchanted_seed) {
+        %roving_elves_bits = setbit(%roving_elves_bits, ^roving_bit_entered_waterfall);
+    }
     p_teleport(0_40_154_15_5);
     return;
 }

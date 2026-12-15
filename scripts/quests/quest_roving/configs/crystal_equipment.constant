@@ -1,2 +1,35 @@
-// upgrade to 250 after https://oldschool.runescape.wiki/w/Update:Wilderness_Capes,_and_Changes
-^crystal_equip_charges_per_degradation = 100
+// Description: Defines crystal equipment requirements, charges and base prices.
+// Author: thing1
+// Created: 2026-09-06
+// Version: 1.0.0
+
+// I wasn't able to find how many uses a full bow or shield had before the 2005-02-22 update.
+// (which set the fully charged equipment to 2,500 uses)
+// wiki: https://oldschool.runescape.wiki/w/Update:Wilderness_Capes,_and_Changes
+// Each stage lasts 250 shots for the bow or 250 hits taken for the shield.
+// The quest reward starts at 2/10, with 500 uses left.
+^crystal_equip_charges_per_degradation = 250
+
+// The bow requires 70 ranged and the shield requires 70 defence, both require 50 agility.
+^crystal_equip_combat_level = 70
+^crystal_equip_agility_level = 50
+
+// The 2005-05-09 Barrows update sped up the bow from 6 ticks per shot to 5.
+// wiki: https://oldschool.runescape.wiki/w/Update:Barrows
+// wiki: https://oldschool.runescape.wiki/w/Crystal_bow#Changes
+^crystal_equip_bow_attack_ticks = 5
+
+// Ilfeen's service began on 2005-02-22, the update says her first chant cost the standard price.
+// (I was not able to find the exact prices before that update)
+// Post update, Islwyn always charges the full price and
+// starts at the same price for her first seed enchantment.
+// wiki: https://oldschool.runescape.wiki/w/Ilfeen?oldid=9751199
+^crystal_equip_bow_base_price = 900000
+^crystal_equip_shield_base_price = 750000
+
+// Each successful enchantment takes another 1/5 off the next quote, up to four discounts.
+// The discount carries over when you switch between a bow and a shield.
+// Bow prices go 900,000 -> 720,000 -> 540,000 -> 360,000 -> 180,000.
+// Shield prices go 750,000 -> 600,000 -> 450,000 -> 300,000 -> 150,000.
+^crystal_equip_chant_price_steps = 5
+^crystal_equip_max_discount_chants = 4

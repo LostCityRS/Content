@@ -23,17 +23,18 @@ if (%damagestyle = ^style_ranged_rapid) {
     %action_delay = sub(%action_delay, 1);
 }
 
-// Only check ammo if we're not using a crystal bow
+// Crystal bows fire without ammo. Other weapons use the quiver or right-hand slot.
+def_category $weapon_cat = oc_category($rhand);
 def_obj $ammo = null;
-if (oc_category($rhand) ! weapon_chargebow) {
-    // this can be either the quiver or rhand.
+if ($weapon_cat ! weapon_chargebow) {
     $ammo = ~player_ranged_check_ammo($rhand);
-    if ($ammo = null) {
-        p_stopaction;
-        ~update_all($rhand);
-        return;
-    }
 }
+if ($ammo = null & $weapon_cat ! weapon_chargebow) {
+    p_stopaction;
+    ~update_all($rhand);
+    return;
+}
+
 // check hit, give combat xp
 def_int $damage = 0;
 if (~player_npc_hit_roll(%damagetype) = true) {
@@ -120,7 +121,8 @@ else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
 def_int $delay = 30;
 switch_category($weapon_cat) {
     case weapon_chargebow :
-        ~npc_projectile(coord, npc_uid, sp_attack_glow_arrow_travel, 40, 36, 41, 15, 5, 11, 5);
+        $delay = ~npc_projectile(coord, npc_uid, sp_attack_glow_arrow_travel, 40, 36, 41, 15, 5, 11, 5);
+        ~roving_crystal_use(^wearpos_rhand);
     case weapon_bow, weapon_crossbow : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
         ~ranged_dropammo_npc($ammo, divide($delay, 30));
@@ -153,7 +155,8 @@ if (~in_duel_arena(coord) = true) {
     return;
 }
 inv_del(worn, holy_water, 1);
-if (inv_freespace(worn) > 0) {
-    inv_add(worn, smashed_glass, 1);
-    inv_dropitem_delayed(worn, $coord, smashed_glass, 1, ^lootdrop_duration, $delay);
+if (inv_freespace(worn) <= 0) {
+    return;
 }
+inv_add(worn, smashed_glass, 1);
+inv_dropitem_delayed(worn, $coord, smashed_glass, 1, ^lootdrop_duration, $delay);

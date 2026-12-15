@@ -1,30 +1,43 @@
+// Description: Displays the Roving Elves quest journal.
+// Author: thing1, trufitus
+// Created: 2026-09-06
+// Version: 1.0.0
+
+// ====================================================================================================
+// Quest journal
+// ====================================================================================================
 [if_button,questlist:roving_elves]
+//video: The journal after offering to help Islwyn: https://www.youtube.com/watch?v=bElmcRdE3Yo&t=149
+//video: The earlier-format OSRS journal after searching the fire: https://www.youtube.com/watch?v=onKjBy9Y4DY&t=63
 def_string $text;
 
-// https://www.youtube.com/watch?v=bElmcRdE3Yo&t=147s
 switch_int (%roving_elves_quest) {
-    case default : // used https://www.youtube.com/watch?v=onKjBy9Y4DY vs later revision: https://youtu.be/bElmcRdE3Yo?t=3
-        $text = append($text, "@dbl@I can start this quest by talking to @dre@Islwyn@dbl@ found in @dre@Isafdar.||");
-        $text = append($text, "@dbl@Minimum requirements:|");
-        $text = append($text, "@dre@I must have completed Regicide|");
-        $text = append($text, "@dre@I must have completed the Waterfall quest|");
-        $text = append($text, "@dre@I must be able to kill a level 74 moss giant unarmed|");
-
-        // i think there's some roving_elves_bits fuckery going on here, osrs rsprox is unreliable, rs3 and osrs have a varbit roving_entered_waterfall_to_plant_seed which is bit 4 of roving_elves_bits
-        // https://youtu.be/onKjBy9Y4DY?t=61
-        // I have found a recently used fire pit in Isafdar. I wonder
-        // who made it, maybe I should look for them.
-    case ^roving_grandmothers_remains : 
+    case ^roving_not_started : // video: The 2010 journal crosses out completed quest requirements: https://www.youtube.com/watch?v=bElmcRdE3Yo&t=3
+        // video: OSRS searched-fire journal (2014, later corroboration): https://www.youtube.com/watch?v=onKjBy9Y4DY&t=62
+        if (testbit(%roving_elves_bits, ^roving_bit_searched_fire) = ^true) {
+            $text = "@dbl@I have found a recently used fire pit in Isafdar. I wonder who made it, maybe I should look for them.";
+        } else {
+            $text = append($text, "@dbl@I can start this quest by talking to @dre@Islwyn@dbl@ found in @dre@Isafdar.||");
+            $text = append($text, "@dbl@Minimum requirements:|");
+            // video: Regicide is green in the 2009 quest list, but both quests are still in red in the journal: https://www.youtube.com/watch?v=hJ_QIMovynQ&t=12
+            $text = append($text, "@dre@I must have completed Regicide|");
+            $text = append($text, "@dre@I must have completed the Waterfall quest|");
+            $text = append($text, "@dre@I must be able to kill a level 84 moss giant unarmed|");
+        }
+    case ^roving_grandmothers_remains :
         $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian and Glarial.||");
         $text = append($text, "@dre@Islwyn@dbl@ asked me about his grandmother's remains, which I had emptied into the chalice of eternity.||");
-        // likely a roving_elves_bits
+        // guess: I kept this line for both choices before offering to help. The 2006 player lies and leaves the journal closed.
+        // video: https://www.youtube.com/watch?v=IjslnEm1C6U&t=248
         $text = append($text, "When he was told where his grandmother's remains were, he told me that elven tombs need consecration.");
-    case ^roving_agreed_to_help : // https://www.youtube.com/watch?v=bElmcRdE3Yo&t=147s
+    case ^roving_agreed_to_help : // video: https://www.youtube.com/watch?v=bElmcRdE3Yo&t=148
+        // The consecration line is crossed out after telling the truth and offering to help.
+        // video: https://www.youtube.com/watch?v=mRAozDH_1qI&t=204
         $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian and Glarial.||");
         $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I had emptied into the chalice of eternity.||");
         $text = append($text, "@str@When he was told where his grandmother's remains were, he told me that elven tombs need consecration.||");
         $text = append($text, "@dbl@When I offered to help he said I should talk with @dre@Eluned@dbl@, she will tell me how elven consecration is done.");
-    case ^roving_seed_fetch : // https://youtu.be/onKjBy9Y4DY?t=206 https://youtu.be/5Q5qFgHd-M8?t=19
+    case ^roving_seed_fetch : // video: https://www.youtube.com/watch?v=onKjBy9Y4DY&t=206 https://www.youtube.com/watch?v=5Q5qFgHd-M8&t=19
         $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian and Glarial.||");
         $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I had emptied into the chalice of eternity.||");
         $text = append($text, "@str@When he was told where his grandmother's remains were, he told me that elven tombs need consecration.||");
@@ -38,7 +51,7 @@ switch_int (%roving_elves_quest) {
             $text = append($text, "@dre@Eluned@dbl@ told me that I must acquire the @dre@old consecration seed@dbl@ from the @dre@guardian spirit@dbl@ in Glarial's old tomb.||");
             $text = append($text, "Once I have the old seed I will need to return to Eluned, who will re-enchant it for me.||");
         }
-    case ^roving_enchanted_seed : // https://youtu.be/5Q5qFgHd-M8?t=160 https://youtu.be/kOznXR1PbY0?t=155
+    case ^roving_enchanted_seed : //video: https://www.youtube.com/watch?v=5Q5qFgHd-M8&t=160 https://www.youtube.com/watch?v=kOznXR1PbY0&t=155
         $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian and Glarial.||");
         $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I had emptied into the chalice of eternity.||");
         $text = append($text, "@str@When he was told where his grandmother's remains were, he told me that elven tombs need consecration.||");
@@ -48,7 +61,7 @@ switch_int (%roving_elves_quest) {
         $text = append($text, "@str@Having defeated the guardian spirit I found the old consecration seed.||");
         $text = append($text, "@str@I have given the seed to Eluned, who put new life into it by singing at it.||");
         $text = append($text, "@dbl@I have now been told I must plant the @dre@consecration seed@dbl@ in @dre@Glarial's new resting place.");
-    case ^roving_planted_seed : // https://www.youtube.com/watch?v=zunL8UIiwHo&t=20s
+    case ^roving_planted_seed : //video: https://www.youtube.com/watch?v=zunL8UIiwHo&t=21
         $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian and Glarial.||");
         $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I had emptied into the chalice of eternity.||");
         $text = append($text, "@str@When he was told where his grandmother's remains were, he told me that elven tombs need consecration.||");

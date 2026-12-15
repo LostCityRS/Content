@@ -5,10 +5,10 @@ if (stat(hitpoints) = 0) {
 }
 if_close;
 if ($amount > 0) {
-    damage(uid, 1, $amount);
+    ~player_damage_splat(^hitmark_damage, $amount);
     ~human_hit_sound;
 } else {
-    damage(uid, 0, 0);
+    ~player_damage_splat(^hitmark_block, 0);
 }
 
 if (stat(hitpoints) = 0){
@@ -17,6 +17,12 @@ if (stat(hitpoints) = 0){
 }
 
 ~ring_of_life_check;
+
+[proc,player_damage_splat](int $type, int $amount)
+// wiki: Before the crystal rework, non-combat damage could use shield charges too.
+// https://oldschool.runescape.wiki/w/Crystal_shield?oldid=9845817#Degrading
+~roving_crystal_use(^wearpos_lhand);
+damage(uid, $type, $amount);
 
 [queue,damage_player](int $amount)
 ~damage_self($amount);
