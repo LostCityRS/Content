@@ -1,0 +1,122 @@
+// Description: Handles consecration seed planting, elf roaming, and campfire remains.
+// Author: thing1, trufitus
+// Created: 2026-09-06
+// Version: 1.0.0
+
+// wiki: Roving Elves opened on 2005-02-07. https://oldschool.runescape.wiki/w/Update:Roving_Elves
+// video: Starting the quest with Islwyn: https://www.youtube.com/watch?v=IjslnEm1C6U&t=200
+// video: Protect from Melee during the guardian fight: https://www.youtube.com/watch?v=jYKgit7ZnoI&t=59
+// video: Eluned asks about the old seed: https://www.youtube.com/watch?v=JFMzbOQ7ba4&t=225
+// video: The 2006 reward scroll: https://www.youtube.com/watch?v=zunL8UIiwHo&t=346
+// video: The quest turns yellow on the truth speech: https://www.youtube.com/watch?v=mRAozDH_1qI&t=195
+// video: OSRS journal after searching the fire: https://www.youtube.com/watch?v=onKjBy9Y4DY&t=62
+
+
+// ====================================================================================================
+// Roving Elves - Stage ENCHANTED SEED (^roving_enchanted_seed)
+// Planting the consecration seed
+// ====================================================================================================
+[opheld1,roving_new_consecration_seed]
+if (%roving_elves_quest ! ^roving_enchanted_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, spade) = 0) {
+    ~mesbox("You need a spade to be able to plant the seed.");
+    return;
+}
+
+if (inzone(^roving_coord_planting_southwest, ^roving_coord_planting_northeast, coord) = false) {
+    //video: https://www.youtube.com/watch?v=JFMzbOQ7ba4&t=243
+    mes("This seed may only be planted close to Glarial's remains.");
+    return;
+}
+def_coord $plant_tile = map_findsquare(coord, 1, 1, 0);
+if ($plant_tile = coord | map_locaddunsafe($plant_tile) = true) {
+    return;
+}
+
+facesquare($plant_tile);
+p_delay(0);
+mes("You dig a small hole with your spade.");
+anim(human_dig, 0);
+sound_synth(crystal_tree_planting, 0, 0);
+p_delay(1);
+
+// Check the tile again after the delay. Something could have spawned there while we were digging.
+if (map_locaddunsafe($plant_tile) = true) {
+    return;
+}
+
+mes("You drop the crystal seed in the hole.");
+anim(human_pickupfloor, 0);
+// video: The player starts digging in the 2006 planting sequence: https://www.youtube.com/watch?v=JFMzbOQ7ba4&t=572
+// video: The planted tree is still visible at this point in the later OSRS clip: https://www.youtube.com/watch?v=onKjBy9Y4DY&t=490
+// rsprox: Ticks 314 to 316 in the dump. The seed disappears, the varp changes and the tree animates two ticks after the drop message.
+loc_add($plant_tile, roving_crystal_growth, 2, centrepiece_straight, ^roving_tree_duration_ticks);
+p_delay(1);
+inv_del(inv, roving_new_consecration_seed, 1);
+
+if (%roving_elves_quest = ^roving_enchanted_seed) {
+    %roving_elves_quest = ^roving_planted_seed;
+}
+
+loc_anim(roving_crystal_growth_anim);
+
+
+// ====================================================================================================
+// Elf camp departures
+// ====================================================================================================
+[label,roving_elves_roam]
+// Check which camp we're leaving before moving the pair.
+def_boolean $main_location = inzone(0_35_49_0_0, 0_35_49_63_63, npc_coord);
+// video: Observed departure wording: https://www.youtube.com/watch?v=hJ_QIMovynQ&t=160
+npc_say("It is time we left.");
+npc_delay(0);
+npc_facesquare(^roving_coord_main_location);
+npc_anim(human_pickupfloor, 0);
+
+if (.npc_find(npc_coord, roving_female_woodelf, 16, 0) = false) {
+    npc_say("Eluned, where are you?");
+    return;
+}
+.npc_say("Yes, let us move on.");
+npc_delay(1);
+// ----------------------------------------------------------------------------------------------------
+// Leaving the alternate camp.
+// ----------------------------------------------------------------------------------------------------
+if ($main_location = false) {
+    // Restore the static fire if the scenery timer hasn't run yet.
+    if (loc_find(^roving_coord_main_location, roving_fire_remains) = true) {
+        loc_change(roving_fire, ^roving_roam_ticks);
+    }
+    obj_addall(^roving_coord_alt_location, ashes, 1, ^roving_camp_ashes_ticks);
+    loc_add(^roving_coord_alt_location, roving_fire_remains, 0, centrepiece_straight, ^roving_alt_remains_ticks);
+    npc_telejump(^roving_coord_main_islwyn);
+    .npc_telejump(^roving_coord_main_eluned);
+    return;
+}
+
+// ----------------------------------------------------------------------------------------------------
+// Leaving the permanent camp.
+// ----------------------------------------------------------------------------------------------------
+// Leave searchable remains at the empty camp until the pair returns.
+if (loc_find(^roving_coord_main_location, roving_fire) = true) {
+    loc_change(roving_fire_remains, ^roving_roam_ticks);
+}
+obj_addall(^roving_coord_main_location, ashes, 1, ^roving_camp_ashes_ticks);
+
+// wiki: The pair alternates between camps. https://www.tip.it/runescape/shops/view/336-buy-new-crystal-equipment
+// Move the elves together so they can't appear at both camps.
+loc_add(^roving_coord_alt_location, roving_fire, 0, centrepiece_straight, ^roving_roam_ticks);
+npc_telejump(^roving_coord_alt_islwyn);
+.npc_telejump(^roving_coord_alt_eluned);
+
+
+// ====================================================================================================
+// Searching campfire remains
+// ====================================================================================================
+[oploc1,roving_fire_remains]
+%roving_elves_bits = setbit(%roving_elves_bits, ^roving_bit_searched_fire);
+// video: Message box, not ordinary game chat: https://www.youtube.com/watch?v=NKozEhJ_NeI&t=21
+~mesbox("The firepit is still warm, there must be travellers about. Maybe I should look for them.");

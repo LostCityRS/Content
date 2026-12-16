@@ -47,7 +47,8 @@ if ((inv_totalcat(inv, armour_hands) > 0 | inv_totalcat(worn, armour_hands) > 0)
     | (inv_totalcat(inv, armour_helmet) > 0 | inv_totalcat(worn, armour_helmet) > 0) 
     | (inv_totalcat(inv, armour_body) > 0 | inv_totalcat(worn, armour_body) > 0) 
     | (inv_totalcat(inv, armour_legs) > 0 | inv_totalcat(worn, armour_legs) > 0) 
-    | (inv_totalcat(inv, armour_shield) > 0 | inv_totalcat(worn, armour_shield) > 0) 
+    | (inv_totalcat(inv, armour_shield) > 0 | inv_totalcat(worn, armour_shield) > 0)
+    | (inv_totalcat(inv, armour_chargeshield) > 0 | inv_totalcat(worn, armour_chargeshield) > 0)
     | (inv_totalcat(inv, armour_cape) > 0 | inv_totalcat(worn, armour_cape) > 0) 
     | (inv_totalcat(inv, armour_godcape) > 0 | inv_totalcat(worn, armour_godcape) > 0) 
     | (inv_totalcat(inv, weapon_slash) > 0 | inv_totalcat(worn, weapon_slash) > 0) 
@@ -62,7 +63,8 @@ if ((inv_totalcat(inv, armour_hands) > 0 | inv_totalcat(worn, armour_hands) > 0)
     | (inv_totalcat(inv, weapon_spiked) > 0 | inv_totalcat(worn, weapon_spiked) > 0) 
     | (inv_totalcat(inv, weapon_thrown) > 0 | inv_totalcat(worn, weapon_thrown) > 0) 
     | (inv_totalcat(inv, weapon_scythe) > 0 | inv_totalcat(worn, weapon_scythe) > 0) 
-    | (inv_totalcat(inv, weapon_bow) > 0 | inv_totalcat(worn, weapon_bow) > 0) 
+    | (inv_totalcat(inv, weapon_bow) > 0 | inv_totalcat(worn, weapon_bow) > 0)
+    | (inv_totalcat(inv, weapon_chargebow) > 0 | inv_totalcat(worn, weapon_chargebow) > 0)
     | (inv_totalcat(inv, arrows) > 0 | inv_totalcat(worn, arrows) > 0)
     | (inv_totalcat(worn, flowers) > 0) // doesn't check worn
     | (inv_totalcat(inv, category_149) > 0) // runes
@@ -252,6 +254,11 @@ if(inv_total(worn, glarials_amulet_waterfall_quest) > 0 | inv_total(inv, glarial
     mes("You walk through the door.");
     if(%waterfall_quest = ^waterfall_entered_glarial_tomb) {
         %waterfall_quest = ^waterfall_entered_waterfall;
+    }
+    // rsprox verified: Entering the Waterfall Dungeon at the enchanted seed stage sets varbit 3272 (varp 403, bit 4).
+    // Planting advances the quest on its own. This bit records the dungeon entry.
+    if (%roving_elves_quest = ^roving_enchanted_seed) {
+        %roving_elves_bits = setbit(%roving_elves_bits, ^roving_bit_entered_waterfall);
     }
     p_teleport(0_40_154_15_5);
     return;

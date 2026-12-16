@@ -46,7 +46,10 @@ if ($feet ! null) {
 }
 
 if ($lhand ! null) {
-    if(oc_category($lhand) = armour_shield) $time = calc($time - 10);
+    def_category $shield_category = oc_category($lhand);
+    if ($shield_category = armour_shield | $shield_category = armour_chargeshield) {
+        $time = calc($time - 10);
+    }
 }
 
 if ($hands ! null) {

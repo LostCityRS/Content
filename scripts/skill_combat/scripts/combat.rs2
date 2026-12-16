@@ -28,7 +28,7 @@ switch_category(oc_category($weapon)) {
     case weapon_spear : return(weapon_spear_table);
     case weapon_spiked : return(weapon_spiked_table);
     case weapon_stab : return(weapon_stab_table);
-    case weapon_bow : return(weapon_bow_table);
+    case weapon_bow, weapon_chargebow : return(weapon_bow_table);
     case weapon_crossbow : return(weapon_crossbow_table);
     case weapon_thrown : return(weapon_thrown_table);
     case weapon_javelin : return(weapon_thrown_table);
@@ -170,8 +170,10 @@ if (%tutorial < ^tutorial_complete) {
 
 
 // returns the defend anim to use for this combat
-[proc,combat_defend_anim](obj $weapon)(seq)
-def_obj $shield = inv_getobj(worn, ^wearpos_lhand);
+[proc,combat_defend_anim](obj $weapon, obj $shield)(seq)
+if ($shield ! null & map_members = ^true & oc_param($shield, crystal_degradedstate) ! null) {
+    return(oc_param($shield, defend_anim));
+}
 
 if ($weapon = null | (map_members = ^false & oc_members($weapon) = true)) {
     return(human_unarmedblock);

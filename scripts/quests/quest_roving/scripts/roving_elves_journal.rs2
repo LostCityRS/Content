@@ -1,0 +1,94 @@
+// Description: Displays the Roving Elves quest journal.
+// Author: thing1, trufitus
+// Created: 2026-09-06
+// Version: 1.0.0
+
+// ====================================================================================================
+// Quest journal
+// ====================================================================================================
+[if_button,questlist:roving_elves]
+// video: The journal after offering to help Islwyn: https://www.youtube.com/watch?v=bElmcRdE3Yo&t=149
+// video: The earlier-format OSRS journal after searching the fire: https://www.youtube.com/watch?v=onKjBy9Y4DY&t=63
+def_string $text;
+
+switch_int (%roving_elves_quest) {
+    case ^roving_not_started : // video: The 2010 journal crosses out completed quest requirements: https://www.youtube.com/watch?v=bElmcRdE3Yo&t=3
+        // video: OSRS searched-fire journal (2014, later corroboration): https://www.youtube.com/watch?v=onKjBy9Y4DY&t=62
+        if (testbit(%roving_elves_bits, ^roving_bit_searched_fire) = ^true) {
+            $text = "@dbl@I have found a recently used fire pit in Isafdar. I wonder who made it, maybe I should look for them.";
+        } else {
+            $text = append($text, "@dbl@I can start this quest by talking to @dre@Islwyn@dbl@ found in @dre@Isafdar.||");
+            $text = append($text, "@dbl@Minimum requirements:|");
+            // video: Regicide is green in the 2009 quest list, but both quests are still in red in the journal: https://www.youtube.com/watch?v=hJ_QIMovynQ&t=12
+            $text = append($text, "@dre@I must have completed Regicide|");
+            $text = append($text, "@dre@I must have completed the Waterfall quest|");
+            $text = append($text, "@dre@I must be able to kill a level 84 moss giant unarmed|");
+        }
+    case ^roving_grandmothers_remains :
+        $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+        $text = append($text, "@dre@Islwyn@dbl@ asked me about his grandmother's remains, which I had emptied into the chalice of eternity.||");
+        // guess: I kept this line for both choices before offering to help. The 2006 player lies and leaves the journal closed.
+        // video: https://www.youtube.com/watch?v=IjslnEm1C6U&t=248
+        $text = append($text, "When he was told where his grandmother's remains were, he told me that elven tombs need consecration.");
+    case ^roving_agreed_to_help : // video: https://www.youtube.com/watch?v=bElmcRdE3Yo&t=148
+        // The consecration line is crossed out after telling the truth and offering to help.
+        // video: https://www.youtube.com/watch?v=mRAozDH_1qI&t=204
+        $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+        $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I|@str@had emptied into the chalice of eternity.||");
+        $text = append($text, "@str@When he was told where his grandmother's remains were, he|@str@told me that elven tombs need consecration.||");
+        $text = append($text, "@dbl@When I offered to help he said I should talk with @dre@Eluned@dbl@, she will tell me how elven consecration is done.");
+    case ^roving_seed_fetch : // video: https://www.youtube.com/watch?v=onKjBy9Y4DY&t=206 https://www.youtube.com/watch?v=5Q5qFgHd-M8&t=19
+        $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+        $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I|@str@had emptied into the chalice of eternity.||");
+        $text = append($text, "@str@When he was told where his grandmother's remains were, he|@str@told me that elven tombs need consecration.||");
+        $text = append($text, "@str@When I offered to help he said I should talk with Eluned, she|@str@will tell me how elven consecration is done.||");
+
+        if (testbit(%roving_elves_bits, ^roving_bit_seed_handed_in) = ^true) {
+            $text = append($text, "@str@Eluned told me that I must acquire the old consecration seed|@str@from the guardian spirit in Glarial's old tomb.||");
+            $text = append($text, "@str@Having defeated the guardian spirit I found the old|@str@consecration seed.||");
+            // guess: I couldn't find the journal after leaving in the middle of the handover.
+            $text = append($text, "@dbl@I have given the seed to Eluned. I should return to her so she can finish re-enchanting it.");
+        } else if (inv_total(inv, roving_old_consecration_seed) > 0 | inv_total(bank, roving_old_consecration_seed) > 0) {
+            $text = append($text, "@str@Eluned told me that I must acquire the old consecration seed|@str@from the guardian spirit in Glarial's old tomb.||");
+            $text = append($text, "Once I have the old seed I will need to return to Eluned, who will re-enchant it for me.||");
+            $text = append($text, "Having defeated the guardian spirit I found the old consecration seed.");
+        } else {
+            $text = append($text, "@dre@Eluned@dbl@ told me that I must acquire the @dre@old consecration seed@dbl@ from the @dre@guardian spirit@dbl@ in Glarial's old tomb.||");
+            $text = append($text, "Once I have the old seed I will need to return to Eluned, who will re-enchant it for me.||");
+        }
+    case ^roving_enchanted_seed : //video: https://www.youtube.com/watch?v=5Q5qFgHd-M8&t=160 https://www.youtube.com/watch?v=kOznXR1PbY0&t=155
+        $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+        $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I|@str@had emptied into the chalice of eternity.||");
+        $text = append($text, "@str@When he was told where his grandmother's remains were, he|@str@told me that elven tombs need consecration.||");
+        $text = append($text, "@str@When I offered to help he said I should talk with Eluned, she|@str@will tell me how elven consecration is done.||");
+        $text = append($text, "@str@Eluned told me that I must acquire the old consecration seed|@str@from the guardian spirit in Glarial's old tomb.||");
+        $text = append($text, "@str@Once I have the old seed I will need to return to Eluned,|@str@who will re-enchant it for me.||");
+        $text = append($text, "@str@Having defeated the guardian spirit I found the old|@str@consecration seed.||");
+        $text = append($text, "@str@I have given the seed to Eluned, who put new life into it by|@str@singing at it.||");
+        $text = append($text, "@dbl@I have now been told I must plant the @dre@consecration seed@dbl@ in @dre@Glarial's new resting place.");
+    case ^roving_planted_seed : //video: https://www.youtube.com/watch?v=zunL8UIiwHo&t=21
+        $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+        $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I|@str@had emptied into the chalice of eternity.||");
+        $text = append($text, "@str@When he was told where his grandmother's remains were, he|@str@told me that elven tombs need consecration.||");
+        $text = append($text, "@str@When I offered to help he said I should talk with Eluned, she|@str@will tell me how elven consecration is done.||");
+        $text = append($text, "@str@Eluned told me that I must acquire the old consecration seed|@str@from the guardian spirit in Glarial's old tomb.||");
+        $text = append($text, "@str@Once I have the old seed I will need to return to Eluned,|@str@who will re-enchant it for me.||");
+        $text = append($text, "@str@Having defeated the guardian spirit I found the old|@str@consecration seed.||");
+        $text = append($text, "@str@I have given the seed to Eluned, who put new life into it by|@str@singing at it.||");
+        $text = append($text, "@str@I have now been told I must plant the consecration seed in|@str@Glarial's new resting place.||");
+        $text = append($text, "@dbl@Planting the seed gave a surprising result as it grew into a small crystal tree. I guess I should go tell @dre@Islwyn@dbl@ the good news.");
+    case ^roving_complete :
+        $text = append($text, "@str@I have met an elf called Islwyn, the grandson of Baxtorian|@str@and Glarial.||");
+        $text = append($text, "@str@Islwyn asked me about his grandmother's remains, which I|@str@had emptied into the chalice of eternity.||");
+        $text = append($text, "@str@When he was told where his grandmother's remains were, he|@str@told me that elven tombs need consecration.||");
+        $text = append($text, "@str@When I offered to help he said I should talk with Eluned, she|@str@will tell me how elven consecration is done.||");
+        $text = append($text, "@str@Eluned told me that I must acquire the old consecration seed|@str@from the guardian spirit in Glarial's old tomb.||");
+        $text = append($text, "@str@Once I have the old seed I will need to return to Eluned,|@str@who will re-enchant it for me.||");
+        $text = append($text, "@str@Having defeated the guardian spirit I found the old|@str@consecration seed.||");
+        $text = append($text, "@str@I have given the seed to Eluned, who put new life into it by|@str@singing at it.||");
+        $text = append($text, "@str@I have now been told I must plant the consecration seed in|@str@Glarial's new resting place.||");
+        $text = append($text, "@str@Planting the seed gave a surprising result as it grew into a|@str@small crystal tree. I guess I should go tell Islwyn the good|@str@news.||");
+        $text = append($text, "@str@Islwyn was so happy to hear about the consecration that he|@str@gave me a gift and said I can come back and get a new elf|@str@bow or shield any time.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+}
+~quest_journal("Roving Elves", $text);

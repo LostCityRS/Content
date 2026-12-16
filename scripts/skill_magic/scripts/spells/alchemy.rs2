@@ -97,12 +97,17 @@ switch_obj($item) {
         ~try_add_macro_cube;
         return(false);
     case default :
-        if(oc_category($item) = kitten) {
+        if (oc_category($item) = kitten) {
             mes("You can't do that to a defenceless kitten!");
             return(false);
         }
-        if(oc_category($item) = cat | oc_category($item) = overgrown) { // you can alch witches cat (RS3)
+        if (oc_category($item) = cat | oc_category($item) = overgrown) { // you can alch witches cat (RS3)
             mes("You can't do that to a defenceless cat!"); // https://youtu.be/jZUswQjpW4A?t=93
+            return(false);
+        }
+        // Check the unnoted item so notes get the same crystal message.
+        if (oc_param(oc_uncert($item), crystal_degradedstate) ! null) {
+            mes("You can't do that to elven crystal!");
             return(false);
         }
         if (oc_param($item, no_alchemy) = ^true) {
@@ -110,7 +115,7 @@ switch_obj($item) {
             return(false);
         }
 }
-// this goes after all these alchemy checks
+// Item-specific refusals take precedence over the Castle Wars restriction.
 if (~in_castlewars_game(coord) = true | ~in_castlewars_waitingroom(coord) = true) {
     mes("You can't use this spell inside the Castle Wars arena."); // osrs
     return(false);

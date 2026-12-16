@@ -1,0 +1,218 @@
+// Description: Handles Ilfeen's roaming, crystal seed service, and book offer.
+// Author: thing1
+// Created: 2026-12-13
+// Version: 1.0.0
+
+// Dialogue below uses period clips and the pre-Song of the Elves transcript (from 2019 OSRS).
+// wiki: https://oldschool.runescape.wiki/w/Transcript:Ilfeen?oldid=8475197
+// wiki: https://oldschool.runescape.wiki/w/Update:Wilderness_Capes,_and_Changes
+// wiki: Seed-price tiers and shared discount: https://oldschool.runescape.wiki/w/Ilfeen?oldid=9751199
+// The wiki has two different answers on whether partial repairs count towards the discount.
+// wiki: The 2011 and 2012 articles say partial repairs advance the discount.
+// https://runescape.wiki/w/Ilfeen?oldid=5083760
+// https://runescape.wiki/w/Ilfeen?oldid=6223757
+// wiki: 2019 OSRS article says they do not: https://oldschool.runescape.wiki/w/Ilfeen?oldid=9751199
+// wiki: The 2007-2010 revisions describe seed enchanting, the date partial repairs were added is unclear.
+// https://runescape.wiki/w/Ilfeen?oldid=284556
+// https://runescape.wiki/w/Ilfeen?oldid=799180
+// https://runescape.wiki/w/Ilfeen?oldid=1943755
+// https://runescape.wiki/w/Ilfeen?oldid=3559206
+// video: In 2011 Ilfeen offers to restore equipment that still has charges: https://www.youtube.com/watch?v=cYL4bbudvAg&t=132
+// I could verify seed enchanting for this period, the 2006 partial-recharge dialogue and prices are still unverified.
+
+// ====================================================================================================
+// Roaming timer
+// ====================================================================================================
+[ai_timer,roving_update_female_woodelf]
+// guess: I couldn't pin down the departure delays, animation or exact second tile from the old clips.
+// video: The 2008 guide describes Ilfeen changing locations: https://www.youtube.com/watch?v=GQjpr67hv-c&t=6
+// wiki: Legacy Isafdar locations: https://oldschool.runescape.wiki/w/Ilfeen#Locations
+// wiki: See the later timing notes here: https://oldschool.runescape.wiki/w/Ilfeen#Trivia
+// guess: I kept the five-minute timer. I couldn't measure a full cycle in a period clip.
+// The north-east spawn is already present in maps/m35_50.jm2. Move that NPC between both clearings.
+def_boolean $main_location = inzone(0_35_50_0_0, 0_35_50_63_63, npc_coord);
+// Departure overhead text still needs a period source.
+npc_delay(0);
+npc_anim(human_pickupfloor, 0);
+npc_delay(1);
+if ($main_location = false) {
+    npc_telejump(^roving_coord_main_ilfeen);
+    return;
+}
+npc_telejump(^roving_coord_alt_ilfeen);
+
+
+// ====================================================================================================
+// Meeting Ilfeen
+// ====================================================================================================
+[opnpc1,roving_update_female_woodelf]
+
+
+// ====================================================================================================
+// Roving Elves - Before Stage COMPLETE (%roving_elves_quest < ^roving_complete)
+// Meeting Ilfeen before completing the quest
+// ====================================================================================================
+if (%roving_elves_quest < ^roving_complete) {
+    // guess: This is from a later transcript.
+    ~chatnpc("<p,neutral>Good day, what are you doing all the way out here?");
+    ~chatplayer("<p,neutral>I'm just wandering, it's a lovely day for a walk in the woods.");
+    ~chatnpc("<p,neutral>It is that.");
+    ~chatplayer("<p,neutral>Well I shouldn't keep you, see you later.");
+    ~chatnpc("<p,neutral>Bye.");
+    return;
+}
+
+
+// ====================================================================================================
+// Roving Elves - Stage COMPLETE (^roving_complete)
+// Meeting Ilfeen after completing the quest
+// ====================================================================================================
+if (testbit(%roving_elves_bits, ^roving_bit_ilfeen_met) = ^false) {
+    // video: First meeting and seed explanation: https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=171
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,neutral>Hey ya, you're the human that helped my friend Islwyn, aren't you? He told me that he'd given you some crystal equipment.");
+    ~chatplayer("<p,neutral>That's right, why?");
+    ~chatnpc("<p,neutral>When it reverts to seed, bring it to me and I'll chant it for you.");
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_bit_ilfeen_met);
+} else {
+    // video: Repeat greeting: https://www.youtube.com/watch?v=tRVE2u-84mU&t=216
+    ~chatplayer("<p,neutral>Hello again.");
+    ~chatnpc("<p,neutral>Hey ya.");
+    ~chatplayer("<p,neutral>Are you still offering to chant seeds?");
+    // video: https://www.youtube.com/watch?v=eI7HMtJzaLk&t=395
+    ~chatnpc("<p,neutral>I am, but you'll need your own seed. I've none left.");
+}
+if (inv_total(inv, crystal_seed_old) <= 0) {
+    @roving_ilfeen_book;
+}
+
+~chatplayer("<p,neutral>It just happens I have a seed here, what can you do with it?");
+// Period wording predates the later Islwyn/halberd rewrite:
+// video: https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=174
+~chatnpc("<p,neutral>I can only make shields and bows. I've been trying halberds but just can't get the melody right yet.");
+def_int $choice = ~p_choice2("How much for a shield?", 1, "How much is the bow?", 2);
+// ----------------------------------------------------------------------------------------------------
+// > How much for a shield?
+// ----------------------------------------------------------------------------------------------------
+if ($choice = 1) {
+    @roving_ilfeen_shield("How much for a shield?");
+}
+// ----------------------------------------------------------------------------------------------------
+// > How much is the bow?
+// ----------------------------------------------------------------------------------------------------
+@roving_ilfeen_bow;
+
+// ----------------------------------------------------------------------------------------------------
+// Asking about the bow
+// ----------------------------------------------------------------------------------------------------
+[label,roving_ilfeen_bow]
+~chatplayer("<p,neutral>How much is the bow?");
+// Alternate-price option differs from the first shield question:
+// video: https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=177
+@roving_ilfeen_quote(roving_crystal_bow_1000, ^crystal_equip_bow_base_price, "How much is the shield?", false);
+
+// ----------------------------------------------------------------------------------------------------
+// Asking about the shield
+// ----------------------------------------------------------------------------------------------------
+[label,roving_ilfeen_shield](string $question)
+~chatplayer("<p,neutral><$question>");
+@roving_ilfeen_quote(roving_crystal_shield_1000, ^crystal_equip_shield_base_price, "How much is the bow?", true);
+
+
+// ----------------------------------------------------------------------------------------------------
+// Quoting and enchanting crystal equipment
+// ----------------------------------------------------------------------------------------------------
+[label,roving_ilfeen_quote](namedobj $item, int $base_price, string $other, boolean $shield)
+def_int $price = scale(calc(^crystal_equip_chant_price_steps - min(%roving_update_ilfeen_chant, ^crystal_equip_max_discount_chants)), ^crystal_equip_chant_price_steps, $base_price);
+def_string $price_text = append(tostring(calc($price / 1000)), ",000");
+if (%roving_update_ilfeen_chant = 0) {
+    // video: Price punctuation and first quote: https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=176
+    ~chatnpc("<p,neutral>As this is the first one I've made for you it will be <$price_text> coins. The cost should get cheaper as I get to know your resonance.");
+} else {
+    // Repeat quotes omit the thousands separator used by the first quote:
+    // video: https://www.youtube.com/watch?v=QLi-HYh_7Tc&t=293
+    ~chatnpc("<p,neutral>As I've chanted for you before, it's a little easier, only <tostring($price)> coins this time.");
+}
+def_int $choice = ~p_choice3("I'll take it.", 1, $other, 2, "I can't afford that.", 3);
+// ----------------------------------------------------------------------------------------------------
+// >> How much is the bow? / How much is the shield?
+// ----------------------------------------------------------------------------------------------------
+if ($choice = 2) {
+    if ($shield = true) {
+        @roving_ilfeen_bow;
+    }
+    @roving_ilfeen_shield("How much is the shield?");
+}
+// ----------------------------------------------------------------------------------------------------
+// >> I can't afford that.
+// ----------------------------------------------------------------------------------------------------
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>I can't afford that.");
+    return;
+}
+// ----------------------------------------------------------------------------------------------------
+// >> I'll take it.
+// ----------------------------------------------------------------------------------------------------
+~chatplayer("<p,neutral>I'll take it.");
+if (inv_total(inv, crystal_seed_old) = 0) {
+    ~mesbox("You need a crystal seed and <$price_text> coins."); // guess: Couldn't find the missing-seed screen, so the wording and box are a guess.
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    // video: Failed purchase and closing: https://www.youtube.com/watch?v=tRVE2u-84mU&t=266
+    ~chatnpc("<p,neutral>Sorry, you don't have enough coins.");
+    ~chatplayer("<p,neutral>I'd best go earn some gold then.");
+    ~chatnpc("<p,neutral>Well good luck.");
+    return;
+}
+// Consuming the non-stackable seed guarantees space for its replacement.
+inv_del(inv, crystal_seed_old, 1);
+inv_del(inv, coins, $price);
+inv_add(inv, $item, 1);
+%roving_update_ilfeen_chant = min(calc(%roving_update_ilfeen_chant + 1), ^crystal_equip_max_discount_chants);
+if ($shield = true) {
+    // Later wiki transcript, not a verified period shield exchange:
+    // wiki: https://oldschool.runescape.wiki/w/Transcript:Ilfeen?oldid=8475197
+    // guess: The later wiki has this shield box, I couldn't find the 2006 shield handover.
+    ~objbox($item, "Ilfeen hands you a crystal shield.", ^roving_objbox_scale, 0, 0);
+} else {
+    // video: https://www.youtube.com/watch?v=D9Ks5QKT7c8&t=179
+    ~objbox($item, "Ilfeen hands you a bow.", ^roving_objbox_scale, 0, 0);
+}
+~chatplayer("<p,neutral>Thanks.");
+@roving_ilfeen_book;
+
+
+// ----------------------------------------------------------------------------------------------------
+// Offering the crystal singing book
+// ----------------------------------------------------------------------------------------------------
+[label,roving_ilfeen_book]
+// First choice without a seed. Third if you buy straight away from the first quote.
+if (inv_total(inv, roving_crystal_book) = 0 & inv_total(bank, roving_crystal_book) = 0) {
+    ~chatnpc("<p,neutral>If it helps I have a book here that will tell you about crystal chanting.");
+    def_int $choice = ~p_choice2("That sounds great.", 1, "I don't need it, thanks.", 2);
+    // ----------------------------------------------------------------------------------------------------
+    // > That sounds great.
+    // >>> That sounds great.
+    // ----------------------------------------------------------------------------------------------------
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral>That sounds great.");
+        if (inv_freespace(inv) = 0) {
+            ~mesbox("You don't have enough inventory space."); //guess: Couldn't find the book offer with a full inventory. The wording and box are a guess.
+            return;
+        }
+        inv_add(inv, roving_crystal_book, 1);
+        // video: https://www.youtube.com/watch?v=1eOuw1oBifo&t=284
+        ~objbox(roving_crystal_book, "Ilfeen hands you a book.", ^roving_objbox_scale, 0, 0);
+        ~chatplayer("<p,neutral>Thanks, I'll read all about it.");
+    } else {
+        // ----------------------------------------------------------------------------------------------------
+        // > I don't need it, thanks.
+        // >>> I don't need it, thanks.
+        // ----------------------------------------------------------------------------------------------------
+        ~chatplayer("<p,neutral>I don't need it, thanks.");
+    }
+}
+// video: https://www.youtube.com/watch?v=1eOuw1oBifo&t=286
+~chatnpc("<p,neutral>Well good luck.");
+~chatplayer("<p,neutral>Goodbye Ilfeen.");

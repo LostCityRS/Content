@@ -22,11 +22,11 @@ if ($rhand = null) {
 if (%damagestyle = ^style_ranged_rapid) {
     %action_delay = sub(%action_delay, 1);
 }
-// this can be either the quiver or rhand.
-def_obj $ammo = ~player_ranged_check_ammo($rhand);
-if ($ammo = null) {
-    p_stopaction;
-    ~update_all($rhand);
+
+def_boolean $can_fire;
+def_obj $ammo;
+$can_fire, $ammo = ~player_ranged_prepare_ammo($rhand);
+if ($can_fire = false) {
     return;
 }
 
@@ -58,10 +58,12 @@ if (~player_npc_hit_roll(%damagetype) = true) {
     npc_heropoints($damage_capped);
 }
 
-def_int $poison_severity = oc_param($ammo, poison_severity);
-if ($damage > 0 & $poison_severity > 0 & random(8) = 0) { // 1/8 chance to poison
-    // poison npc
-    ~npc_poison_start(max(sub($poison_severity, 14), 0)); // lowered by 14 if ranged attack
+if ($ammo ! null) {
+    def_int $poison_severity = oc_param($ammo, poison_severity);
+    if ($damage > 0 & $poison_severity > 0 & random(8) = 0) { // 1/8 chance to poison
+        // poison npc
+        ~npc_poison_start(max(sub($poison_severity, 14), 0)); // lowered by 14 if ranged attack
+    }
 }
 
 p_opnpc(2);
@@ -76,6 +78,19 @@ npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
 if (npc_param(defend_sound) ! null) {
     sound_synth(npc_param(defend_sound), 0, sub($delay, 30)); // delay 1 client tick for the hit queue
 }
+
+[proc,player_ranged_prepare_ammo](obj $rhand)(boolean, obj)
+// Crystal bows can fire even with an empty quiver.
+if (oc_category($rhand) = weapon_chargebow) {
+    return(true, null);
+}
+def_obj $ammo = ~player_ranged_check_ammo($rhand);
+if ($ammo = null) {
+    p_stopaction;
+    ~update_all($rhand);
+    return(false, null);
+}
+return(true, $ammo);
 
 [proc,player_ranged_check_ammo](obj $rhand)(obj)
 def_category $weapon_cat = oc_category($rhand);
@@ -105,11 +120,25 @@ if (oc_param($ammo, levelrequire) > oc_param($rhand, levelrequire)) { //todo con
 
 return($ammo);
 
+[proc,player_ranged_launch_spotanim](category $weapon_cat, obj $ammo)
+if ($weapon_cat = weapon_chargebow) {
+    spotanim_pl(sp_attack_glow_arrow_launch, 96, 0);
+    return;
+}
+if ($ammo = ogre_arrow) {
+    spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
+    return;
+}
+spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+
 [proc,player_ranged_use_weapon](obj $rhand, obj $ammo)(int)
-if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
-else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+def_category $weapon_cat = oc_category($rhand);
+~player_ranged_launch_spotanim($weapon_cat, $ammo);
 def_int $delay = 30;
-switch_category(oc_category($rhand)) {
+switch_category($weapon_cat) {
+    case weapon_chargebow :
+        $delay = ~npc_projectile(coord, npc_uid, sp_attack_glow_arrow_travel, 40, 36, 41, 15, 5, 11, 5);
+        ~roving_crystal_use(^wearpos_rhand);
     case weapon_bow, weapon_crossbow : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
         ~ranged_dropammo_npc($ammo, divide($delay, 30));
@@ -142,7 +171,8 @@ if (~in_duel_arena(coord) = true) {
     return;
 }
 inv_del(worn, holy_water, 1);
-if (inv_freespace(worn) > 0) {
-    inv_add(worn, smashed_glass, 1);
-    inv_dropitem_delayed(worn, $coord, smashed_glass, 1, ^lootdrop_duration, $delay);
+if (inv_freespace(worn) <= 0) {
+    return;
 }
+inv_add(worn, smashed_glass, 1);
+inv_dropitem_delayed(worn, $coord, smashed_glass, 1, ^lootdrop_duration, $delay);

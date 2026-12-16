@@ -14,6 +14,9 @@ if (p_finduid(uid) = true) {
         mes("[DEBUG]: No wearpos set on <oc_debugname($obj)>");
         return;
     }
+    if (oc_param($obj, crystal_degradedstate) ! null & ~roving_crystal_can_equip($obj) = false) {
+        return;
+    }
     if (~duel_arena_equip_check($obj) = false) {
         return;
     }
