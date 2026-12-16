@@ -60,7 +60,11 @@ def_obj $body = inv_getobj(worn, ^wearpos_torso);
 def_obj $legs = inv_getobj(worn, ^wearpos_legs);
 def_obj $lhand = inv_getobj(worn, ^wearpos_lhand);
 def_obj $hands = inv_getobj(worn, ^wearpos_hands);
-if(($lhand ! null & oc_category($lhand) = armour_shield) | ($hands ! null & oc_category($hands) = armour_hands) | ($head ! null & oc_category($head) = armour_helmet) | ($body ! null & oc_category($body) = armour_body) | ($legs ! null &oc_category($legs) = armour_legs)) {
+if (($lhand ! null & (oc_category($lhand) = armour_shield | oc_category($lhand) = armour_chargeshield))
+    | ($hands ! null & oc_category($hands) = armour_hands)
+    | ($head ! null & oc_category($head) = armour_helmet)
+    | ($body ! null & oc_category($body) = armour_body)
+    | ($legs ! null & oc_category($legs) = armour_legs)) {
     return (true);
 }
 return (false);

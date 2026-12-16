@@ -17,6 +17,10 @@
 // Planting the consecration seed
 // ====================================================================================================
 [opheld1,roving_new_consecration_seed]
+if (%roving_elves_quest ! ^roving_enchanted_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
 if (inv_total(inv, spade) = 0) {
     ~mesbox("You need a spade to be able to plant the seed.");
     return;
@@ -64,7 +68,7 @@ loc_anim(roving_crystal_growth_anim);
 // Elf camp departures
 // ====================================================================================================
 [label,roving_elves_roam]
-// Check which camp we're at before npc_add points us at the new NPC.
+// Check which camp we're leaving before moving the pair.
 def_boolean $main_location = inzone(0_35_49_0_0, 0_35_49_63_63, npc_coord);
 // video: Observed departure wording: https://www.youtube.com/watch?v=hJ_QIMovynQ&t=160
 npc_say("It is time we left.");
@@ -78,34 +82,35 @@ if (.npc_find(npc_coord, roving_female_woodelf, 16, 0) = false) {
 }
 .npc_say("Yes, let us move on.");
 npc_delay(1);
-npc_del;
-.npc_del;
-
 // ----------------------------------------------------------------------------------------------------
 // Leaving the alternate camp.
 // ----------------------------------------------------------------------------------------------------
 if ($main_location = false) {
-    // The permanent camp respawns on its own. Leave remains at the alternate camp.
+    // Restore the static fire if the scenery timer hasn't run yet.
+    if (loc_find(^roving_coord_main_location, roving_fire_remains) = true) {
+        loc_change(roving_fire, ^roving_roam_ticks);
+    }
     obj_addall(^roving_coord_alt_location, ashes, 1, ^roving_camp_ashes_ticks);
-    loc_add(^roving_coord_alt_location, roving_fire_remains, 0, centrepiece_straight, ^roving_absence_ticks);
+    loc_add(^roving_coord_alt_location, roving_fire_remains, 0, centrepiece_straight, ^roving_alt_remains_ticks);
+    npc_telejump(^roving_coord_main_islwyn);
+    .npc_telejump(^roving_coord_main_eluned);
     return;
 }
 
 // ----------------------------------------------------------------------------------------------------
 // Leaving the permanent camp.
 // ----------------------------------------------------------------------------------------------------
-// Replace the permanent fire with searchable remains during the absence.
-if (loc_find(^roving_coord_main_location, roving_fire) = false) {
-    return;
+// Leave searchable remains at the empty camp until the pair returns.
+if (loc_find(^roving_coord_main_location, roving_fire) = true) {
+    loc_change(roving_fire_remains, ^roving_roam_ticks);
 }
-// Restore the permanent campfire when the elves respawn.
-loc_change(roving_fire_remains, ^roving_absence_ticks);
 obj_addall(^roving_coord_main_location, ashes, 1, ^roving_camp_ashes_ticks);
 
-// Spawn the elves at the alternate camp.
+// wiki: The pair alternates between camps. https://www.tip.it/runescape/shops/view/336-buy-new-crystal-equipment
+// Move the elves together so they can't appear at both camps.
 loc_add(^roving_coord_alt_location, roving_fire, 0, centrepiece_straight, ^roving_roam_ticks);
-npc_add(^roving_coord_alt_islwyn, roving_islwyn, ^roving_roam_ticks);
-npc_add(^roving_coord_alt_eluned, roving_female_woodelf, ^roving_roam_ticks);
+npc_telejump(^roving_coord_alt_islwyn);
+.npc_telejump(^roving_coord_alt_eluned);
 
 
 // ====================================================================================================

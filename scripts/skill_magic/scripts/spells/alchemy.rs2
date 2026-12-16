@@ -105,9 +105,8 @@ switch_obj($item) {
             mes("You can't do that to a defenceless cat!"); // https://youtu.be/jZUswQjpW4A?t=93
             return(false);
         }
-        // Check the unnoted category so notes get the same crystal message.
-        def_category $unnoted_category = oc_category(oc_uncert($item));
-        if ($unnoted_category = weapon_chargebow | $unnoted_category = armour_chargeshield) {
+        // Check the unnoted item so notes get the same crystal message.
+        if (oc_param(oc_uncert($item), crystal_degradedstate) ! null) {
             mes("You can't do that to elven crystal!");
             return(false);
         }

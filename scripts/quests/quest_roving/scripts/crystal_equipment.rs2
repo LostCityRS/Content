@@ -10,34 +10,32 @@
 // wiki: https://oldschool.runescape.wiki/w/Crystal_shield#Changes
 
 
-[opheld2,_weapon_chargebow] @roving_crystal_equip(ranged, last_slot);
-[opheld2,_armour_chargeshield] @roving_crystal_equip(defence, last_slot);
-
 // ----------------------------------------------------------------------------------------------------
 // Checking equipment requirements
 // ----------------------------------------------------------------------------------------------------
-[label,roving_crystal_equip](stat $skill, int $slot)
-if (p_finduid(uid) = false) {
-    return;
-}
+[proc,roving_crystal_can_equip](obj $item)(boolean)
 if (%roving_elves_quest < ^roving_complete) {
     //guess: I couldn't find the exact refusal message.
     mes("You have not earned the right to use this yet.");
     mes("You need to complete the Roving Elves quest first.");
-    return;
+    return(false);
+}
+def_stat $skill = defence;
+if (oc_wearpos($item) = ^wearpos_rhand) {
+    $skill = ranged;
 }
 if (stat_base($skill) < ^crystal_equip_combat_level | stat_base(agility) < ^crystal_equip_agility_level) {
     //video: Shield requirements message: https://www.youtube.com/watch?v=zunL8UIiwHo&t=399
     mes("You are not a high enough level to use this item.");
     if ($skill = ranged) {
         //guess: Used the shield message from the clip for the ranged message.
-        mes("You need to have a ranged level of 70 and an agility level of 50.");
-        return;
+        mes("You need to have a ranged level of <tostring(^crystal_equip_combat_level)> and an agility level of <tostring(^crystal_equip_agility_level)>.");
+        return(false);
     }
-    mes("You need to have a defence level of 70 and an agility level of 50.");
-    return;
+    mes("You need to have a defence level of <tostring(^crystal_equip_combat_level)> and an agility level of <tostring(^crystal_equip_agility_level)>.");
+    return(false);
 }
-~equip($slot);
+return(true);
 
 
 // ====================================================================================================
@@ -54,37 +52,32 @@ def_obj $item = inv_getobj(worn, $slot);
 if ($item = null) {
     return;
 }
-if (oc_param($item, crystal_degradedstate) = null) {
+def_namedobj $next = oc_param($item, crystal_degradedstate);
+if ($next = null) {
     return;
 }
 
 // The first use binds a tradeable new item, without losing a 1/10 stage.
 if ($item = roving_crystal_bow_new | $item = roving_crystal_shield_new) {
-    inv_setslot(worn, $slot, oc_param($item, crystal_degradedstate), 1);
-    $item = inv_getobj(worn, $slot);
+    inv_setslot(worn, $slot, $next, 1);
+    $item = $next;
+    $next = oc_param($item, crystal_degradedstate);
 }
 
+// The bow and shield each track uses within the current stage in the player's saved bits.
+def_int $counter_low = ^roving_shield_hits_low;
+def_int $counter_high = ^roving_shield_hits_high;
 if ($slot = ^wearpos_rhand) {
-    def_int $shots = calc(getbit_range(%roving_elves_bits, ^roving_bow_shots_low, ^roving_bow_shots_high) + 1);
-    if ($shots >= ^crystal_equip_charges_per_degradation) {
-        $shots = 0;
-    }
-    %roving_elves_bits = setbit_range_toint(%roving_elves_bits, $shots, ^roving_bow_shots_low, ^roving_bow_shots_high);
-    if ($shots ! 0) {
-        return;
-    }
-} else {
-    def_int $hits = calc(getbit_range(%roving_elves_bits, ^roving_shield_hits_low, ^roving_shield_hits_high) + 1);
-    if ($hits >= ^crystal_equip_charges_per_degradation) {
-        $hits = 0;
-    }
-    %roving_elves_bits = setbit_range_toint(%roving_elves_bits, $hits, ^roving_shield_hits_low, ^roving_shield_hits_high);
-    if ($hits ! 0) {
-        return;
-    }
+    $counter_low = ^roving_bow_shots_low;
+    $counter_high = ^roving_bow_shots_high;
+}
+def_int $uses = calc(getbit_range(%roving_elves_bits, $counter_low, $counter_high) + 1);
+if ($uses < ^crystal_equip_charges_per_degradation) {
+    %roving_elves_bits = setbit_range_toint(%roving_elves_bits, $uses, $counter_low, $counter_high);
+    return;
 }
 
-def_namedobj $next = oc_param($item, crystal_degradedstate);
+%roving_elves_bits = setbit_range_toint(%roving_elves_bits, 0, $counter_low, $counter_high);
 if ($next = crystal_seed_old) {
     //guess: I'm not sure where the seed went in 2006 if the inventory was full when the item ran out.
     inv_delslot(worn, $slot);

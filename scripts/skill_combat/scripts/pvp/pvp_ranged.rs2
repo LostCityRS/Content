@@ -10,7 +10,6 @@ if (%action_delay > map_clock) {
     p_opplayer(2);
     return;
 }
-// this can be either the quiver or rhand.
 def_obj $rhand = inv_getobj(worn, ^wearpos_rhand);
 if ($rhand = null) {
     %action_delay = add(map_clock, 4);
@@ -20,14 +19,10 @@ if ($rhand = null) {
 if (%damagestyle = ^style_ranged_rapid) {
     %action_delay = sub(%action_delay, 1);
 }
-def_category $weapon_cat = oc_category($rhand);
-def_obj $ammo = null;
-if ($weapon_cat ! weapon_chargebow) {
-    $ammo = ~player_ranged_check_ammo($rhand);
-}
-if ($ammo = null & $weapon_cat ! weapon_chargebow) {
-    p_stopaction;
-    ~update_all($rhand);
+def_boolean $can_fire;
+def_obj $ammo;
+$can_fire, $ammo = ~player_ranged_prepare_ammo($rhand);
+if ($can_fire = false) {
     return;
 }
 
@@ -53,10 +48,13 @@ if ($ammo ! null) {
     }
 }
 
+// The last shot can turn the weapon into a seed before the attack animation plays.
+def_seq $attack_anim = %com_attackanim;
+def_synth $attack_sound = %com_attacksound;
 def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
-anim(%com_attackanim, 0);
-sound_synth(%com_attacksound, 0, 0);
-.sound_synth(%com_attacksound, 0, 0);
+anim($attack_anim, 0);
+sound_synth($attack_sound, 0, 0);
+.sound_synth($attack_sound, 0, 0);
 
 .queue*(pvp_retaliate, calc($delay / 30))(uid);
 ~.pvp_damage(calc($delay / 30), $damage);
@@ -67,11 +65,10 @@ sound_synth(%com_attacksound, 0, 0);
 
 
 [proc,pvp_ranged_use_weapon](obj $rhand, obj $ammo)(int)
-if (oc_category($rhand) = weapon_chargebow) spotanim_pl(sp_attack_glow_arrow_launch, 96, 0);
-else if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
-else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+def_category $weapon_cat = oc_category($rhand);
+~player_ranged_launch_spotanim($weapon_cat, $ammo);
 def_int $delay = 30;
-switch_category(oc_category($rhand)) {
+switch_category($weapon_cat) {
     case weapon_chargebow :
         $delay = ~player_projectile(coord, .coord, .uid, sp_attack_glow_arrow_travel, 40, 36, 41, 15, 5, 11, 5);
         ~roving_crystal_use(^wearpos_rhand);

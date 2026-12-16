@@ -25,18 +25,21 @@
 // ====================================================================================================
 [ai_timer,roving_update_female_woodelf]
 // guess: I couldn't pin down the departure delays, animation or exact second tile from the old clips.
+// video: The 2008 guide describes Ilfeen changing locations: https://www.youtube.com/watch?v=GQjpr67hv-c&t=6
 // wiki: Legacy Isafdar locations: https://oldschool.runescape.wiki/w/Ilfeen#Locations
-// wiki: The 5-minute stay and 2.5-minute absence are listed here: https://oldschool.runescape.wiki/w/Ilfeen#Trivia
-// The permanent north-east spawn is already present in maps/m35_50.jm2.
+// wiki: See the later timing notes here: https://oldschool.runescape.wiki/w/Ilfeen#Trivia
+// guess: I kept the five-minute timer. I couldn't measure a full cycle in a period clip.
+// The north-east spawn is already present in maps/m35_50.jm2. Move that NPC between both clearings.
 def_boolean $main_location = inzone(0_35_50_0_0, 0_35_50_63_63, npc_coord);
 // Departure overhead text still needs a period source.
 npc_delay(0);
 npc_anim(human_pickupfloor, 0);
 npc_delay(1);
-npc_del;
-if ($main_location = true) {
-    npc_add(^roving_coord_alt_ilfeen, roving_update_female_woodelf, ^roving_roam_ticks);
+if ($main_location = false) {
+    npc_telejump(^roving_coord_main_ilfeen);
+    return;
 }
+npc_telejump(^roving_coord_alt_ilfeen);
 
 
 // ====================================================================================================

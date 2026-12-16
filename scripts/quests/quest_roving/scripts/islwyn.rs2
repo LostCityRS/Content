@@ -58,27 +58,44 @@ if (%regicide_quest ! ^regicide_complete | %waterfall_quest ! ^waterfall_complet
 //video: Repeats the story after declining help: https://www.youtube.com/watch?v=IjslnEm1C6U&t=290
 ~chatplayer("<p,neutral>Hello there.");
 ~chatnpc("<p,neutral>Tell me again, what do you know of grandmother's remains?");
-@roving_islwyn_truth_or_lie;
+@roving_islwyn_tell_story(testbit(%roving_elves_bits, ^roving_bit_told_lie));
 
 
 // ====================================================================================================
-// Roving Elves - Stage NOT STARTED & GRANDMOTHER'S REMAINS (^roving_not_started, ^roving_grandmothers_remains)
+// Roving Elves - Stage NOT STARTED (^roving_not_started)
 // Choosing a story
 // ====================================================================================================
 [label,roving_islwyn_truth_or_lie]
 def_int $choice = ~p_choice3_header("Tell the truth?", 1, "Lie?", 2, "Leave the old elf be?", 3, "Do you want to;");
 // ----------------------------------------------------------------------------------------------------
+// > Leave the old elf be?
+// ----------------------------------------------------------------------------------------------------
+if ($choice ! 1 & $choice ! 2) {
+    ~chatplayer("<p,neutral>Sorry this holds no interest for me, good day.");
+    return;
+}
+if ($choice = 2) {
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_bit_told_lie);
+} else {
+    %roving_elves_bits = clearbit(%roving_elves_bits, ^roving_bit_told_lie);
+}
+// video: The quest turns yellow as the player starts telling the truth: https://www.youtube.com/watch?v=mRAozDH_1qI&t=195
+// rsprox: The OSRS dump also sets stage 1 before the offer to help.
+// guess: I used the same stage timing for the lie.
+%roving_elves_quest = ^roving_grandmothers_remains;
+~send_quest_progress_colour(questlist:roving_elves, %roving_elves_quest, ^roving_complete);
+@roving_islwyn_tell_story(testbit(%roving_elves_bits, ^roving_bit_told_lie));
+
+
+// ====================================================================================================
+// Roving Elves - Stage GRANDMOTHER'S REMAINS (^roving_grandmothers_remains)
+// Telling Islwyn the story
+// ====================================================================================================
+[label,roving_islwyn_tell_story](int $lied)
+// ----------------------------------------------------------------------------------------------------
 // > Tell the truth?
 // ----------------------------------------------------------------------------------------------------
-if ($choice = 1) {
-    %roving_elves_bits = clearbit(%roving_elves_bits, ^roving_bit_told_lie);
-    // The quest is already yellow when the player's truth dialogue is visible:
-    // video: https://www.youtube.com/watch?v=mRAozDH_1qI&t=195
-    // rsprox: puts stage 1 before the help offer. The old clip shows it turning yellow earlier, as the truth line comes up.
-    if (%roving_elves_quest = ^roving_not_started) {
-        %roving_elves_quest = ^roving_grandmothers_remains;
-    }
-    ~send_quest_progress_colour(questlist:roving_elves, %roving_elves_quest, ^roving_complete);
+if ($lied = ^false) {
     ~chatplayer("<p,neutral>It's a bit of a long tale, but to cut the story short, her remains reside in Baxtorian's home. I thought it's where she'd want to be. It was I that removed your grandmother's ashes.");
     // This clip shows Islwyn's response to the truth choice:
     // video: https://www.youtube.com/watch?v=mRAozDH_1qI&t=196
@@ -89,24 +106,10 @@ if ($choice = 1) {
 // ----------------------------------------------------------------------------------------------------
 // > Lie?
 // ----------------------------------------------------------------------------------------------------
-if ($choice = 2) {
-    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_bit_told_lie);
-    // Same story-selection boundary as the truth branch:
-    // guess: I used the same stage timing for the lie. The clip only shows when the truth branch starts.
-    // video: Truth timing only, not proof of this lie branch: https://www.youtube.com/watch?v=mRAozDH_1qI&t=195
-    if (%roving_elves_quest = ^roving_not_started) {
-        %roving_elves_quest = ^roving_grandmothers_remains;
-    }
-    ~send_quest_progress_colour(questlist:roving_elves, %roving_elves_quest, ^roving_complete);
-    ~chatplayer("<p,neutral>I overheard someone in the pub talking about her, they talked of leaving her remains in the home of a guy called Baxtorian, under a waterfall.");
-    ~chatnpc("<p,neutral>Really... Grandfather's home? That's where we wanted to leave Glarial's ashes to rest, but we could never work out how to enter...");
-    ~chatnpc("<p,neutral>This is no good... Her resting place must be consecrated.");
-    @roving_islwyn_help_choice;
-}
-// ----------------------------------------------------------------------------------------------------
-// > Leave the old elf be?
-// ----------------------------------------------------------------------------------------------------
-~chatplayer("<p,neutral>Sorry this holds no interest for me, good day.");
+~chatplayer("<p,neutral>I overheard someone in the pub talking about her, they talked of leaving her remains in the home of a guy called Baxtorian, under a waterfall.");
+~chatnpc("<p,neutral>Really... Grandfather's home? That's where we wanted to leave Glarial's ashes to rest, but we could never work out how to enter...");
+~chatnpc("<p,neutral>This is no good... Her resting place must be consecrated.");
+@roving_islwyn_help_choice;
 
 
 // ====================================================================================================
