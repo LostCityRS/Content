@@ -15,8 +15,8 @@
 [if_button,leather_crafting:com_120] @craft_leather(leather_vambraces, 10);
 
 [if_button,leather_crafting:com_125] @craft_leather(leather_chaps, 1);
-[if_button,leather_crafting:com_124] @craft_leather(leather_chaps, 1);
-[if_button,leather_crafting:com_123] @craft_leather(leather_chaps, 1);
+[if_button,leather_crafting:com_124] @craft_leather(leather_chaps, 5);
+[if_button,leather_crafting:com_123] @craft_leather(leather_chaps, 10);
 
 [if_button,leather_crafting:com_128] @craft_leather(coif, 1);
 [if_button,leather_crafting:com_127] @craft_leather(coif, 5);
@@ -156,6 +156,11 @@ if (inv_total(inv, $leather) < $leather_count) {
     $end = substring($a_dragonhide_x, string_indexof_string("Dragonhide", $a_dragonhide_x), string_length($a_dragonhide_x));
     mes("You don't have enough <lowercase($color)> Dragon Leather to make <substring($a_dragonhide_x, 0, string_indexof_string("Dragonhide", $a_dragonhide_x))>");
     mes("<$end>.");
+    anim(null, 20);
+    return;
+}
+if (stat(crafting) < $level) {
+    ~mesbox("You need a Crafting level of <tostring($level)> to make <db_getfield($product_data, craft_leather_table:name, 0)>.");
     anim(null, 20);
     return;
 }

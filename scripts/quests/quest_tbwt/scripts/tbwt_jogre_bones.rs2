@@ -2,7 +2,7 @@
 def_int $slot = last_useslot;
 mes("You gingerly place the Jogre bones in the furnace.");
 anim(human_furnace, 0);
-sound_synth(furnace, 0, 0);
+sound_synth(furnace, 1, 0);
 inv_delslot(inv, $slot);
 p_delay(2);
 mes("You retrieve some burnt Jogre bones.");
@@ -11,7 +11,7 @@ inv_setslot(inv, $slot, tbwt_burnt_jogre_bones, 1);
 stat_advance(cooking, 250);
 
 [label,tbwt_jogre_bones_superheat]
-sound_synth(superheat_all, 0, 0);
+sound_synth(superheat_all, 1, 0);
 spotanim_pl(superheatitem_casting, 92, 0);
 anim(human_castsuperheatitem, 0);
 // delete runes and give xp
@@ -21,30 +21,6 @@ stat_advance(magic, 530);
 stat_advance(cooking, 250);
 inv_setslot(inv, last_slot, tbwt_burnt_jogre_bones, 1);
 p_delay(1);
-
-[label,light_jogre_bones_ground]
-if (stat(firemaking) < 30) {
-    mes("You need a firemaking level of 30 to burn Jogre bones.");
-    mes("You could find some other way of burning them.");
-    return;
-}
-if (~area_allow_loc_add(obj_coord) = false) {
-    mes("You can't light a fire here.");
-    return;
-}
-// check if they have tinderbox
-if(inv_total(inv, tinderbox) < 1) {
-    mes("You need a tinderbox to light a fire.");
-    return;
-}
-p_stopaction;
-anim(human_createfire, 0);
-sound_synth(tinderbox_strike, 0, 0);
-mes("You attempt to light the Jogre Bones.");
-// no hidden op, i guess it was prob just delayed?
-p_delay(3);
-~push_player(obj_coord);
-~firemaking_jogre_bones_success(obj_coord);
 
 [label,light_jogre_bones_inv](int $slot)
 if (stat(firemaking) < 30) {
@@ -65,17 +41,34 @@ if(inv_total(inv, tinderbox) < 1) {
 inv_dropslot(inv, coord, $slot, ^lootdrop_duration);
 p_stopaction;
 anim(human_createfire, 0);
-sound_synth(tinderbox_strike, 0, 0);
+sound_synth(tinderbox_strike, 1, 0);
 mes("You attempt to light the Jogre Bones.");
-// no hidden op, i guess it was prob just delayed?
-p_delay(3);
-~push_player(obj_coord);
-~firemaking_jogre_bones_success(obj_coord);
+walktrigger(clear_jogre_timer);
+settimer(light_jogre_bones, 3);
+
+[walktrigger,clear_jogre_timer]
+if(gettimer(light_jogre_bones) > 0) {
+    cleartimer(light_jogre_bones);
+}
+
+[timer,light_jogre_bones]
+if(obj_find(coord, tbwt_jogre_bones) = true) {
+    if(stat_random(firemaking, 64, 512) = true) { // fm roll
+        cleartimer(light_jogre_bones);
+        ~push_player(obj_coord);
+        ~firemaking_jogre_bones_success(obj_coord);
+    } else { // replay anim + sound on fail
+        anim(human_createfire, 0);
+        sound_synth(tinderbox_strike, 1, 0);
+    }
+    return;
+}
+cleartimer(light_jogre_bones);
 
 [proc,firemaking_jogre_bones_success](coord $fire_coord)
 obj_del;
 stat_advance(firemaking, 900);
-sound_synth(fire_lit, 0, 0);
+sound_synth(fire_lit, 1, 0);
 facesquare($fire_coord);
 //mes("<tostring(map_clock)>, <tostring(%action_delay)>: The fire catches and the logs begin to burn.");
 mes("The fire catches and the bones begin to burn.");
@@ -83,8 +76,7 @@ def_int $delay = calc(25 + random(25));
 // Temp note: dur does not need updated
 loc_add($fire_coord, bones_in_paste_fire, 1, centrepiece_straight, $delay);
 
-// -2 to match osrs behavior. Potentially this is an engine problem with world_delay being too slow though
-world_delay(add($delay, -2));
+world_delay($delay); // todo: check delay length?
 obj_addall($fire_coord, tbwt_burnt_jogre_bones, 1, 100);
 
 [label,explode_cooked_jogre_bones](obj $bones)
@@ -94,11 +86,11 @@ if(stat(cooking) < 30) {
     return;
 }
 anim(human_cooking, 0); // same on fire/range
-sound_synth(fry, 0, 0);
+sound_synth(fry, 1, 0);
 inv_del(inv, $bones, 1);
 p_delay(2);
 mes("The cooked karambwanji paste catches fire and explodes.");
 inv_add(inv, ashes, 1);
-sound_synth(explosion, 0, 0);
+sound_synth(explosion, 1, 0);
 spotanim_map(smokepuff, coord, 160, 0);
 ~damage_self(2);

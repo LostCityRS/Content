@@ -1,4 +1,4 @@
-[oploc1,loc_2712]
+[oploc1,chefdoor]
 def_boolean $is_inside = ~check_axis(coord, loc_coord, loc_angle);
 if ($is_inside = false) {
     if (stat(cooking) < 32) {
@@ -12,7 +12,7 @@ if ($is_inside = false) {
         return;
     }
     if (inv_total(worn, chefs_hat) < 1) {
-        ~chatnpc_specific("Head chef", head_chef, "<p,neutral>You can't come in here unless you're wearing a chef's hat, or something like that.");
+        ~chatnpc_specific("Head chef", head_chef, "<p,neutral>You can't come in here unless you're wearing a chef's|hat."); // https://i.imgur.com/A9JnAzL.png
         return;
     }
 }

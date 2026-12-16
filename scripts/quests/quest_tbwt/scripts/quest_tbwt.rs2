@@ -1,20 +1,20 @@
 // PROC
 
 [proc,get_tbwt_timfraku_title]()(int)
-return (getbit_range(%tbwt_bits, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end));
+return (getbit_range(%tbwt_flags, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end));
 
 [proc,set_tbwt_timfraku_title](int $title)
-%tbwt_bits = setbit_range_toint(%tbwt_bits, $title, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end);
+%tbwt_flags = setbit_range_toint(%tbwt_flags, $title, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end);
 
 [proc,get_tbwt_tamayu_agility_count]()(int)
-return (getbit_range(%tbwt_bits, ^tbwt_tamayu_agility_count_start, ^tbwt_tamayu_agility_count_end));
+return (getbit_range(%tbwt_flags, ^tbwt_tamayu_agility_count_start, ^tbwt_tamayu_agility_count_end));
 
 [proc,set_tbwt_tamayu_agility_count](int $prog)
-%tbwt_bits = setbit_range_toint(%tbwt_bits, $prog, ^tbwt_tamayu_agility_count_start, ^tbwt_tamayu_agility_count_end);
+%tbwt_flags = setbit_range_toint(%tbwt_flags, $prog, ^tbwt_tamayu_agility_count_start, ^tbwt_tamayu_agility_count_end);
 
 [proc,tbwt_get_timfraku_title]()(string)
 def_string $title = "adventurer";
-switch_int(getbit_range(%tbwt_bits, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end)) {
+switch_int(getbit_range(%tbwt_flags, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end)) {
     case 0 : $title = "adventurer";
     case 1 : $title = "explorer";
     case 2 : $title = "wayfarer";
@@ -24,7 +24,7 @@ return ($title);
 
 [proc,tbwt_get_completed_timfraku_title]()(string)
 def_string $title = "Roving adventurer";
-switch_int(getbit_range(%tbwt_bits, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end)) {
+switch_int(getbit_range(%tbwt_flags, ^tbwt_timfraku_title_start, ^tbwt_timfraku_title_end)) {
     case 0 : $title = "Roving adventurer";
     case 1 : $title = "Travelling explorer";
     case 2 : $title = "Wandering wayfarer";
@@ -135,12 +135,7 @@ mes("You really, really do not want to eat that.");
 
 [opheldu,karamja_rum]
 switch_obj(last_useitem) {
-    case banana :
-        anim(rum_stuffing, 0);
-        inv_del(inv, banana, 1);
-        inv_del(inv, karamja_rum, 1);
-        inv_add(inv, tbwt_banana_in_karamja_rum, 1);
-        mes("You stuff the banana into the neck of the bottle. You begin to wonder why.");
+    case banana : @make_banana_rum;
     case tbwt_sliced_banana :
         inv_del(inv, tbwt_sliced_banana, 1);
         inv_del(inv, karamja_rum, 1);
@@ -152,6 +147,13 @@ switch_obj(last_useitem) {
         mes("You pour some of the Karamjan rum over the silk.");
     case default : ~displaymessage(^dm_default);
 }
+
+[label,make_banana_rum]
+anim(rum_stuffing, 0);
+inv_del(inv, banana, 1);
+inv_del(inv, karamja_rum, 1);
+inv_add(inv, tbwt_banana_in_karamja_rum, 1);
+mes("You stuff the banana into the neck of the bottle. You begin to wonder why.");
 
 [opheldu,tbwt_monkey_corpse]
 def_obj $item = last_useitem;
@@ -179,11 +181,16 @@ switch_obj(last_useitem) {
 [opheldu,banana]
 def_obj $item = last_useitem;
 if ((oc_category($item) = weapon_polearm) | (oc_category($item) = weapon_spear) | (oc_category($item) = weapon_slash) | (oc_category($item) = weapon_stab) | ($item = knife)) {
-    anim(banana_slicing, 0);
-    mes("You deftly chop the bananas into slices.");
-    inv_del(inv, banana, 1);
-    inv_add(inv, tbwt_sliced_banana, 1);
+    @slice_banana;
+} else if($item = karamja_rum) {
+    @make_banana_rum;
 }
+
+[label,slice_banana]
+anim(banana_slicing, 0);
+mes("You deftly chop the bananas into slices.");
+inv_del(inv, banana, 1);
+inv_add(inv, tbwt_sliced_banana, 1);
 
 [opheldu,tbwt_raw_karambwanji_paste]
 switch_obj(last_useitem) {
