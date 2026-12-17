@@ -37,8 +37,11 @@ inv_add(inv, $puzzle, 1);
 ~objbox($puzzle, $text, 250, 0, 0);
 
 [proc,progress_clue_hard](obj $current_clue, string $text)
-~trail_clue_progress;
+if (inv_total(inv, $current_clue) = 0) {
+    return;
+}
 inv_del(inv, $current_clue, 1);
+~trail_clue_progress;
 if(~trail_clue_hard_complete = true) {
     ~trail_clue_hard_reward;
 } else {
