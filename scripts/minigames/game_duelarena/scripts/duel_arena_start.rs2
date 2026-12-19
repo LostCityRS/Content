@@ -35,7 +35,7 @@ if (.finduid(%duel2accept) = true) {
     // - https://youtu.be/zMhQfzn4M0Y?list=PLn23LiLYLb1Zo7wVV7wY2Zj1VV4zz6LBK&t=64
     // But, reset buffs only if no potions is selected:
     // - https://web.archive.org/web/20050930213502/http://runevillage.com:80/rs2specialDuelingarena.php
-    //      - "No Potions: This means you can’t use Potions, if you used a Potion before the Duel its effects will be returned to normal."
+    //      - "No Potions: This means you can't use Potions, if you used a Potion before the Duel its effects will be returned to normal."
     // - In 2006, if you had the "No drinks" option selected, the 2nd menu would show  "Boosted stats will be restored." https://imgur.com/ETH1z4L
     if (testbit(%dueloptions, ^no_potions) = ^true) {
         ~stat_reset_boosts;
