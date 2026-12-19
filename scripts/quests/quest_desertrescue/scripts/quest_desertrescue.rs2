@@ -131,7 +131,7 @@ if(inv_total(inv, metal_key) > 0) {
 }
 mes("This gate needs a key in order to be opened.");
 
-// assuming this did exist pre-rework, from runeHQ: "MAKE SURE you don’t have armor or weapons on around the Mercenaries."
+// assuming this did exist pre-rework, from runeHQ: "MAKE SURE you don't have armor or weapons on around the Mercenaries."
 // this isn't an npc specfic timer/hunt (on osrs at least)
 [timer,mercenary_check]
 if(~inzone_coord_pair_table(mining_camp_zones, coord) = false) { 
@@ -901,5 +901,6 @@ p_opnpc(1);
 
 [queue,desertrescue_complete]
 %desertrescue = ^desertrescue_complete;
+session_log(^log_adventure, "Quest complete: Tourist Trap");
 // https://web.archive.org/web/20051025141912im_/http://runeweb.net/rathofdoom/quests/touristtrap/7.png
 ~send_quest_complete(questlist:desertrescue, bronze_dart, 200, ^desertrescue_questpoints, "You have completed the\\nTourist Trap Quest!");
