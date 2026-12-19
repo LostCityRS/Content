@@ -51,6 +51,7 @@ inv_add(inv, crystalshard_necklace_unstrung, 1);
 // not queued
 if (%hauntedmine = ^hauntedmine_rewarddoor_found) {
     %hauntedmine = ^hauntedmine_complete;
+    session_log(^log_adventure, "Quest complete: Haunted Mine");
     stat_advance(strength, 220000);
     ~send_quest_complete(questlist:hauntedmine, crystalshard_necklace, 250, 2, "You have completed the\\nHaunted Mine Quest!");
 }

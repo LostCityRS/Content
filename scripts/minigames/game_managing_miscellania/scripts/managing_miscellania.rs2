@@ -97,14 +97,7 @@ p_countdialog;
 def_int $requested_deposit = last_int;
 if_close;
 p_delay(0);
-def_int $coffer_space = sub(5000000, %misc_coffers);
-def_int $deposit_amt = $requested_deposit;
-
-if ($deposit_amt > $coffer_space) {
-    $deposit_amt = $coffer_space;
-} else if($deposit_amt > $inv_coins) {
-    $deposit_amt = $inv_coins;
-}
+def_int $deposit_amt = min($requested_deposit, min(sub(5000000, %misc_coffers), inv_total(inv, coins)));
 
 if ($deposit_amt > 0) {
     inv_del(inv, coins, $deposit_amt);
@@ -136,10 +129,12 @@ p_delay(0);
 if ($withdraw_amt > %misc_coffers) {
     $withdraw_amt = %misc_coffers;
 }
-%misc_coffers = sub(%misc_coffers, $withdraw_amt);
-inv_add(inv, coins, $withdraw_amt);
-wealth_event(^wealth_kingdom_withdrew_coffer, oc_debugname(coins), $withdraw_amt, $withdraw_amt);
-~mesbox("Withdrew <tostring($withdraw_amt)> coins."); // http://youtu.be/AHygmc-5hwI
+if ($withdraw_amt > 0) {
+    %misc_coffers = sub(%misc_coffers, $withdraw_amt);
+    inv_add(inv, coins, $withdraw_amt);
+    wealth_event(^wealth_kingdom_withdrew_coffer, oc_debugname(coins), $withdraw_amt, $withdraw_amt);
+    ~mesbox("Withdrew <tostring($withdraw_amt)> coins."); // http://youtu.be/AHygmc-5hwI
+}
 ~open_manage_miscellania_interface;
 
 
@@ -222,19 +217,27 @@ if ($fish_qty > 0) {
     def_int $swordfish_qty = calc($fish_qty * 3 / 20);
 
     if (%misc_cooked = 1) {
-        inv_add(inv, cert_tuna, $tuna_qty);
-        inv_add(inv, cert_swordfish, $swordfish_qty);
-        wealth_event(^wealth_kingdom_collect, oc_debugname(cert_tuna), $tuna_qty, calc($tuna_qty * oc_cost(cert_tuna)));
-        wealth_event(^wealth_kingdom_collect, oc_debugname(cert_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_swordfish)));
+        if ($tuna_qty > 0) {
+            inv_add(inv, cert_tuna, $tuna_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_tuna), $tuna_qty, calc($tuna_qty * oc_cost(cert_tuna)));
+        }
+        if ($swordfish_qty > 0) {
+            inv_add(inv, cert_swordfish, $swordfish_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_swordfish)));
+        }
         // inv_setslot(misc_resources_collected, $CurrentSlot, tuna, calc($fish_qty / 2)); // 50% Quantity
         // $CurrentSlot = add($CurrentSlot, 1);
         // inv_setslot(misc_resources_collected, $CurrentSlot, swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
         // $CurrentSlot = add($CurrentSlot, 1);
     } else {
-        inv_add(inv, cert_raw_tuna, $tuna_qty);
-        inv_add(inv, cert_raw_swordfish, $swordfish_qty);
-        wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_tuna), $tuna_qty, calc($tuna_qty * oc_cost(cert_raw_tuna)));
-        wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_raw_swordfish)));
+        if ($tuna_qty > 0) {
+            inv_add(inv, cert_raw_tuna, $tuna_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_tuna), $tuna_qty, calc($tuna_qty * oc_cost(cert_raw_tuna)));
+        }
+        if ($swordfish_qty > 0) {
+            inv_add(inv, cert_raw_swordfish, $swordfish_qty);
+            wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_raw_swordfish)));
+        }
         // inv_setslot(misc_resources_collected, $CurrentSlot, raw_tuna, calc($fish_qty / 2)); // 50% Quantity
         // $CurrentSlot = add($CurrentSlot, 1);
         // inv_setslot(misc_resources_collected, $CurrentSlot, raw_swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity

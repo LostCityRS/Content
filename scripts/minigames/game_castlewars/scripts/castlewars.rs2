@@ -64,10 +64,16 @@ if (~castlewars_conflicting_god(^castlewars_team_guthix) = true) {
 }
 
 [oploc1,castlewars_zamorak_exit]
+if (%castlewars_team = ^castlewars_team_zamorak) {
+    ~castlewars_decrement_zamorak_count;
+}
 ~castlewars_transmog_reset;
 ~castlewars_exit_tele;
 
 [oploc1,castlewars_saradomin_exit]
+if (%castlewars_team = ^castlewars_team_saradomin) {
+    ~castlewars_decrement_saradomin_count;
+}
 ~castlewars_transmog_reset;
 ~castlewars_exit_tele;
 
@@ -219,9 +225,12 @@ set_player_op(null, 5, ^false);
 [mapzoneexit,0_37_148] ~castlewars_mapzoneexit;
 
 [proc,castlewars_logout]
+if (~in_castlewars_game(coord) = false) {
+    return;
+}
 if (%castlewars_team = ^castlewars_team_saradomin) {
     ~castlewars_decrement_saradomin_count;
-} else {
+} else if (%castlewars_team = ^castlewars_team_zamorak) {
     ~castlewars_decrement_zamorak_count;
 }
 if (~castlewars_has_flag = true) {
@@ -303,7 +312,6 @@ settimer(castlewars_timer, 5);
 buildappearance(worn);
 
 [proc,castlewars_in_base]()(boolean)
-return(false);
 if (%castlewars_team = ^castlewars_team_saradomin & inzone(0_37_48_49_0, 3_37_48_63_14, coord) = true) {
     return(true);
 }

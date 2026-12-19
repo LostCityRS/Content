@@ -5,7 +5,7 @@ if (~in_castlewars_game(coord) = false) { // i think this is how they patched it
     inv_del(inv, castlewars_bandages, ^max_32bit_int);
     return;
 }
-stat_heal(hitpoints, 6, 0);
+stat_heal(hitpoints, 0, 10);
 healenergy(3000);
 inv_delslot(inv, last_slot);
 
@@ -18,7 +18,7 @@ if (.%castlewars_team ! %castlewars_team) {
     mes("You don't want to be healing your enemies!"); // osrs
     return;
 }
-.stat_heal(hitpoints, 6, 0);
+.stat_heal(hitpoints, 0, 10);
 .healenergy(3000);
 anim(human_lockedchest, 0);
 inv_delslot(inv, last_useslot);

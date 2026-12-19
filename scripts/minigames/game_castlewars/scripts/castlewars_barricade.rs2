@@ -61,7 +61,7 @@ switch_obj (last_useitem) {
 [label,castlewars_barricade_ignite]
 sound_synth(castlewars_onfire, 0, 0);
 npc_changetype_keepall(npc_param(next_npc_type), ^max_32bit_int);
-npc_queue(3, 0, 10);
+npc_queue(4, 0, 10);
 
 [label,castlewars_barricade_explode]
 inv_delslot(inv, last_useslot);
@@ -94,9 +94,8 @@ if (sub(.%npc_int2, 500) < map_clock) {
     ~castlewars_barricade_delete;
 }
 
-[ai_queue1,_castlewars_barricade] // nothing
-[ai_queue3,_castlewars_barricade]
-// todo: could ai_clearqueue exist? until then explicitly check state when the queue would run
-if (npc_type = castlewars_barricade_burning_saradomin | npc_type = castlewars_barricade_burning_zamorak) {
-    ~castlewars_barricade_delete;
-}
+[ai_queue1,_castlewars_barricade] // do nothing for retaliation
+[ai_queue3,_castlewars_barricade] ~castlewars_barricade_delete;
+
+[ai_queue4,castlewars_barricade_burning_saradomin] ~castlewars_barricade_delete;
+[ai_queue4,castlewars_barricade_burning_zamorak] ~castlewars_barricade_delete;
