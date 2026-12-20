@@ -14,7 +14,7 @@ while ($i <= enum_getoutputcount(stats)) {
     $i = calc($i + 1);
 }
 if (p_finduid(uid) = true) {
-    %sa_energy = 0;
+    ~sub_sa_energy(^sa_max_energy);
     healenergy(-10000);
 }
 
