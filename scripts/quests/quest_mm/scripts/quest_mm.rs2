@@ -36,6 +36,11 @@ if(inzone(1_41_71_0_0, 1_41_71_63_63, coord) = true) {
     }
 }
 
+// jungle demon arena
+if(inzone(0_42_143_0_0, 2_42_143_63_63, coord) = true) {
+    p_teleport(map_findsquare(0_42_43_24_32, 0, 7, ^map_findsquare_lineofwalk));
+}
+
 [label,mm_ch1]
 ~music_jingle("new chapter");
 sound_synth(ooks, 0, 0);
