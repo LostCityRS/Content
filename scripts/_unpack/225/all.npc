@@ -1713,22 +1713,38 @@ param=attack_sound,lizardman_attack
 param=defend_sound,lizardman_hit
 param=death_sound,lizardman_death
 
-[mummy]
-name=Mummy
-desc=A tightly wrapped monster.
-walkanim=mummy_walk
-readyanim=mummy_ready
-op2=Attack
-vislevel=47
-model1=npc_mummy
-huntrange=1
-huntmode=cowardly
-param=attack_anim,mummy_attack
-param=defend_anim,mummy_block
-param=death_anim,mummy_death
-param=attack_sound,mummy_attack
-param=defend_sound,mummy_hit
-param=death_sound,mummy_death
+[turael]
+name=Turael
+model1=man_head_hood2
+model2=man_jaw_medium
+model3=man_torso_platemail_trim
+model4=man_torsoextra_cloak_plain
+model5=model_174_npc
+model6=man_hands_gloves
+model7=man_legs_turnups
+model8=man_feet_boots
+model9=human_weapons_halberd
+recol1s=14724
+recol1d=10572
+recol2s=2340
+recol2d=5320
+recol3s=7329
+recol3d=5317
+recol4s=15855
+recol4d=15889
+recol5s=10570
+recol5d=10604
+recol6s=6342
+recol6d=6376
+vislevel=hide
+desc=He looks dangerous!
+walkanim=human_halberdwalk_f,human_halberdwalk_b,human_halberdwalk_l,human_halberdwalk_r
+readyanim=human_staffready
+op1=Talk-to
+op4=Trade
+alwaysontop=yes
+head1=chat_male_head_hood2
+head2=chat_male_jaw_medium
 
 [orc]
 name=Orc
@@ -2378,7 +2394,7 @@ param=undead,^true
 
 [wolf]
 name=Wolf
-desc=Not mans' best friend.
+desc=Not man's best friend.
 size=2
 walkanim=dog_walk
 readyanim=dog_ready
@@ -2969,7 +2985,7 @@ param=death_drop,big_bones
 size=2
 walkanim=giant_walk
 readyanim=giant_ready
-name=Giant
+name=Hill giant
 desc=A very large foe.
 op2=Attack
 vislevel=28
