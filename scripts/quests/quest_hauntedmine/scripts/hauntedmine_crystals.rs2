@@ -61,17 +61,18 @@ if (last_useitem = chisel) @hauntedmine_crystal_cut;
 mes("A chisel might be more suitable for cutting these fine crystals.");
 
 
-// message_game	type=spam, message='You carefully string the shard of crystal.'
-
 [opheldu,crystalshard_necklace_unstrung]
 if (last_useitem = ball_of_wool) {
-    inv_del(inv, ball_of_wool, 1);
-    inv_del(inv, crystalshard_necklace_unstrung, 1);
-    inv_add(inv, crystalshard_necklace, 1);
-    mes("You carefully string the shard of crystal.");
-    return;
+    @crystalshard_necklace_string;
 }
 ~displaymessage(^dm_default);
+
+// message_game	type=spam, message='You carefully string the shard of crystal.'
+[label,crystalshard_necklace_string]
+inv_del(inv, ball_of_wool, 1);
+inv_del(inv, crystalshard_necklace_unstrung, 1);
+inv_add(inv, crystalshard_necklace, 1);
+mes("You carefully string the shard of crystal.");
 
 // Tick 17325	
 // oploc1_v2	id=largecrystals (4928), coord=(0_43_69_36_12)
