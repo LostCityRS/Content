@@ -1728,7 +1728,8 @@ ambient=50
 op1=View
 
 [slayertower_door]
-name=slayertower_door
+name=Door
+desc=A big wooden door.
 model=skill_slayer_wall_tower_door
 hillskew=yes
 ambient=20
@@ -1738,30 +1739,31 @@ resizey=192
 op1=Open
 
 [slayertower_door_arch]
-name=slayertower_door_arch
 model=skill_slayer_wall_tower_door_arch
+model2=loc_5184
 hillskew=yes
-ambient=20
 resizez=128
 resizex=128
 resizey=192
 op1=Open
 blockwalk=no
+active=no
 
 [slayertower_door_arch_mirror]
-name=slayertower_door_arch_mirror
 model=skill_slayer_wall_tower_door_arch
+model2=loc_5184
 hillskew=yes
-ambient=20
 resizez=128
 resizex=128
 resizey=192
 op1=Open
 blockwalk=no
 mirror=yes
+active=no
 
 [slayertower_door_mirror]
-name=slayertower_door_mirror
+name=Door
+desc=A big wooden door.
 model=skill_slayer_wall_tower_door
 hillskew=yes
 ambient=20
@@ -1772,7 +1774,8 @@ mirror=yes
 op1=Open
 
 [slayertower_door_open]
-name=slayertower_door_open
+name=Door
+desc=A big wooden door.
 model=skill_slayer_wall_tower_door
 hillskew=yes
 ambient=20
@@ -1782,7 +1785,8 @@ resizey=192
 op1=Close
 
 [slayertower_door_open_mirror]
-name=slayertower_door_open_mirror
+name=Door
+desc=A big wooden door.
 model=skill_slayer_wall_tower_door
 hillskew=yes
 ambient=20
@@ -1860,7 +1864,7 @@ mapscene=7
 
 [slayer_dungeon_entrance]
 name=Cave Entrance
-desc=An entrance to a cave.
+desc=Wow - it's a guinea pig!.. no, hang on, it's a cave.
 model=cave_entrance3
 recol1s=10400
 recol1d=11592
@@ -1879,7 +1883,7 @@ op1=Enter
 
 [slayer_dungeon_exit]
 name=Tunnel
-desc=This leads back to the surface.
+desc=This leads back to the cruel world above.
 model=skill_slayer_wall_caveexit
 width=3
 length=2
@@ -2007,14 +2011,16 @@ resizex=128
 resizey=192
 
 [loc_4513]
-name=slayertower_pile_bicks
+name=Heap of bricks
+desc=I doubt that was built to last...
 model=skill_slayer_wall_tower_pile_bricks
 sharelight=yes
 hillskew=yes
 ambient=20
-resizez=135
-resizex=130
-resizey=140
+resizez=125
+resizex=120
+resizey=130
+blockwalk=no
 
 [dugupsoil_slayer_1]
 model=floor_dugupsoil1
@@ -2067,28 +2073,31 @@ offsetz=0
 
 [slayer_corpse1]
 name=Corpse
-desc=Now that's what I call slimline!
+desc=How do you make a skeleton laugh?
 model=floor_corpse1
 recol1s=27413
 recol1d=12747
 blockrange=no
+blockwalk=no
 
 [slayer_corpse2]
 name=Corpse
-desc=He looks very relaxed.
+desc=Tickle his funny bone.
 model=floor_corpse2
 recol1s=27413
 recol1d=12747
 blockrange=no
+blockwalk=no
 
 [slayer_corpse3]
 name=Corpse
-desc=Now he's just too thin.
+desc=Clearly has been relaxing too long....
 model=floor_corpse3
 recol1s=27413
 recol1d=12747
 width=2
 blockrange=no
+blockwalk=no
 
 [slayer_short_grass_1]
 model=floor_new_grass1
@@ -2315,8 +2324,8 @@ resizex=128
 resizey=64
 
 [slayer_kursk_statue]
-name=statue
-desc=a statue of a big monster
+name=Statue
+desc=Did that thing just twitch?
 model=outdoorfurniture_statue_kursk
 model2=outdoorfurniture_statue_rock1
 recol1s=15855
