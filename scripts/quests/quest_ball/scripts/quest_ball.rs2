@@ -79,6 +79,9 @@ loc_change(magnetcbshut, 500);
 
 [label,ball_cheese](string $pref)
 inv_del(inv, cheese, 1);
+sound_synth(put_down, 1, 0);
+p_delay(0);
+sound_synth(rat_attack, 1, 0);
 if (npc_find(coord, witchrat, 5, 0) = true) {
     npc_del;
 }
