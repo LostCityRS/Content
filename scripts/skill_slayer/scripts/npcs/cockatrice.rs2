@@ -92,7 +92,6 @@ if (map_multiway(npc_coord) = false & nc_param(npc_type, npc_forcemulti) = ^fals
 }
 if(inv_total(worn, slayer_mirror_shield) < 1) {
     npc_setmode(applayer2);
-    return;
 }
 @player_combat_start_ap;
 
