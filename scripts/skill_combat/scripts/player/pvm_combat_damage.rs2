@@ -9,7 +9,7 @@ if (npc_param(demonbane_vulnerable) = true & inv_total(worn, silverlight) > 0) {
     $maxhit = scale(160, 100, $maxhit);
 }
 if (npc_param(undead) = ^true & inv_total(worn, crystalshard_necklace) > 0) {
-    $maxhit = scale($maxhit, 7, 6); // seems like damage bonus... todo: figure this out
+    $maxhit = scale(7, 6, $maxhit); // seems like damage bonus... todo: figure this out
 }
 
 $maxhit = min($maxhit, npc_param(max_dealt));

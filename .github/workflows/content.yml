@@ -2,10 +2,15 @@ name: Verify Content
 
 on:
   pull_request:
+    paths:
+    - '**'
+    - '!.github/workflows/**'
+    - '.github/workflows/content.yml'
   push:
     paths:
-    - '.github/workflows/content.yml'
     - '**'
+    - '!.github/workflows/**'
+    - '.github/workflows/content.yml'
   workflow_dispatch:
 
 jobs:
