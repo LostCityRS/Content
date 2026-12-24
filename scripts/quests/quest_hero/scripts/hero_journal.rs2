@@ -22,7 +22,7 @@ if (%heroquest = ^hero_not_started) {
     // quest check
     def_int $quest_reqs_completed = ^true;
 
-    if(%blackarmgang < ^blackarmgang_complete) { $quest_reqs_completed = ^false; }
+    if(%blackarmgang < ^blackarmgang_complete & %phoenixgang < ^phoenixgang_complete) { $quest_reqs_completed = ^false; }
     if(%zanaris < ^zanaris_complete) { $quest_reqs_completed = ^false; }
     if(%arthur < ^arthur_complete) { $quest_reqs_completed = ^false; }
     if(%dragonquest < ^dragon_complete) { $quest_reqs_completed = ^false; }
@@ -37,7 +37,7 @@ if (%heroquest = ^hero_not_started) {
         $x = append($x, "@dbl@I can start this quest by speaking to @dre@Achietties@dbl@ at the|");
         $x = append($x, "@dre@Heroes' Guild@dbl@ located @dre@North@dbl@ of @dre@Taverley@dbl@ after completing|");
 
-        if(%blackarmgang >= ^blackarmgang_complete) {
+        if(%blackarmgang >= ^blackarmgang_complete | %phoenixgang >= ^phoenixgang_complete) {
             $x = append($x, "@str@The Shield of Arrav|");
         } else {
             $x = append($x, "@dre@The Shield of Arrav|");
