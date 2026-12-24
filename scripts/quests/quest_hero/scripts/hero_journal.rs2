@@ -210,7 +210,6 @@ if (  (inv_total(inv, master_thief_armband) > 0) & (inv_total(inv, lava_eel) > 0
             $x = append($x, "@str@I spoke to Katrine about the Master Thieves Armband.|");
             if (%heroquest < ^hero_blackarm_looted_chest) { // This line remained visible in the OSRS journal until the chest is looted
                 $x = append($x, "@dbl@She told me I can get one by stealing @dre@Pete's Candlestick|");
-                ~quest_journal($n, $x);
             }
             if (%heroquest = ^hero_blackarm_gangmember_spoken) {
                 $x = append($x, "@dbl@I should use the password she gave me at @dre@Brimhaven|");
@@ -219,7 +218,6 @@ if (  (inv_total(inv, master_thief_armband) > 0) & (inv_total(inv, lava_eel) > 0
             }
             if (%heroquest < ^hero_blackarm_mansion_unlocked) { // This line remained visible in the OSRS journal until the hideout is unlocked
                 $x = append($x, "@str@I used the Black Arm password to enter the Brimhaven HQ.|");
-                ~quest_journal($n, $x);
             }
             if (%heroquest = ^hero_blackarm_hq_door_unlocked) {
                 $x = append($x, "@dbl@I should speak to other gang members here for help|");
