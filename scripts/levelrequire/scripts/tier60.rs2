@@ -20,3 +20,11 @@
 [opheld2,red_dragonhide_body] @levelrequire_ranged_and_defence(60, 40, last_slot);
 
 // Magic
+
+// Slayer
+[opheld2,slayer_nosepeg]
+if (stat_base(slayer) < 60) {
+    mes("You need a Slayer level of 60 to use that item.");
+    return;
+}
+~equip(last_slot);

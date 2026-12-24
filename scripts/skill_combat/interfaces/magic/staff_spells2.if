@@ -1,4 +1,6 @@
-[com_0]
+type=overlay
+
+[ssb0]
 type=graphic
 x=116
 y=23
@@ -6,7 +8,7 @@ buttontype=normal
 width=20
 height=20
 overlayer=com_51
-script1op1=inv_count,wornitems:wear,obj_4170
+script1op1=inv_count,wornitems:wear,slayer_staff
 script2op1=inv_count,inventory:inv,deathrune
 script3op1=inv_count,inventory:inv,mindrune
 script4op1=stat_level,magic
@@ -19,7 +21,7 @@ script5=gt,54
 graphic=magicoff2,5
 activegraphic=magicon2,5
 
-[com_1]
+[ssb1]
 type=graphic
 x=52
 y=23
@@ -46,7 +48,7 @@ script4=gt,38
 graphic=magicoff,19
 activegraphic=magicon,19
 
-[com_2]
+[ssb2]
 type=graphic
 x=52
 y=75
@@ -66,7 +68,7 @@ script3=gt,61
 graphic=magicoff,31
 activegraphic=magicon,31
 
-[com_3]
+[ssb3]
 type=graphic
 x=116
 y=75
@@ -91,7 +93,7 @@ script4=gt,64
 graphic=magicoff,33
 activegraphic=magicon,33
 
-[com_4]
+[ssb4]
 type=graphic
 x=52
 y=126
@@ -118,7 +120,7 @@ script4=gt,69
 graphic=magicoff,36
 activegraphic=magicon,36
 
-[com_5]
+[ssb5]
 type=graphic
 x=116
 y=126
@@ -694,7 +696,7 @@ text=%1/1
 colour=0xC00000
 activecolour=0x00C000
 
-[com_50]
+[cancelspell]
 type=text
 x=143
 y=169
@@ -790,7 +792,7 @@ x=28
 y=62
 width=23
 height=12
-script1op1=inv_count,wornitems:wear,obj_4170
+script1op1=inv_count,wornitems:wear,slayer_staff
 script1=gt,0
 center=yes
 font=p11_full

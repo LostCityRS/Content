@@ -16,15 +16,30 @@
 [if_button,staff_spells:ssb14] @set_autocast_spell(^earth_wave);
 [if_button,staff_spells:ssb15] @set_autocast_spell(^fire_wave);
 
+// slayer staff
+[if_button,staff_spells2:ssb0] @set_autocast_spell(^magic_dart);
+[if_button,staff_spells2:ssb1] @set_autocast_spell(^crumble_undead);
+[if_button,staff_spells2:ssb2] @set_autocast_spell(^wind_wave);
+[if_button,staff_spells2:ssb3] @set_autocast_spell(^water_wave);
+[if_button,staff_spells2:ssb4] @set_autocast_spell(^earth_wave);
+[if_button,staff_spells2:ssb5] @set_autocast_spell(^fire_wave);
+
 [label,open_autocast_interface]
 if_close;
 if (p_finduid(uid) = false) { // cant open autocast interface if delayed
     return;
 }
 %attackstyle_magic = 0;
-if_settab(staff_spells, 0);
+if (inv_getobj(worn, ^wearpos_rhand) = slayer_staff) {
+    if_settab(staff_spells2, 0);
+} else {
+    if_settab(staff_spells, 0);
+}
 
-[if_button,staff_spells:cancelspell]
+[if_button,staff_spells:cancelspell] @cancel_autocast_interface;
+[if_button,staff_spells2:cancelspell] @cancel_autocast_interface;
+
+[label,cancel_autocast_interface]
 if_close;
 if (p_finduid(uid) = true) {
     ~initalltabs;

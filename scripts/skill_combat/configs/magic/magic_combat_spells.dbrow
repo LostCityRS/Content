@@ -462,6 +462,7 @@ data=continue_by_autocast,false
 table=magic_spell_table
 data=spell,^crumble_undead
 data=spellcom,magic:crumble_undead
+data=name,Crumble Undead
 data=members,false
 data=levelrequired,39
 data=runesrequired,chaosrune,1,airrune,2,earthrune,2
@@ -610,3 +611,23 @@ data=sound_success,flames_of_zamorak
 data=sound_fail,flames_of_zamorak_fail
 data=continue_by_autocast,true
 data=maxhit,20
+
+[magic_spell_magic_dart]
+table=magic_spell_table
+data=spell,^magic_dart
+data=spellcom,magic:magic_dart
+data=name,Magic Dart
+data=members,true
+// we don't need to check slayer level here since only staff can cast it (which has slayer req)
+data=levelrequired,50
+data=runesrequired,deathrune,1,mindrune,4,null,null
+data=wornrequired,slayer_staff
+// confirm this, osrs has this as "suitable staff"
+data=worn_reqmessage,"You need to be wielding a Slayer's staff to cast this spell."
+data=experience,300
+data=maxhit,15
+data=anim,slayer_magicdart_cast
+data=spotanim_proj,slayer_magicdart_travel,43,31,51,16,-5,64,10
+data=spotanim_target,slayer_magicdart_impact,124
+data=sound_success,magic_dart_fire
+data=continue_by_autocast,true

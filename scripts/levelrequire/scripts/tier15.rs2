@@ -1,0 +1,6 @@
+[opheld2,slayer_earmuffs]
+if (stat_base(slayer) < 15) {
+    mes("You need a Slayer level of 15 to use that item.");
+    return;
+}
+~equip(last_slot);
