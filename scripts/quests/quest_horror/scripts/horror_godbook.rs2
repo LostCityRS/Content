@@ -312,6 +312,37 @@ if(%horror_balancepage1 = ^true & %horror_balancepage2 = ^true & %horror_balance
     mes("You can now use it to bless unblessed holy symbols!");
 }
 
+[opheld3,unfinished_zamorakbook] @check_unfinished_book_pages(%horror_unholypage1, %horror_unholypage2, %horror_unholypage3, %horror_unholypage4);
+[opheld3,unfinished_saradominbook] @check_unfinished_book_pages(%horror_holypage1, %horror_holypage2, %horror_holypage3, %horror_holypage4);
+[opheld3,unfinished_guthixbook] @check_unfinished_book_pages(%horror_balancepage1, %horror_balancepage2, %horror_balancepage3, %horror_balancepage4);
+
+[label,check_unfinished_book_pages](int $page1, int $page2, int $page3, int $page4)
+def_string $str = "";
+if ($page1 = ^true) {
+    $str = append($str, "The first page has been placed.");
+} else {
+    $str = append($str, "The first page is missing.");
+}
+
+if ($page2 = ^true) {
+    $str = append($str, "|The second page has been placed.");
+} else {
+    $str = append($str, "|The second page is missing.");
+}
+
+if ($page3 = ^true) {
+    $str = append($str, "|The third page has been placed.");
+} else {
+    $str = append($str, "|The third page is missing.");
+}
+
+if ($page4 = ^true) {
+    $str = append($str, "|The fourth page has been placed.");
+} else {
+    $str = append($str, "|The fourth page is missing.");
+}
+~mesbox($str);
+
 [opheld3,saradominbook_complete]
 if(%sa_energy < 250) {
     // https://i.imgur.com/onxUvRr.png
