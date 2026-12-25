@@ -1,0 +1,41 @@
+[oploc1,slayertower_door] @open_slayertower_door(^left);
+[oploc1,slayertower_door_mirror] @open_slayertower_door(^right);
+
+[oploc1,slayertower_door_open] @close_slayertower_door(^left);
+[oploc1,slayertower_door_open_mirror] @close_slayertower_door(^right);
+
+[label,open_slayertower_door](int $side)
+if($side = ^left) ~open_double_doors_left(500, door_right_closed, loc_param(open_sound));
+else if ($side = ^right) ~open_double_doors_right(500, door_left_closed, loc_param(open_sound));
+
+sound_synth(slayerdoors, 1, 0);
+sound_synth(slayerdoors, 1, 0);
+
+if(loc_find(0_53_55_34_14, loc_5116) = true) loc_change(loc_5117, 500);
+if(loc_find(0_53_55_38_14, loc_5116) = true) loc_change(loc_5117, 500);
+
+[label,close_slayertower_door](int $side)
+if($side = ^left) ~close_double_doors_left(500, door_right_opened, loc_param(open_sound));
+else if ($side = ^right) ~close_double_doors_right(500, door_left_opened, loc_param(open_sound));
+
+sound_synth(slayerdoors_close, 1, 0);
+sound_synth(slayerdoors_close, 1, 0);
+
+if(loc_find(0_53_55_34_14, loc_5117) = true) loc_change(loc_5116, 500);
+if(loc_find(0_53_55_38_14, loc_5117) = true) loc_change(loc_5116, 500);
+
+[oploc1,loc_4493]
+p_arrivedelay;
+p_teleport(movecoord(loc_coord, -1, 1, 0));
+
+[oploc1,loc_4494]
+p_arrivedelay;
+p_teleport(movecoord(loc_coord, 4, -1, 0));
+
+[oploc1,loc_4495]
+p_arrivedelay;
+p_teleport(movecoord(loc_coord, 4, 1, 0));
+
+[oploc1,loc_4496]
+p_arrivedelay;
+p_teleport(movecoord(loc_coord, -3, -1, 0));

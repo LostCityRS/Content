@@ -236,6 +236,9 @@ if (~player_autocast_enabled = true & db_getfield($spell_data, magic_spell_table
 return($duration);
 
 [proc,magic_spell_maxhit](dbrow $spell_data)(int)
+if (db_getfield($spell_data, magic_spell_table:spell, 0) = ^magic_dart) {
+    return (calc((stat(magic) / 10) + 10));
+}
 return(db_getfield($spell_data, magic_spell_table:maxhit, 0));
 
 [proc,magic_spell](dbrow $spell_data)(int)

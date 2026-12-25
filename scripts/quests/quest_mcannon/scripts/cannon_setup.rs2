@@ -83,8 +83,12 @@ if (map_locaddunsafe(movecoord(coord, -1, 0, -1)) = true) {
     mes("There isn't enough space to set up here."); // osrs just checks sw coord for loc's
     return;
 }
-if (inzone(0_39_72_0_0, 0_39_72_63_63, coord) = true) {
-    mes("The air is too dank for you to set up a cannon here."); // under lighthouse
+if (inzone(0_39_72_0_0, 0_39_72_63_63, coord) = true | inzone(0_42_156_0_0, 0_43_156_63_63, coord) = true) {
+    mes("The air is too dank for you to set up a cannon here."); // under lighthouse, frem slayer dungeon
+    return;
+}
+if (inzone(0_53_55_0_0, 0_53_55_63_63, coord) = true & map_indoors(coord) = true) {
+    mes("A strange magical force won't let you set up a cannon here."); // slayer tower
     return;
 }
 def_coord $center = coord;

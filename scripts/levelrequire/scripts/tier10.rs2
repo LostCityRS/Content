@@ -20,6 +20,7 @@
 [opheld2,black_plateskirt] @levelrequire_defence(10, last_slot);
 [opheld2,black_chainbody] @levelrequire_defence(10, last_slot);
 [opheld2,black_platebody] @levelrequire_defence(10, last_slot);
+[opheld2,black_armoured_boots] @levelrequire_defence(10, last_slot);
 
 [opheld2,black_platebody_trim] @levelrequire_defence(10, last_slot);
 [opheld2,black_platelegs_trim] @levelrequire_defence(10, last_slot);
@@ -39,3 +40,11 @@
 
 // Ranged
 [opheld2,hardleather_body] @levelrequire_defence(10, last_slot);
+
+// Slayer
+[opheld2,slayer_facemask]
+if (stat_base(slayer) < 10) {
+    mes("You need a Slayer level of 10 to use that item.");
+    return;
+}
+~equip(last_slot);

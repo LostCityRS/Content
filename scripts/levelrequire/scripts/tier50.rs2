@@ -1,6 +1,14 @@
 // Melee
 [opheld2,granite_shield] @levelrequire_defence_and_strength(50, last_slot);
 
+[opheld2,slayer_leafbladed_spear]
+// intentional typo
+if (stat_base(slayer) < 55 | stat_base(attack) < 50) {
+    mes("You need a Slayer level of 55 and a Attack level of 50 to use that item.");
+    return;
+}
+~equip(last_slot);
+
 // Ranged
 [opheld2,magic_longbow] @levelrequire_ranged(50, last_slot);
 [opheld2,magic_shortbow] @levelrequire_ranged(50, last_slot);
@@ -8,5 +16,19 @@
 [opheld2,blue_dragonhide_chaps] @levelrequire_ranged_lower(50, last_slot);
 [opheld2,blue_dragonhide_body] @levelrequire_ranged_and_defence(50, 40, last_slot);
 
+[opheld2,slayer_broad_arrows]
+if (stat_base(slayer) < 55 | stat_base(ranged) < 50) {
+    mes("You need a Slayer level of 55 and a Ranged level of 50 to use that item.");
+    return;
+}
+~equip(last_slot);
+
 // Magic
 [opheld2,ibanstaff] @levelrequire_iban_staff(last_slot);
+
+[opheld2,slayer_staff]
+if (stat_base(slayer) < 55 | stat_base(magic) < 50) {
+    mes("You need a Slayer level of 55 and a Magic level of 50 to use that item.");
+    return;
+}
+~equip(last_slot);

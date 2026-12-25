@@ -1,4 +1,18 @@
+// you can't damage a slayer monster without the required level
+[proc,pvm_has_slayer_level]()(boolean)
+if (stat(slayer) < enum(int, int, slayer_req, npc_param(slayer_category))) {
+    mes("You need a higher Slayer level to know how to wound this monster.");
+    return (false);
+}
+return (true);
+
 [proc,pvm_melee_damage](int $maxhit)(int)
+if (~pvm_has_slayer_level = false) {
+    return (0);
+}
+if ((npc_param(slayer_category) = ^slayer_kurask | npc_param(slayer_category) = ^slayer_turoth) & inv_total(worn, slayer_leafbladed_spear) = 0) {
+    return (0);
+}
 if(npc_type = horror_dagganoth_air | npc_type = horror_dagganoth_water | npc_type = horror_dagganoth_earth | npc_type = horror_dagganoth_fire | npc_type = horror_dagganoth_ranged) {
     return (0);
 }
@@ -19,6 +33,13 @@ return (randominc($maxhit));
 
 
 [proc,pvm_ranged_damage](int $maxhit)(int)
+if (~pvm_has_slayer_level = false) {
+    return (0);
+}
+if ((npc_param(slayer_category) = ^slayer_kurask | npc_param(slayer_category) = ^slayer_turoth)
+    & (oc_category(inv_getobj(worn, ^wearpos_rhand)) ! weapon_bow | inv_total(worn, slayer_broad_arrows) = 0)) {
+    return (0);
+}
 if(npc_type = horror_dagganoth_air | npc_type = horror_dagganoth_water | npc_type = horror_dagganoth_earth | npc_type = horror_dagganoth_fire | npc_type = horror_dagganoth_melee) {
     return (0);
 }
@@ -45,6 +66,12 @@ return(randominc($maxhit));
 
 
 [proc,pvm_magic_damage](int $spell, int $maxhit)(int)
+if (~pvm_has_slayer_level = false) {
+    return (0);
+}
+if ((npc_param(slayer_category) = ^slayer_kurask | npc_param(slayer_category) = ^slayer_turoth) & $spell ! ^magic_dart) {
+    return (0);
+}
 if (inv_total(worn, gauntlets_of_chaos) > 0 & $spell >= ^wind_bolt & $spell <= ^fire_bolt) {
     $maxhit = add($maxhit, 3);
 }

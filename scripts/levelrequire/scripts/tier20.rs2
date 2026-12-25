@@ -25,6 +25,7 @@
 [opheld2,mithril_plateskirt] @levelrequire_defence(20, last_slot);
 [opheld2,mithril_chainbody] @levelrequire_defence(20, last_slot);
 [opheld2,mithril_platebody] @levelrequire_defence(20, last_slot);
+[opheld2,mithril_armoured_boots] @levelrequire_defence(20, last_slot);
 
 // Ranged
 [opheld2,willow_longbow] @levelrequire_ranged(20, last_slot);
@@ -43,3 +44,11 @@
 
 // Magic
 [opheld2,boots_wizard] @levelrequire_magic(20, last_slot);
+
+// Slayer
+[opheld2,slayer_mirror_shield]
+if (stat_base(slayer) < 25 | stat_base(defence) < 20) {
+    mes("You need a Slayer level of 25 and a Defence level of 20 to use that item.");
+    return;
+}
+~equip(last_slot);
