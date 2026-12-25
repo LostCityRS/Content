@@ -1,0 +1,137 @@
+[proc,slayer_new_target]()(int)
+switch_npc(npc_type) {
+    case slayer_master_1 : ~generate_slayer_task(turael_task_table);
+    case slayer_master_2 : ~generate_slayer_task(mazchna_task_table);
+    case slayer_master_3 : ~generate_slayer_task(vannaka_task_table);
+    case slayer_master_4 : ~generate_slayer_task(chaeldar_task_table);
+    case slayer_master_5 : ~generate_slayer_task(duradel_task_table);
+}
+
+[proc,generate_slayer_task](dbrow $master)
+def_int $i = 0;
+def_int $weight;
+def_int $slayer_target;
+def_int $slayer_count;
+def_int $min;
+def_int $max;
+def_dbrow $task_data;
+// original system for task assignment:
+// "Slayer assignments used to run down a list in a pre-defined arbitrary order, so the chance of each task depended unpredictably on what else was in the list"
+// this seems to imply it does a seperate roll on each task in the list, meaning tasks towards the end of the list will be very rare
+while($i < db_getfieldcount($master, slayer_task_table:task)) {
+    $task_data = db_getfield($master, slayer_task_table:task, $i);
+    $weight = db_getfield($task_data, slayer_master_task:weight, 0);
+    $min = db_getfield($task_data, slayer_master_task:min_amount, 0);
+    $max = db_getfield($task_data, slayer_master_task:max_amount, 0);
+    if(random($weight) = 0) {
+        $slayer_target = db_getfield($task_data, slayer_master_task:task, 0);
+        if(~validate_slayer_target($slayer_target) = true) {
+            %slayer_target = $slayer_target;
+            %slayer_count = calc($min + random(calc($max - $min))); // max is intentionally exclusive, correct for 2005 afaik
+            return;
+        }
+    }
+    $i = add($i, 1);
+}
+// if no task was assigned
+~generate_slayer_task($master);
+
+[proc,validate_slayer_target](int $target)(boolean)
+if (stat_base(slayer) < enum(int, int, slayer_req, $target)) { // slayer req check
+    return (false);
+}
+if(~player_combat_level < enum(int, int, combat_req, $target)) {
+    return (false);
+}
+// quest reqs, this can possibly be done in dbtable/enum as well?
+// may not have existed originnally, conflicting reports from feb 2005, could be that it was updated on jan 30th or feb 15th
+// https://oldschool.runescape.wiki/w/Update:Valentine%27s_Day no agil req for earth warriors
+// https://oldschool.runescape.wiki/w/Update:Patch_Notes_(25_April_2013) no fm for harpie bugs
+// https://oldschool.runescape.wiki/w/Update:Patch_Notes_(4_April_2013) no def level reqs (mirror shield)
+switch_int($target) {
+    case ^slayer_crawlinghand, ^slayer_banshee, ^slayer_infernalmage, ^slayer_bloodveld, 
+            ^slayer_aberrantspecter, ^slayer_gargoyle, ^slayer_nechryael, ^slayer_abyssaldemon, 
+            ^slayer_ghoul, ^slayer_werewolf, ^slayer_vampire :
+        if(%priestperil < ^priestperil_complete) {
+            return (false);
+        }
+        return (true);
+    case ^slayer_otherworldlybeing :
+        if(%zanaris < ^zanaris_complete) {
+            return (false);
+        }
+        return (true);
+    case ^slayer_shadowwarrior :
+        if(%legendsquest < ^legends_complete) {
+            return (false);
+        }
+        return (true);
+    case ^slayer_dagannoth :
+        if(%horrorquest < ^horror_complete) {
+            return (false);
+        }
+        return (true);
+    case ^slayer_elf :
+        if(%regicide_quest < ^regicide_complete) {
+            return (false);
+        }
+        return (true);
+}
+return (true);
+
+[proc,slayer_taskname]()(string)
+return(enum(int, string, task_name, %slayer_target));
+
+[proc,slayer_task_tip]()(string)
+return(enum(int, string, task_tip, %slayer_target));
+
+[proc,has_turael_task]()(boolean)
+// this doesnt actually check for tasks assigned by turael, but rather the types he assigns
+if(%slayer_target = ^slayer_rat | %slayer_target = ^slayer_monkey | %slayer_target = ^slayer_cow | %slayer_target = ^slayer_bird 
+    | %slayer_target = ^slayer_spider | %slayer_target = ^slayer_dwarf
+    | %slayer_target = ^slayer_scorpion | %slayer_target = ^slayer_zombie | %slayer_target = ^slayer_bat | %slayer_target = ^slayer_bear
+    | %slayer_target = ^slayer_ghost | %slayer_target = ^slayer_cavecrawler | %slayer_target = ^slayer_kalphite
+    | %slayer_target = ^slayer_dog | %slayer_target = ^slayer_goblin | %slayer_target = ^slayer_wolf
+    | %slayer_target = ^slayer_skeleton | %slayer_target = ^slayer_crawlinghand | %slayer_target = ^slayer_banshee) {
+        return (true);
+}
+return (false);
+
+[proc,check_progress_task](int $key)
+// if the hero and the last attacker don't match, the xp/kc is split between them
+if(npc_findhero = ^true) { 
+    if(.finduid(%npc_aggressive_player) = true & uid ! .uid) {
+        if(%slayer_target = $key) {
+            if_close;
+            queue*(progress_task, 0)(npc_uid, 2);
+        }
+        if(.%slayer_target = $key) {
+            .if_close;
+            .queue*(progress_task, 0)(npc_uid, 2);
+        }
+    } else if(%slayer_target = $key) {
+        if_close;
+        queue*(progress_task, 0)(npc_uid, 1);
+    }
+} else if(finduid(%npc_aggressive_player) = true) { // the hero isn't in the world, credit the last attacker
+    if(%slayer_target = $key) {
+        if_close;
+        queue*(progress_task, 0)(npc_uid, 2);
+    }
+}
+
+[queue,progress_task](npc_uid $uid, int $xp_divisor)
+if(%slayer_count <= 0) {
+    return;
+}
+if(npc_finduid($uid) = true) {
+    %slayer_count = sub(%slayer_count, 1);
+    stat_advance(slayer, divide(multiply(scale(%npc_combat_xp_multiplier, 1000, npc_basestat(hitpoints)), 10), $xp_divisor));
+    if(%slayer_count = 0) ~complete_task;
+}
+
+[proc,complete_task]
+// https://youtu.be/xq8oz9of6Ck?si=WgGJ5L-rC1sCCh2F&t=66
+// in osrs the message is queued (from within the other queue) but this isnt the case originally
+mes("You've completed your task, return to a Slayer Master.");
+midi_jingle("advance slayer");
