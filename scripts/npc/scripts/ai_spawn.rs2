@@ -1,3 +1,22 @@
 [ai_spawn,_]
-%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+def_int $multiplier;
+def_int $config_multiplier = npc_param(combat_xp_multiplier);
+
+if ($config_multiplier ! null) {
+    $multiplier = $config_multiplier;
+} else {
+    def_int $attack_bonus = npc_param(attackbonus);
+    def_int $strength_bonus = npc_param(strengthbonus);
+    def_int $avg_defence = calc((npc_param(stabdefence) + npc_param(slashdefence) + npc_param(crushdefence)) / 3);
+    def_int $avg_lvl = calc((npc_basestat(attack) + npc_basestat(strength) + npc_basestat(defence) + npc_basestat(hitpoints)) / 4);
+
+    $multiplier = calc(
+        ^default_combat_exp_multiplier + 25 * (
+            $avg_lvl *
+            ($avg_defence + $strength_bonus + $attack_bonus) / 5120
+        )
+    );
+}
+
+%npc_combat_xp_multiplier = $multiplier;
 %npc_start_coord = npc_coord;
