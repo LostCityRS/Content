@@ -1,3 +1,6 @@
+// https://oldschool.runescape.wiki/w/Update:Cook-X
+// " increasing the healing effect of pies, pizza, stew and bread" - Sept. 2005
+
 [chocolaty_milk_consume]
 table=consume_table
 data=consumable,chocolaty_milk
@@ -70,6 +73,8 @@ data=consumable,equa_toads_legs
 data=consumable,spicy_toads_legs
 data=consumable,seasoned_toads_legs
 data=consumable,spicy_worm
+data=consumable,redberry_pie
+data=consumable,half_a_redberry_pie
 data=consumable,shrimp
 data=consumable,tbwt_cooked_karambwanji
 data=stat_heal,hitpoints,3,0
@@ -77,9 +82,12 @@ data=consume_sound,eat
 
 [heal_4]
 table=consume_table
+data=consumable,bread
 data=consumable,cake
 data=consumable,partial_cake
 data=consumable,cake_slice
+data=consumable,meat_pie
+data=consumable,half_a_meat_pie
 data=consumable,sardine
 data=consumable,edible_seaweed
 data=stat_heal,hitpoints,4,0
@@ -87,12 +95,13 @@ data=consume_sound,eat
 
 [heal_5]
 table=consume_table
-data=consumable,bread
 data=consumable,chocolate_cake
 data=consumable,partial_chocolate_cake
 data=consumable,chocolate_slice
-data=consumable,redberry_pie
-data=consumable,half_a_redberry_pie
+data=consumable,apple_pie
+data=consumable,half_an_apple_pie
+data=consumable,half_plain_pizza
+data=consumable,plain_pizza
 data=consumable,herring
 data=consumable,cooked_rabbit
 data=stat_heal,hitpoints,5,0
@@ -102,8 +111,6 @@ data=consume_sound,eat
 table=consume_table
 data=consumable,giant_carp
 data=consumable,mackerel
-data=consumable,meat_pie
-data=consumable,half_a_meat_pie
 data=stat_heal,hitpoints,6,0
 data=consume_sound,eat
 
@@ -113,10 +120,8 @@ data=consumable,chocchip_crunchies
 data=consumable,spicy_crunchies
 data=consumable,premade_chocchip_crunchies
 data=consumable,premade_spicy_crunchies
-data=consumable,apple_pie
-data=consumable,half_an_apple_pie
-data=consumable,half_plain_pizza
-data=consumable,plain_pizza
+data=consumable,meat_pizza
+data=consumable,half_meat_pizza
 data=consumable,trout
 data=consumable,cod
 data=stat_heal,hitpoints,7,0
@@ -128,8 +133,8 @@ data=consumable,worm_crunchies
 data=consumable,toad_crunchies
 data=consumable,premade_worm_crunchies
 data=consumable,premade_toad_crunchies
-data=consumable,meat_pizza
-data=consumable,half_meat_pizza
+data=consumable,anchovie_pizza
+data=consumable,half_anchovie_pizza
 data=consumable,pike
 data=stat_heal,hitpoints,8,0
 data=consume_sound,eat
@@ -137,13 +142,14 @@ data=consume_sound,eat
 [heal_9]
 table=consume_table
 data=consumable,salmon
-data=consumable,anchovie_pizza
-data=consumable,half_anchovie_pizza
+data=consumable,stew
 data=stat_heal,hitpoints,9,0
 data=consume_sound,eat
 
 [heal_10]
 table=consume_table
+data=consumable,pineapple_pizza
+data=consumable,half_pineapple_pizza
 data=consumable,tuna
 data=consumable,cooked_chompy
 data=stat_heal,hitpoints,10,0
@@ -151,9 +157,6 @@ data=consume_sound,eat
 
 [heal_11]
 table=consume_table
-data=consumable,pineapple_pizza
-data=consumable,half_pineapple_pizza
-data=consumable,stew
 data=consumable,premade_worm_batta
 data=consumable,premade_toad_batta
 data=consumable,premade_cheese+tom_batta
