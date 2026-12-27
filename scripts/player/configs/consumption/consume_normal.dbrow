@@ -3,8 +3,11 @@ table=consume_table
 data=consumable,chocolaty_milk
 data=stat_heal,hitpoints,4,0
 
-// unsure about these. Complete guess
-[heal_0]
+// Kbase says the unfinished gnome items "will heal a smaller amount of hitpoints."
+// Unsure what that is, so just leaving it at 1 for now
+// https://web.archive.org/web/20060717231424/http://kbase.runescape.com/lang/en/aff/runescape/viewarticle.ws?article_id=1849
+
+[heal_1]
 table=consume_table
 data=consumable,unfinished_chocolate_bomb1
 data=consumable,unfinished_chocolate_bomb2
@@ -26,14 +29,10 @@ data=consumable,unfinished_worm_crunchies
 data=consumable,unfinished_chocchip_crunchies
 data=consumable,unfinished_spicy_crunchies
 data=consumable,unfinished_toad_crunchies
-data=stat_heal,hitpoints,0,0
-data=consume_sound,eat
-
-[heal_1]
-table=consume_table
 data=consumable,cabbage
 data=consumable,equa_leaves
 data=consumable,pot_of_cream
+data=consumable,anchovies
 data=stat_heal,hitpoints,1,0
 data=consume_sound,eat
 
@@ -71,35 +70,29 @@ data=consumable,equa_toads_legs
 data=consumable,spicy_toads_legs
 data=consumable,seasoned_toads_legs
 data=consumable,spicy_worm
-data=consumable,redberry_pie
-data=consumable,half_a_redberry_pie
 data=consumable,shrimp
-data=consumable,anchovies
 data=consumable,tbwt_cooked_karambwanji
 data=stat_heal,hitpoints,3,0
 data=consume_sound,eat
 
 [heal_4]
 table=consume_table
-data=consumable,bread
 data=consumable,cake
 data=consumable,partial_cake
 data=consumable,cake_slice
-data=consumable,meat_pie
-data=consumable,half_a_meat_pie
 data=consumable,sardine
+data=consumable,edible_seaweed
 data=stat_heal,hitpoints,4,0
 data=consume_sound,eat
 
 [heal_5]
 table=consume_table
+data=consumable,bread
 data=consumable,chocolate_cake
 data=consumable,partial_chocolate_cake
 data=consumable,chocolate_slice
-data=consumable,apple_pie
-data=consumable,half_an_apple_pie
-data=consumable,half_plain_pizza
-data=consumable,plain_pizza
+data=consumable,redberry_pie
+data=consumable,half_a_redberry_pie
 data=consumable,herring
 data=consumable,cooked_rabbit
 data=stat_heal,hitpoints,5,0
@@ -107,9 +100,10 @@ data=consume_sound,eat
 
 [heal_6]
 table=consume_table
-data=consumable,ugthanki_kebab_bad
 data=consumable,giant_carp
 data=consumable,mackerel
+data=consumable,meat_pie
+data=consumable,half_a_meat_pie
 data=stat_heal,hitpoints,6,0
 data=consume_sound,eat
 
@@ -119,8 +113,10 @@ data=consumable,chocchip_crunchies
 data=consumable,spicy_crunchies
 data=consumable,premade_chocchip_crunchies
 data=consumable,premade_spicy_crunchies
-data=consumable,meat_pizza
-data=consumable,half_meat_pizza
+data=consumable,apple_pie
+data=consumable,half_an_apple_pie
+data=consumable,half_plain_pizza
+data=consumable,plain_pizza
 data=consumable,trout
 data=consumable,cod
 data=stat_heal,hitpoints,7,0
@@ -132,8 +128,8 @@ data=consumable,worm_crunchies
 data=consumable,toad_crunchies
 data=consumable,premade_worm_crunchies
 data=consumable,premade_toad_crunchies
-data=consumable,anchovie_pizza
-data=consumable,half_anchovie_pizza
+data=consumable,meat_pizza
+data=consumable,half_meat_pizza
 data=consumable,pike
 data=stat_heal,hitpoints,8,0
 data=consume_sound,eat
@@ -141,16 +137,13 @@ data=consume_sound,eat
 [heal_9]
 table=consume_table
 data=consumable,salmon
-data=consumable,stew
+data=consumable,anchovie_pizza
+data=consumable,half_anchovie_pizza
 data=stat_heal,hitpoints,9,0
 data=consume_sound,eat
 
 [heal_10]
 table=consume_table
-data=consumable,premade_vegetable_batta
-data=consumable,vegetable_batta
-data=consumable,pineapple_pizza
-data=consumable,half_pineapple_pizza
 data=consumable,tuna
 data=consumable,cooked_chompy
 data=stat_heal,hitpoints,10,0
@@ -158,14 +151,20 @@ data=consume_sound,eat
 
 [heal_11]
 table=consume_table
+data=consumable,pineapple_pizza
+data=consumable,half_pineapple_pizza
+data=consumable,stew
 data=consumable,premade_worm_batta
 data=consumable,premade_toad_batta
 data=consumable,premade_cheese+tom_batta
 data=consumable,premade_fruit_batta
+data=consumable,premade_vegetable_batta
+data=consumable,vegetable_batta
 data=consumable,worm_batta
 data=consumable,toad_batta
 data=consumable,cheese+tom_batta
 data=consumable,fruit_batta
+data=consumable,lava_eel
 data=stat_heal,hitpoints,11,0
 data=consume_sound,eat
 
@@ -189,7 +188,6 @@ data=consume_sound,eat
 table=consume_table
 data=consumable,pumpkin
 data=consumable,easter_egg
-data=consumable,lava_eel
 data=consumable,cooked_oomlie
 data=consumable,swordfish
 data=stat_heal,hitpoints,14,0
