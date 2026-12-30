@@ -1,7 +1,7 @@
 [zqboneshard]
 name=Bone shard
 desc=A slender bone shard given to you by Zadimus.
-model=model_2654_obj
+model=inv_zqboneshard
 2dxof=6
 2dyof=-1
 2dzoom=580
@@ -11,11 +11,12 @@ members=yes
 iop1=Inspect
 weight=10g
 tradeable=no
+param=destroy_drop,^true
 
 [zqbonekey]
 name=Bone key
 desc=A bone key fashioned from a shard of bone.
-model=model_2372_obj
+model=inv_key
 recol1s=31393
 recol1d=32767
 2dxof=-3
@@ -26,11 +27,12 @@ recol1d=32767
 members=yes
 weight=10g
 tradeable=no
+param=destroy_drop,^true
 
 [zqplaque]
 name=Stone-plaque
 desc=A stone plaque with carved letters in it.
-model=model_2510_obj
+model=inv_zqplaque
 2dxof=8
 2dyof=19
 2dzoom=1580
@@ -40,11 +42,12 @@ iop1=Read
 weight=800g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqberviriusscroll]
 name=Tattered scroll
 desc=An ancient tattered scroll.
-model=model_2600_obj
+model=inv_scroll
 recol1s=29594
 recol1d=29398
 2dxof=1
@@ -56,11 +59,12 @@ iop1=Read
 weight=20g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqrashiliyiascroll]
 name=Crumpled scroll
 desc=An ancient crumpled scroll.
-model=model_2600_obj
+model=inv_scroll
 recol1s=29594
 recol1d=16015
 2dxof=1
@@ -72,11 +76,12 @@ iop1=Read
 weight=20g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqcorpse]
 name=Rashiliya corpse
 desc=The remains of the Zombie Queen.
-model=model_2595_obj
+model=inv_corpse
 2dxof=-4
 2dyof=12
 2dzoom=1780
@@ -85,6 +90,7 @@ model=model_2595_obj
 weight=300g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqzadimusbones]
 name=Zadimus corpse
@@ -94,16 +100,17 @@ desc=The remains of Zadimus.
 2dzoom=1780
 2dyan=436
 2dxan=320
-model=model_2595_obj
+model=inv_corpse
 iop1=Bury
 weight=500g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqcrystal]
 name=Locating crystal
 desc=A magical crystal sphere.
-model=model_2744_obj
+model=inv_zqcrystal
 2dxof=1
 2dyof=-8
 2dzoom=1270
@@ -113,11 +120,12 @@ members=yes
 iop1=Activate
 weight=2lb
 tradeable=no
+param=destroy_drop,^true
 
 [zqcrystal_blue]
 name=Locating crystal
 desc=A magical crystal sphere.
-model=model_2744_obj
+model=inv_zqcrystal
 recol1s=24217
 recol1d=8443
 2dxof=1
@@ -133,7 +141,7 @@ tradeable=no
 name=Locating crystal
 desc=A magical crystal sphere.
 cost=1
-model=model_2744_obj
+model=inv_zqcrystal
 recol1s=24217
 recol1d=26889
 2dxof=1
@@ -149,7 +157,7 @@ tradeable=no
 name=Locating crystal
 desc=A magical crystal sphere.
 cost=1
-model=model_2744_obj
+model=inv_zqcrystal
 recol1s=24217
 recol1d=27594
 2dxof=1
@@ -165,7 +173,7 @@ tradeable=no
 name=Locating crystal
 desc=A magical crystal sphere.
 cost=1
-model=model_2744_obj
+model=inv_zqcrystal
 recol1s=24217
 recol1d=32767
 2dxof=1
@@ -176,12 +184,13 @@ recol1d=32767
 weight=2lb
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqdeadbeads]
 name=Beads of the dead
 desc=A curious looking neck ornament.
 cost=1
-model=model_2713_obj
+model=inv_zqbeadnecklace
 recol1s=7399
 recol1d=31041
 2dyof=-16
@@ -190,8 +199,8 @@ recol1d=31041
 2dxan=332
 iop2=Wear
 wearpos=front
-manwear=model_285_obj_wear,0
-womanwear=model_449_obj_wear,0
+manwear=man_necklaces_zqbeadnecklace,0
+womanwear=woman_necklaces_zqbeadnecklace,0
 weight=10g
 members=yes
 param=stabattack,1
@@ -205,14 +214,17 @@ param=crushdefence,1
 param=magicdefence,1
 param=rangedefence,1
 param=strengthbonus,1
+param=attackrate,1
 param=prayerbonus,1
+param=attackrange,1
 tradeable=no
+param=destroy_drop,^true
 
 [fake_coins]
 cost=1
 name=Coins
 desc=Lovely money!
-model=model_2667_obj
+model=inv_goldpeices
 2dxof=3
 2dzoom=710
 2dyan=2012
@@ -224,7 +236,7 @@ tradeable=no
 [zqbonebeads]
 name=Bone beads
 desc=Beads carved out of a bone.
-model=model_2561_obj
+model=inv_zqbeads
 2dxof=5
 2dyof=-8
 2dzoom=860
@@ -232,11 +244,12 @@ model=model_2561_obj
 weight=1g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqbevsword]
 name=Sword pommel
 desc=An ivory sword pommel.
-model=model_2547_obj
+model=inv_zqbevsword
 cost=1
 2dxof=-2
 2dyof=-2
@@ -246,12 +259,13 @@ cost=1
 weight=3oz
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [zqberviriusscroll2]
 name=Bervirius notes
 desc=Notes taken from the tomb of Bervirius.
 cost=1
-model=model_2600_obj
+model=inv_scroll
 recol1s=29594
 recol1d=16919
 2dxof=1
@@ -263,12 +277,13 @@ iop1=Read
 weight=20g
 members=yes
 tradeable=no
+param=destroy_drop,^true
 
 [mosol_wampum_belt]
 name=Wampum belt
 desc=A decorated belt used to trade information between distant villages.
 cost=5
-model=model_3155_obj
+model=inv_wampum
 2dzoom=2190
 2dyan=2040
 2dxan=436

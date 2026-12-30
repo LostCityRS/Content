@@ -1,9 +1,10 @@
 [opheldt,magic:superheat_item]@magic_spell_superheat(^superheat_item, last_item);
 
 [label,magic_spell_superheat](int $spell, obj $ore1)
+if_settabactive(^tab_magic); // osrs sets tab back no matter what
 // look for spell in db
 def_dbrow $spell_data = ~get_spell_data($spell);
-if (~check_spell_requirements($spell_data)= false) {
+if (~check_spell_requirements($spell_data) = false) {
     return;
 }
 if($ore1 = elemental_workshop_ore) {
@@ -13,7 +14,7 @@ if($ore1 = elemental_workshop_ore) {
 def_namedobj $bar = oc_param($ore1, smeltsto);
 // if player doesnt even superheat an ore
 if ($bar = null) {
-    sound_synth(superheat_fail, 0, 0);
+    sound_synth(superheat_fail, 1, 0);
     spotanim_pl(failedspell_impact, 92, 0);
     mes("You need to cast superheat item on ore.");
     return;
@@ -43,7 +44,7 @@ if ($ore_count1 < 1 | $ore_count2 < struct_param($bar_struct, ingredient_seconda
     return;
 }
 // play sound and anim
-sound_synth(superheat_all, 0, 0);
+sound_synth(superheat_all, 1, 0);
 spotanim_pl(superheatitem_casting, 92, 0);
 anim(human_castsuperheatitem, 0);
 // delete runes and give xp
@@ -60,7 +61,6 @@ if ($ore2 ! null) {
     inv_del(inv, $ore2, struct_param($bar_struct, ingredient_secondary_count));
 }
 inv_add(inv, $bar, 1);
-if_settabactive(^tab_magic);
 p_delay(1);
 
 if (afk_event = ^true) {

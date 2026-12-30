@@ -15,7 +15,7 @@ switch_int(random(8)) {
 cleartimer(iban_say);
 
 [proc,upass_voice]
-if(%upass_progress >= ^upass_defeated_iban) {
+if(%upass >= ^upass_defeated_iban) {
     return;
 }
 settimer(iban_say, ~random_range(1, 15));
@@ -78,15 +78,15 @@ settimer(iban_say, ~random_range(1, 15));
 [zoneexit,0_38_151_32_8] cleartimer(upass_grid_traps);
 
 [oploc1,upass_caveentrance2]
-if(%biohazard_progress < ^biohazard_complete) {
+if(%biohazard < ^biohazard_complete) {
     ~mesbox("You must complete the Biohazard quest before you can enter."); // rs3
     return;
 }
-if(testbit(%upass_map_mechanisms, ^upass_started_bit) = ^false) {
+if(testbit(%ibanmulti, ^upass_started_bit) = ^false) {
     mes("You must talk to King Lathas before you can enter.");
     return;
 }
-if(testbit(%upass_map_mechanisms, ^upass_started_bit) = ^true & %upass_progress = ^upass_not_started) {
+if(testbit(%ibanmulti, ^upass_started_bit) = ^true & %upass = ^upass_not_started) {
     if(npc_find(coord, caveguide1, 7, 0) = true) {
         @koftik_first_dialogue;
     }
@@ -98,20 +98,21 @@ p_teleport(0_38_151_62_52);
 
 [oploc1,cave_exit_upass]
 // https://youtu.be/nWnu0s4z_jE?si=oyWMT5f6h29uiyB8&t=909, fade and seq probably added in late 2005/early 2006
-mes("You leave the underground pass.");
+mes("You climb the rock pile...");
 p_delay(3);
+mes("You leave the underground pass.");
 p_teleport(0_38_51_4_51);
 
 [label,open_randas_diary]
-if_sethide(book:com_1, true);
-if_sethide(book:com_3, true);
+if_sethide(book:page_left_button, true);
+if_sethide(book:page_right_button, true);
 ~book("The Diary of Randas", "It began as a whisper in my ears. Dismissing the sounds as the whistling of the wind, I steeled myself against these forces, and continued on my way.||But the whispers became|moans...|||At once fearsome and enticing like the call of some beautiful siren.|||Join us!||Our greatness lies within you, but only Zamorak can unlock your potential...");
 
 [label,destroy_orboflight](obj $orb)
 mes("You throw the glowing orb into the furnace...");
 p_delay(2);
 inv_del(inv, $orb, 1);
-%upass_map_mechanisms = setbit(%upass_map_mechanisms, oc_param($orb, orb_bit));
+%ibanmulti = setbit(%ibanmulti, oc_param($orb, orb_bit));
 mes("Its light quickly dims and then dies.");
 p_delay(2);
 mes("You feel a cold shudder run down your spine.");
@@ -119,12 +120,12 @@ mes("You feel a cold shudder run down your spine.");
 [oploc1,cave_well]
 anim(human_reachforladder, 0);
 mes("You climb into the well...");
-if(getbit_range(%upass_map_mechanisms, ^upass_orb1_bit, ^upass_orb4_bit) = calc(pow(2,4) - 1)) {
+if(getbit_range(%ibanmulti, ^upass_orb1_bit, ^upass_orb4_bit) = calc(pow(2,4) - 1)) {
     p_delay(0);
     mes("You feel the grip of icy hands all around you...");
     p_delay(0);
     p_teleport(0_37_150_55_60);
-    if(%upass_progress = ^upass_passed_bridge) %upass_progress = ^upass_entered_second_area;
+    if(%upass = ^upass_passed_bridge) %upass = ^upass_entered_second_area;
     mes("... slowly dragging you further down into the caverns.");
     return;
     
@@ -190,7 +191,7 @@ if(loc_find(0_37_151_12_3, upass_logtrap) = true) loc_anim(swinginglogtrap_relea
 ~agility_exactmove(human_blown_start, 20, 2, coord, movecoord(coord, 5, 0, 0), 20, 80, ^exact_west, false);
 anim(human_stunned, 0);
 spotanim_pl(stunned, 124, 0);
-sound_synth(stunned, 0, 0);
+sound_synth(stunned, 1, 0);
 p_delay(0);
 ~damage_self(min(5, calc(((stat(hitpoints) * 20) / 100))));
 p_delay(0);
@@ -198,11 +199,11 @@ p_delay(0);
 [oploc1,cavefood1]
 mes("You search the crate...");
 p_delay(2);
-if(testbit(%upass_map_mechanisms, ^upass_searched_area2_crate) = ^false) {
+if(testbit(%ibanmulti, ^upass_searched_area2_crate) = ^false) {
     mes("...inside you find some food.");
     inv_add(inv, salmon, 2);
     inv_add(inv, meat_pie, 2);
-    %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_searched_area2_crate);
+    %ibanmulti = setbit(%ibanmulti, ^upass_searched_area2_crate);
     return;
 }
 mes("...but you find nothing.");
@@ -226,18 +227,18 @@ if(last_useitem = spade) {
 [oploc1,cave_railings2]
 mes("You attempt to pick the lock...");
 def_int $roll = random(100);
-if ($roll < 50) { // Some arbitrary rng.
+if (stat_random(thieving, 128, 400) = false) {
     mes("You fail to pick the lock.");
     return;
 }
-sound_synth(lockeddoor, 0, 0);
+sound_synth(lockeddoor, 1, 0);
 mes("You manage to pick the lock.");
 p_delay(2);
 stat_advance(thieving, 30);
 mes("You walk through.");
 ~open_and_close_door2(inact_cave_railings, ~check_axis_locactive(coord), door_open);
 mes("The cage slams shut behind you.");
-sound_synth(grate_close, 0, 50);
+sound_synth(grate_close, 1, 50);
 
 [oploc2,cave_railings2]
 mes("You search the bars...");
@@ -251,19 +252,19 @@ if(stat(thieving) < 50) {
 }
 mes("You attempt to pick the lock...");
 def_int $roll = random(100);
-if ($roll < 50) { // Some arbitrary rng.
+if (stat_random(thieving, 128, 400) = false) {
     mes("You fail to pick the lock.");
     return;
 }
 // for some reason they made this work slightly different than the jail cell doors: https://youtu.be/n_ip_vEDbCA?si=c51xpPJ36Nx8ABoL&t=633
-sound_synth(lockeddoor, 0, 0);
+sound_synth(lockeddoor, 1, 0);
 mes("You manage to pick the lock.");
 ~open_and_close_door2(inact_cave_railings, ~check_axis_locactive(coord), door_open);
 p_delay(1);
 stat_advance(thieving, 30);
 mes("You walk through...");
 mes("The cage slams shut behind you.");
-sound_synth(grate_close, 0, 50);
+sound_synth(grate_close, 1, 50);
 
 [oploc2,cave_railings5]
 mes("You search the bars...");
@@ -276,12 +277,12 @@ mes("...The cage has been locked.");
 
 // https://x.com/JagexOrion/status/1039548840339296261
 [opnpcu,boulder_upass]
-if(last_useitem = caverailing & %upass_progress = ^upass_entered_second_area) {
+if(last_useitem = caverailing & %upass = ^upass_entered_second_area) {
     npc_tele(movecoord(npc_coord, 0, 0, 1));
     p_delay(1);
     npc_tele(movecoord(npc_coord, 0, 0, 1));
     p_delay(0);
-    %upass_progress = ^upass_killed_unicorn;
+    %upass = ^upass_killed_unicorn;
     p_telejump(movecoord(coord, -25, 0, 0));
     npc_tele(movecoord(npc_coord, 0, 0, -2)); // not sure about this
     ~chatplayer("<p,neutral>I heard something breaking.");
@@ -298,7 +299,7 @@ mes("You find a loose railing lying on the floor.");
 inv_add(inv, caverailing, 1);
 
 [oploc1,unicorncage_destroyed_upass]
-if(%upass_progress >= ^upass_entered_main_area) { 
+if(%upass >= ^upass_entered_main_area) { 
     mes("You search the cage remains...");
     p_delay(2);
     mes("But find nothing.");
@@ -319,7 +320,7 @@ mes("Nothing remains.");
 if(loc_angle = ^loc_south) {
     p_telejump(0_37_151_3_2);
 } else {
-    if(%upass_progress >= ^upass_killed_unicorn) {
+    if(%upass >= ^upass_killed_unicorn) {
         p_telejump(0_37_150_8_10);
     } else {
         p_telejump(0_37_150_33_10);
@@ -332,12 +333,15 @@ p_delay(0);
 mes("On the side you find an old inscription,");
 mes("It reads...");
 p_delay(1);
+if (testbit(%ibanmulti, ^upass_read_well_inscription) = ^false) {
+    %ibanmulti = setbit(%ibanmulti, ^upass_read_well_inscription);
+}
 @upass_well_inscription;
 
 [proc,upass_unicorn_door_unlocked]()(boolean)
-if(testbit(%upass_map_mechanisms, ^upass_thrown_jerro_badge) = ^true & testbit(%upass_map_mechanisms, ^upass_thrown_carl_badge) = ^true 
-        & testbit(%upass_map_mechanisms, ^upass_thrown_harry_badge) = ^true 
-        & testbit(%upass_map_mechanisms, ^upass_thrown_unicorn_horn) = ^true) {
+if(testbit(%ibanmulti, ^upass_thrown_jerro_badge) = ^true & testbit(%ibanmulti, ^upass_thrown_carl_badge) = ^true 
+        & testbit(%ibanmulti, ^upass_thrown_harry_badge) = ^true 
+        & testbit(%ibanmulti, ^upass_thrown_unicorn_horn) = ^true) {
     return (true);
 }
 return (false);
@@ -349,25 +353,25 @@ switch_obj(last_useitem) {
         mes("You throw the unicorn horn into the flames...");
         p_delay(1);
         inv_del(inv, cave_unicorn_horn, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_thrown_unicorn_horn);
+        %ibanmulti = setbit(%ibanmulti, ^upass_thrown_unicorn_horn);
         mes("You hear a howl in the distance.");
     case paladinbadge1 :
         mes("You throw the coat of arms into the flames...");
         p_delay(1);
         inv_del(inv, paladinbadge1, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_thrown_jerro_badge);
+        %ibanmulti = setbit(%ibanmulti, ^upass_thrown_jerro_badge);
         mes("You hear a howl in the distance.");
     case paladinbadge2 :
         mes("You throw the coat of arms into the flames...");
         p_delay(1);
         inv_del(inv, paladinbadge2, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_thrown_carl_badge);
+        %ibanmulti = setbit(%ibanmulti, ^upass_thrown_carl_badge);
         mes("You hear a howl in the distance.");
     case paladinbadge3 :
         mes("You throw the coat of arms into the flames...");
         p_delay(1);
         inv_del(inv, paladinbadge3, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_thrown_harry_badge);
+        %ibanmulti = setbit(%ibanmulti, ^upass_thrown_harry_badge);
         mes("You hear a howl in the distance.");
     case ibanstaff :
         mes("You hold the staff above the well...");
@@ -379,7 +383,7 @@ switch_obj(last_useitem) {
         return;
 }
 if(~upass_unicorn_door_unlocked = true) {
-    sound_synth(lockeddoor, 0, 0);
+    sound_synth(lockeddoor, 1, 0);
     mes("You hear a click from nearby...");
     mes("It sounded like it came from the skull above the door"); // no period
 }
@@ -398,13 +402,13 @@ if(coordz(loc_coord) < 6400) {
         return;
     }
     p_teleport(1_33_73_61_53);
-    if(%upass_progress = ^upass_killed_unicorn) %upass_progress = ^upass_entered_main_area;
+    if(%upass = ^upass_killed_unicorn) %upass = ^upass_entered_main_area;
 }
 
 [oploc1,cavewalltunnel_upass_down]
 if(loc_coord = 1_33_71_38_1) p_teleport(0_36_153_32_2);
 else p_teleport(0_36_154_1_59);
-if(testbit(%upass_map_mechanisms, ^upass_koftik_gone_insane) = ^false) {
+if(testbit(%ibanmulti, ^upass_koftik_gone_insane) = ^false) {
     p_delay(0);
     // todo: figure out how long this should be, only works this way on RS3
     npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), caveguide4, 200);
@@ -442,12 +446,12 @@ say("Aaarrgghhh");
 
 [oplocu,_ibantomb]
 if(last_useitem = upassdwarfbrew) {
-    if(%upass_progress = ^upass_found_doll) {
+    if(%upass = ^upass_found_doll) {
         mes("You pour the strong alcohol over the tomb.");
-        sound_synth(tap_fill, 0, 0);
+        sound_synth(tap_fill, 1, 0);
         inv_del(inv, upassdwarfbrew, 1);
         inv_add(inv, bucket_empty, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_poured_brew);
+        %ibanmulti = setbit(%ibanmulti, ^upass_poured_brew);
     } else {
         mes("You consider pouring the brew over the grave..."); // rsc, osrs and rs3 both have this changed
         p_delay(2);
@@ -455,11 +459,11 @@ if(last_useitem = upassdwarfbrew) {
     }
 } else if(last_useitem = tinderbox) {
     mes("You try to set light to the tomb.");
-    if(testbit(%upass_map_mechanisms, ^upass_poured_brew) = ^false) {
+    if(testbit(%ibanmulti, ^upass_poured_brew) = ^false) {
         mes("But it will not light.");
         return;
     }
-    sound_synth(fire_lit, 0, 0);
+    sound_synth(fire_lit, 1, 0);
     mes("It bursts into flames.");
     // Temp note: dur does not need updated
     loc_add(0_36_153_52_8, iban_firewall_straight, 3, wall_l, 10);
@@ -477,7 +481,7 @@ if(last_useitem = upassdwarfbrew) {
     p_delay(2);
     mes("You search through the remains.");
     // todo: should there even be a doll check? OSRS and rs3 both have this thing completely changed
-    if(inv_total(inv, ibans_ashes) = 0 & testbit(%upass_map_mechanisms, ^upass_ashes_on_doll) = ^false) {
+    if(inv_total(inv, ibans_ashes) = 0 & testbit(%ibanmulti, ^upass_ashes_on_doll) = ^false) {
         mes("You find the ashes of Iban's corpse.");
         inv_add(inv, ibans_ashes, 1);
         return;
@@ -502,7 +506,7 @@ mes("The man seems to be entranced.");
 p_delay(1);
 mes("You search through the bottom of the cage...");
 p_delay(1);
-if(inv_total(inv, ibansdove) = 0 & loc_type = upass_cage_dummy & testbit(%upass_map_mechanisms, ^upass_dove_on_doll) = ^false) {
+if(inv_total(inv, ibansdove) = 0 & loc_type = upass_cage_dummy & testbit(%ibanmulti, ^upass_dove_on_doll) = ^false) {
     mes("...and find Iban's dove.");
     inv_add(inv, ibansdove, 1);
 } else {
@@ -527,9 +531,9 @@ if(inv_total(inv, doomion_amulet) > 0 & inv_total(inv, othainian_amulet) > 0 & i
     inv_del(inv, holthion_amulet, 1);
     p_delay(1);
     mes("...You place them on the chest and it opens.");
-    sound_synth(chest_open, 0, 0);
+    sound_synth(chest_open, 1, 0);
     // Temp note: dur does not need updated
-    loc_change(loc_378, 10); // osrs uses 378, you can kind of break this chest for a few minutes but idk if that was original behaviour
+    loc_change(chestopen, 10); // osrs uses 378, you can kind of break this chest for a few minutes but idk if that was original behaviour
     p_delay(1);
     if(inv_total(inv, ibansshadow) > 0) { // no doll check
         mes("But you find nothing.");
@@ -548,20 +552,20 @@ switch_obj (last_useitem) {
         mes("You crumble the dove's skeleton into dust...");
         p_delay(1);
         inv_del(inv, ibansdove, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_dove_on_doll);
+        %ibanmulti = setbit(%ibanmulti, ^upass_dove_on_doll);
         mes("...and rub it into the doll.");
     case ibansshadow :
         p_delay(1);
         mes("You pour the strange liquid over the doll...");
         p_delay(1);
         inv_del(inv, ibansshadow, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_shadow_on_doll);
+        %ibanmulti = setbit(%ibanmulti, ^upass_shadow_on_doll);
         mes("...It seeps into the cloth.");
     case ibans_ashes :
         // https://youtu.be/ZxF473zUZfQ?si=KGkFgkQCiAMmgCv3&t=2789
         p_delay(7); // 8t
         inv_del(inv, ibans_ashes, 1);
-        %upass_map_mechanisms = setbit(%upass_map_mechanisms, ^upass_ashes_on_doll);
+        %ibanmulti = setbit(%ibanmulti, ^upass_ashes_on_doll);
         mes("You rub the ashes into the doll.");
 }
 
@@ -576,7 +580,7 @@ if(coordx(loc_coord) < coordx(coord)) {
         mes("Only followers of Zamorak may enter.");
         return;
     }
-    if(%upass_progress >= ^upass_complete) { // you can still enter after defeating iban and before finishing quest
+    if(%upass >= ^upass_complete) { // you can still enter after defeating iban and before finishing quest
         mes("The temple is in ruins...");
         p_delay(2);
         mes("...You cannot enter.");
@@ -585,11 +589,11 @@ if(coordx(loc_coord) < coordx(coord)) {
     mes("You pull open the large doors...");
     // Temp note: dur updated
     loc_change(loc_param(next_loc_stage), 5);
-    sound_synth(door_open, 0, 0);
+    sound_synth(door_open, 1, 0);
     ~forcemove(movecoord(loc_coord, -1, 0, 0));
-    if(getbit_range(%upass_map_mechanisms, ^upass_blood_on_doll, ^upass_shadow_on_doll) = calc(pow(2,4) - 1) & inv_total(inv, ibandoll) > 0 
-        & %upass_progress < ^upass_defeated_iban) {
-        if(%upass_progress = ^upass_found_doll) %upass_progress = ^upass_confronted_iban;
+    if(getbit_range(%ibanmulti, ^upass_blood_on_doll, ^upass_shadow_on_doll) = calc(pow(2,4) - 1) & inv_total(inv, ibandoll) > 0 
+        & %upass < ^upass_defeated_iban) {
+        if(%upass = ^upass_found_doll) %upass = ^upass_confronted_iban;
         if(npc_findexact(1_33_72_21_39, iban) = true) {
             mes("Iban seems to sense danger.");
             mes("Iban: Who dares to bring the witch's magic into my temple?");
@@ -611,22 +615,22 @@ if(coordx(loc_coord) < coordx(coord)) {
     p_teleport(loc_coord);
     p_delay(0);
     mes("...And walk out of the temple.");
-    sound_synth(door_open, 0, 0);
+    sound_synth(door_open, 1, 0);
     ~forcemove(movecoord(loc_coord, 2, 0, 0));
 }
 
 [opheld1,ibandoll]
-// https://youtu.be/nWnu0s4z_jE?si=4lQzD8XapY37z_RO&t=567p, https://youtu.be/tG_sKbvM-3w?si=J9fHe6llbbnOoW7z&t=1313 stopaction
-p_stopaction;
+// https://youtu.be/nWnu0s4z_jE?si=4lQzD8XapY37z_RO&t=567p, https://youtu.be/tG_sKbvM-3w?si=J9fHe6llbbnOoW7z&t=1313 stopaction here, probably added in mid-2013
+// as these items dont stopaction in 2007 wip
 mes("You carefully search the doll...");
 p_delay(1);
-if(testbit(%upass_map_mechanisms, ^upass_blood_on_doll) = ^true) mes("Blood has been smeared onto the doll.");
+if(testbit(%ibanmulti, ^upass_blood_on_doll) = ^true) mes("Blood has been smeared onto the doll.");
 p_delay(0);
-if(testbit(%upass_map_mechanisms, ^upass_dove_on_doll) = ^true) mes("Crushed bones have been spread onto the doll.");
+if(testbit(%ibanmulti, ^upass_dove_on_doll) = ^true) mes("Crushed bones have been spread onto the doll.");
 p_delay(0);
-if(testbit(%upass_map_mechanisms, ^upass_ashes_on_doll) = ^true) mes("Burnt ash has been smeared onto the doll.");
+if(testbit(%ibanmulti, ^upass_ashes_on_doll) = ^true) mes("Burnt ash has been smeared onto the doll.");
 p_delay(0);
-if(testbit(%upass_map_mechanisms, ^upass_shadow_on_doll) = ^true) mes("Dark liquid has been smeared onto the doll.");
+if(testbit(%ibanmulti, ^upass_shadow_on_doll) = ^true) mes("Dark liquid has been smeared onto the doll.");
 p_delay(0);
 mes("The doll is made from old wood and cloth.");
 
@@ -634,8 +638,8 @@ mes("The doll is made from old wood and cloth.");
 // no nothing interesting happens
 if(last_useitem = ibandoll) {
     // check if doll is complete, todo: how does this work if iban is currently dead
-    if(getbit_range(%upass_map_mechanisms, ^upass_blood_on_doll, ^upass_shadow_on_doll) = calc(pow(2,4) - 1)
-        & %upass_progress <= ^upass_confronted_iban
+    if(getbit_range(%ibanmulti, ^upass_blood_on_doll, ^upass_shadow_on_doll) = calc(pow(2,4) - 1)
+        & %upass <= ^upass_confronted_iban
         & npc_findexact(1_33_72_21_39, iban) = true) {
         mes("You throw the doll of Iban into the pit...");
         p_delay(1);
@@ -655,7 +659,7 @@ if(last_useitem = ibandoll) {
         mes("The infamous Iban has finally gone to rest.");
         p_delay(1);
         %iban_staff_charges = 120;
-        %upass_progress = ^upass_defeated_iban;
+        %upass = ^upass_defeated_iban;
         inv_del(inv, ibandoll, 1);
         inv_add(inv, ibanstaff, 1);
         inv_add(inv, deathrune, 15);
@@ -675,7 +679,7 @@ if(last_useitem = ibandoll) {
         mes("...And you're thrown from the temple platform.");
         cam_reset;
         p_teleport(0_38_150_50_7);
-    } else if(%upass_progress >= ^upass_defeated_iban | npc_findexact(1_33_72_21_39, iban) = false) {
+    } else if(%upass >= ^upass_defeated_iban | npc_findexact(1_33_72_21_39, iban) = false) {
         mes("Iban is already dead...");
     } else {
         mes("The doll is still incomplete.");
@@ -780,9 +784,9 @@ if_settext(stone:com_13, ^string_empty);
 if_openmain(stone);
 
 [queue,upass_quest_complete]
-%upass_progress = ^upass_complete;
+%upass = ^upass_complete;
 stat_advance(agility, 30000);
 stat_advance(attack, 30000);
 session_log(^log_adventure, "Quest complete: Underground Pass");
 // todo: can't find an image of this so might need to confirm obj zoom + text breaking
-~send_quest_complete(questlist:upass, ibandoll, 250, ^upass_questpoints, "You have completed the\\n'Underground Pass Quest'!");
+~send_quest_complete(questlist:upass, ibandoll, 250, ^upass_questpoints, "You have completed the\\nUnderground Pass Quest!");

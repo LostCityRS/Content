@@ -1,6 +1,6 @@
 [opnpc1,weaponsmaster]
 ~chatplayer("<p,neutral>Hello.");
-if(%phoenixgang_progress >= ^phoenixgang_joined) {
+if(%phoenixgang >= ^phoenixgang_joined) {
     ~chatnpc("<p,happy>Hello fellow Phoenix!|What are you after?");
     switch_int (~p_choice2("I'm after a weapon or two.", 1, "I'm looking for treasure.", 2)) {
         case 1 :
@@ -16,9 +16,9 @@ if(%phoenixgang_progress >= ^phoenixgang_joined) {
 }
 
 [label,weaponsmaster_stop]
-if(%phoenixgang_progress >= ^phoenixgang_joined) {
+if(%phoenixgang >= ^phoenixgang_joined) {
     ~chatnpc("<p,angry>Hey! That's Stravens'!|He won't like you messing with that!");
 } else {
-    ~chatnpc("<p,angry>Stop! thief!");
+    ~chatnpc("<p,angry>Stop! Thief!"); // https://rsrclan.com/media/quests/F2P/sldarrav/10220.png
     ~npc_retaliate(0);
 }

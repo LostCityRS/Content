@@ -33,22 +33,7 @@ if ($ammo = null) {
 // check hit, give combat xp
 def_int $damage = 0;
 if (~player_npc_hit_roll(%damagetype) = true) {
-    def_int $maxhit = %com_maxhit;
-    if (npc_type = count_draynor & inv_total(inv, garlic) > 0) {
-        $maxhit = add($maxhit, 1);
-    }
-    if (inv_total(worn, holy_water) > 0) {
-        if(npc_param(demonbane_vulnerable) = true) {
-            $maxhit = scale(160, 100, %com_maxhit);
-            if(npc_type = nezikchened) {
-                $maxhit = add($maxhit, 5);
-            }
-            if (npc_stat(defence) >= npc_basestat(defence)) npc_statsub(defence, 0, 5);
-        } else {
-            $maxhit = 0;
-        }
-    }
-    $damage = randominc(min($maxhit, npc_param(max_dealt)));
+    $damage = ~pvm_ranged_damage(%com_maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
     npc_heropoints($damage_capped);
@@ -64,13 +49,13 @@ p_opnpc(2);
 
 //mes("attackstyle: <tostring(%attackstyle)>, damagestyle: <tostring(%damagestyle)>, damage: <tostring($damage)>, damagetype: <tostring(%damagetype)>");
 anim(%com_attackanim, 0);
-sound_synth(%com_attacksound, 0, 0);
+sound_synth(%com_attacksound, 1, 0);
 def_int $delay = add(~player_ranged_use_weapon($rhand, $ammo), 30); // osrs it seems to be delayed an extra tick
 ~npc_retaliate(calc($delay / 30));
 npc_queue(2, $damage, calc($delay / 30));
 npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
 if (npc_param(defend_sound) ! null) {
-    sound_synth(npc_param(defend_sound), 0, sub($delay, 30)); // delay 1 client tick for the hit queue
+    sound_synth(npc_param(defend_sound), 1, sub($delay, 30)); // delay 1 client tick for the hit queue
 }
 
 [proc,player_ranged_check_ammo](obj $rhand)(obj)
@@ -125,7 +110,7 @@ if($ammo = holy_water) {
     ~ranged_dropammo_holywater(npc_coord, $delay);
     return;
 }
-if (random(^dropammo_chance) ! 0 | $ammo = holy_water) {
+if (random(^dropammo_chance) ! 0) {
     if (map_blocked(npc_coord) = false) {
         inv_dropitem_delayed(worn, npc_coord, $ammo, 1, ^lootdrop_duration, $delay);
         return;
@@ -138,9 +123,7 @@ if (~in_duel_arena(coord) = true) {
     return;
 }
 inv_del(worn, holy_water, 1);
-if ($delay >= 0) {
-    world_delay($delay);
-}
-if (map_blocked($coord) = false) {
-    obj_add($coord, smashed_glass, 1, ^lootdrop_duration);
+if (inv_freespace(worn) > 0) {
+    inv_add(worn, smashed_glass, 1);
+    inv_dropitem_delayed(worn, $coord, smashed_glass, 1, ^lootdrop_duration, $delay);
 }

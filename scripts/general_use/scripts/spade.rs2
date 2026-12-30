@@ -7,7 +7,7 @@ if (distance(coord, 0_46_52_55_55) <= 1) {
 // zombiequeen (todo: did this always exist? It almost certainly existed in 2007, checking https://youtu.be/w1I0GXAkLKw?si=avVq7fsXaho-wZvK&t=317, it does
 // facesquare(loc_coord), which wouldnt be needed if it was only triggerable from oplocu
 if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
-    if(loc_find(0_45_46_41_55, loc_2217) = true) {
+    if(loc_find(0_45_46_41_55, ahzarhoon_entrance) = true) {
         @zombiequeen_mound_dig;
     }
 }
@@ -39,9 +39,9 @@ if(map_members = ^true & ~trail_hasclue_inv = true) {
         if(distance(coord, $trail_coord) <= 1) {
             if(oc_param($clue, trail_guardian) ! null) {
                 def_npc $guard = oc_param($clue, trail_guardian);
-                if($guard = trail_hard & testbit(%trail_clue, 4) = ^false) {
+                if($guard = trail_hard & testbit(%trail_status, 4) = ^false) {
                     npc_huntall(coord, 10, 0); // zamorak/saradomin wizards range
-                    while (npc_huntnext = true) {
+                    while (npc_findnext = true) {
                         if(npc_type = trail_hard & %npc_aggressive_player = uid) {
                             return;
                         }
@@ -55,7 +55,7 @@ if(map_members = ^true & ~trail_hasclue_inv = true) {
                     // this prevents other players from attacking w/manual cast, this might've been a later change
                     %npc_lastcombat = sub(^max_32bit_int, 8);
                     %npc_aggressive_player = uid;
-                    npc_setmode(applayer2);
+                    npc_setmode(opplayer2);
                     return;
                 }
             }

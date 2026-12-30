@@ -14,17 +14,17 @@ while(loc_findnext = true) {
         }
     }
 }
-sound_synth(door_open, 0, 0);
+sound_synth(door_open, 1, 0);
 p_delay(0);
 
 // Survival Tutor Gate
 [oploc1,_tutorial_gate]
-if (%tutorial_progress < ^newbie_survival_instructor_complete) {
+if (%tutorial < ^newbie_survival_instructor_complete) {
     ~mesbox("You need to talk to the Survival Guide and complete her tasks before you are allowed to proceed through this gate.");
     return;
 }
-if (%tutorial_progress = ^newbie_survival_instructor_complete) {
-    %tutorial_progress = ^tutorial_opened_gate_to_chef;
+if (%tutorial = ^newbie_survival_instructor_complete) {
+    %tutorial = ^tutorial_opened_gate_to_chef;
     ~set_tutorial_progress;
 }
 if(coordx(coord) <= coordx(loc_coord)) {
@@ -37,15 +37,15 @@ p_teleport(loc_coord);
 
 // Runescape guide door
 [oploc1,newbie_door1]
-if (%tutorial_progress < ^newbie_basics_instructor_interact_with_scenery) {
+if (%tutorial < ^newbie_basics_instructor_interact_with_scenery) {
     ~mesbox("You need to talk to the 'RuneScape Guide' before you are allowed to proceed through this door.");
     return;
 }
 
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^newbie_basics_instructor_interact_with_scenery) {
-    %tutorial_progress = ^newbie_basics_instructor_interacted_with_door;
+if (%tutorial = ^newbie_basics_instructor_interact_with_scenery) {
+    %tutorial = ^newbie_basics_instructor_interacted_with_door;
     ~tutorial_step_moving_around;
 }
 
@@ -53,29 +53,29 @@ if (%tutorial_progress = ^newbie_basics_instructor_interact_with_scenery) {
 [oploc1,newbie_door2]
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^tutorial_opened_gate_to_chef) {
-    %tutorial_progress = ^newbie_cook_instructor_start;
+if (%tutorial = ^tutorial_opened_gate_to_chef) {
+    %tutorial = ^newbie_cook_instructor_start;
     ~set_tutorial_progress;
 }
 
 // Door exiting Master Chef's house
 [oploc1,newbie_door3]
-if (%tutorial_progress < ^newbie_cook_instructor_opened_music_tab) {
+if (%tutorial < ^newbie_cook_instructor_opened_music_tab) {
     ~mesbox("You need to finish the Cooking Guide's tasks first.");
     return;
 }
 
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^newbie_cook_instructor_opened_music_tab) {
+if (%tutorial = ^newbie_cook_instructor_opened_music_tab) {
     hint_stop();
-    %tutorial_progress = ^newbie_cook_instructor_completed;
+    %tutorial = ^newbie_cook_instructor_completed;
     ~set_tutorial_progress;
 }
 
 // Door to Quest Guide's house
 [oploc1,newbie_door4]
-if (%tutorial_progress < ^tutorial_has_toggled_on_run) {
+if (%tutorial < ^tutorial_has_toggled_on_run) {
     // This message is made up. I haven't found a source where this has happened, and it was made optional in OSRS in 2018.
     ~mesbox("You should try turning run on before continuing.");
     return;
@@ -83,21 +83,21 @@ if (%tutorial_progress < ^tutorial_has_toggled_on_run) {
 
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^tutorial_has_toggled_on_run) {
-    %tutorial_progress = ^newbie_quest_instructor_start;
+if (%tutorial = ^tutorial_has_toggled_on_run) {
+    %tutorial = ^newbie_quest_instructor_start;
     ~set_tutorial_progress;
 }
 
 // Ladder to Mine
 [oploc1,newbieladdertop1]
-if (%tutorial_progress < ^newbie_quest_instructor_finished) {
+if (%tutorial < ^newbie_quest_instructor_finished) {
     if (npc_find(0_48_48_12_52, newbie_quest_instructor, 10, 0) = true) {
         @newbie_quest_instructor_not_ready_to_leave_yet;
     }
 }
 p_arrivedelay;
-if (%tutorial_progress = ^newbie_quest_instructor_finished) {
-    %tutorial_progress = ^newbie_mining_instructor_start;
+if (%tutorial = ^newbie_quest_instructor_finished) {
+    %tutorial = ^newbie_mining_instructor_start;
 }
 ~set_tutorial_progress;
 ~climb_ladder(movecoord(coord, 0, 0, 6400), false);
@@ -109,12 +109,12 @@ p_arrivedelay;
 
 // Gate to Combat Instructor
 [oploc1,_tut_mining_exit]
-if (%tutorial_progress < ^newbie_mining_instructor_finished) {
+if (%tutorial < ^newbie_mining_instructor_finished) {
     ~mesbox("You need to finish with Mining and Smithing first.");
     return;
 }
-if (%tutorial_progress = ^newbie_mining_instructor_finished) {
-    %tutorial_progress = ^newbie_combat_instructor_start;
+if (%tutorial = ^newbie_mining_instructor_finished) {
+    %tutorial = ^newbie_combat_instructor_start;
     ~set_tutorial_progress;
 }
 ~tut_open_mining_gate;
@@ -145,25 +145,25 @@ while(loc_findnext = true) {
             loc_add($central_coord, inviswall, $orig_angle, loc_shape, 3);
      }
 }
-sound_synth(door_open, 0, 0);
+sound_synth(door_open, 1, 0);
 
 // Gate into Rat Pen
 [oploc1,_rat_pit_cage]
-if (%tutorial_progress < ^newbie_combat_instructor_opened_combat_interface
-    | %tutorial_progress > ^newbie_combat_instructor_before_attacking_ranged) {
+if (%tutorial < ^newbie_combat_instructor_opened_combat_interface
+    | %tutorial > ^newbie_combat_instructor_before_attacking_ranged) {
     if (npc_find(0_48_148_35_38, newbie_combat_instructor, 10, 0) = true) {
         @newbie_combat_instructor_get_away_from_there;
     }
 }
 
-if (%tutorial_progress = ^newbie_combat_instructor_before_attacking_ranged) {
+if (%tutorial = ^newbie_combat_instructor_before_attacking_ranged) {
     if (npc_find(0_48_148_35_38, newbie_combat_instructor, 10, 0) = true) {
         @newbie_combat_instructor_dont_enter_the_pit_ranged;
     }
 }
 
-if (%tutorial_progress = ^newbie_combat_instructor_opened_combat_interface) {
-    %tutorial_progress = ^newbie_combat_instructor_before_attacking_melee;
+if (%tutorial = ^newbie_combat_instructor_opened_combat_interface) {
+    %tutorial = ^newbie_combat_instructor_before_attacking_melee;
     ~set_tutorial_progress;
 }
 
@@ -195,18 +195,18 @@ while(loc_findnext = true) {
         loc_add($central_coord, inviswall, $orig_angle, loc_shape, 3);
     }
 }
-sound_synth(door_open, 0, 0);
+sound_synth(door_open, 1, 0);
 
 
 [oploc1,newbieladder2]
-if (%tutorial_progress < ^newbie_combat_instructor_after_attacking_ranged) {
+if (%tutorial < ^newbie_combat_instructor_after_attacking_ranged) {
     if (npc_find(0_48_148_35_38, newbie_combat_instructor, 10, 0) = true) {
         @newbie_combat_instructor_youre_not_ready_to_continue;
     }
 }
 p_arrivedelay;
-if(%tutorial_progress = ^newbie_combat_instructor_after_attacking_ranged) {
-    %tutorial_progress = ^tutorial_open_banking;
+if(%tutorial = ^newbie_combat_instructor_after_attacking_ranged) {
+    %tutorial = ^tutorial_open_banking;
     ~set_tutorial_progress;
 }
 ~climb_ladder(movecoord(coord, 0, 0, -6400), true);
@@ -216,41 +216,41 @@ p_arrivedelay;
 ~climb_ladder(movecoord(coord, 0, 0, 6400), false);
 
 [oploc1,newbie_door6]
-if (%tutorial_progress < ^tutorial_opened_bank) {
+if (%tutorial < ^tutorial_opened_bank) {
     ~mesbox("You need to open your bank first.");
     return;
 }
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^tutorial_opened_bank) {
+if (%tutorial = ^tutorial_opened_bank) {
     hint_stop();
-    %tutorial_progress = ^tutorial_opened_newbie_account_instructor_door;
+    %tutorial = ^tutorial_opened_newbie_account_instructor_door;
     ~set_tutorial_progress;
 }
 
 [oploc1,newbie_door7]
-if (%tutorial_progress < ^newbie_account_instructor_talked_to) {
+if (%tutorial < ^newbie_account_instructor_talked_to) {
     ~mesbox("You need to talk to the Financial Advisor before you are allowed to proceed through this door.");
     return;
 }
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^newbie_account_instructor_talked_to) {
+if (%tutorial = ^newbie_account_instructor_talked_to) {
     hint_stop();
-    %tutorial_progress = ^tutorial_exit_newbie_account_instructors_room;
+    %tutorial = ^tutorial_exit_newbie_account_instructors_room;
     ~set_tutorial_progress;
 }
 
 [oploc1,newbie_door8]
-if (%tutorial_progress < ^brother_noob_finish) {
+if (%tutorial < ^brother_noob_finish) {
     ~mesbox("You need to finish Brother Brace's tasks before you are allowed to proceed through this door.");
     return;
 }
 
 def_boolean $is_outside = ~check_axis(coord, loc_coord, loc_angle);
 ~open_and_close_door(loc_param(next_loc_stage), $is_outside, false);
-if (%tutorial_progress = ^brother_noob_finish) {
+if (%tutorial = ^brother_noob_finish) {
     hint_stop();
-    %tutorial_progress = ^tutorial_exit_chapel;
+    %tutorial = ^tutorial_exit_chapel;
     ~set_tutorial_progress;
 }

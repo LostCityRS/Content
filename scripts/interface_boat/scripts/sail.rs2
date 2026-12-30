@@ -1,9 +1,9 @@
 [proc,set_sail](string $place_name, string $start_mes, coord $destination, int $map_route, int $delay)
-%boat_takeoff = $map_route;
+%journey_number = $map_route;
 
 // todo: should com_0 be set to "You sail to <$place_name>."?
 if_openmain(ship_journey);
-midi_jingle(^sailing_journey_jingle, ^sailing_journey_jingle_millis);
+midi_jingle("sailing journey");
 
 // hide all tabs except friends list and ignore list
 if_settab(null, 0);

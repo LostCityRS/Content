@@ -19,10 +19,42 @@ if (stat_base(defence) < $level) {
 }
 ~equip($slot);
 
+[label,levelrequire_attack_caps](int $level, int $slot)
+if (stat_base(attack) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have an Attack level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
+[label,levelrequire_defence_caps](int $level, int $slot)
+if (stat_base(defence) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a Defence level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
 [label,levelrequire_ranged](int $level, int $slot)
 if (stat_base(ranged) < $level) {
     mes("You are not a high enough level to use this item.");
     mes("You need to have a Ranged level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
+[label,levelrequire_ranged_lower](int $level, int $slot)
+if (stat_base(ranged) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a ranged level of <tostring($level)>.");
+    return;
+}
+~equip($slot);
+
+[label,levelrequire_magic](int $level, int $slot)
+if (stat_base(magic) < $level) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a Magic level of <tostring($level)>.");
     return;
 }
 ~equip($slot);
@@ -43,13 +75,10 @@ if (stat_base(ranged) < $ranged_level | stat_base(defence) < $defence_level) {
 }
 ~equip($slot);
 
-[label,levelrequire_dragon_slayer_quest_attack](int $level, int $slot)
-if (~levelrequire_dragon_slayer_quest = false) {
-    return;
-}
-if (stat_base(attack) < $level) {
+[label,levelrequire_defence_and_strength](int $level, int $slot)
+if (stat_base(strength) < $level | stat_base(defence) < $level) {
     mes("You are not a high enough level to use this item.");
-    mes("You need to have an Attack level of <tostring($level)>.");
+    mes("You need to have Defence and Strength levels of <tostring($level)>.");
     return;
 }
 ~equip($slot);
@@ -58,12 +87,7 @@ if (stat_base(attack) < $level) {
 if (~levelrequire_dragon_slayer_quest = false) {
     return;
 }
-if (stat_base(defence) < $level) {
-    mes("You are not a high enough level to use this item.");
-    mes("You need to have an Defence level of <tostring($level)>.");
-    return;
-}
-~equip($slot);
+@levelrequire_defence($level, $slot);
 
 [label,levelrequire_dragon_slayer_quest_ranged_and_defence](int $ranged_level, int $defence_level, int $slot)
 if (~levelrequire_dragon_slayer_quest = false) {
@@ -75,37 +99,22 @@ if (~levelrequire_dragon_slayer_quest = false) {
 if (~levelrequire_heroes_quest = false) {
     return;
 }
-if (stat_base(attack) < $level) {
-    mes("You are not a high enough level to use this item.");
-    mes("You need to have an Attack level of <tostring($level)>.");
-    return;
-}
-~equip($slot);
+@levelrequire_attack_caps($level, $slot);
 
 [label,levelrequire_legends_quest_defence](int $level, int $slot)
 if (~levelrequire_legends_quest = false) {
     return;
 }
-if (stat_base(defence) < $level) {
-    mes("You are not a high enough level to use this item.");
-    mes("You need to have an Defence level of <tostring($level)>.");
-    return;
-}
-~equip($slot);
+@levelrequire_defence_caps($level, $slot);
 
 [label,levelrequire_zanaris_quest_attack](int $level, int $slot)
 if (~levelrequire_zanaris_quest = false) {
     return;
 }
-if (stat_base(attack) < $level) {
-    mes("You are not a high enough level to use this item.");
-    mes("You need to have an Attack level of <tostring($level)>.");
-    return;
-}
-~equip($slot);
+@levelrequire_attack_caps($level, $slot);
 
 [proc,levelrequire_dragon_slayer_quest]()(boolean)
-if (%dragon_progress < ^dragon_complete) {
+if (%dragonquest < ^dragon_complete) {
     mes("You have not earned the right to wear this yet.");
     mes("You need to complete the Dragon Slayer quest first."); // todo confirm for 2004
     return(false);
@@ -113,7 +122,7 @@ if (%dragon_progress < ^dragon_complete) {
 return(true);
 
 [proc,levelrequire_heroes_quest]()(boolean)
-if (%hero_progress < ^hero_complete) {
+if (%heroquest < ^hero_complete) {
     mes("You have not earned the right to wield this yet.");
     mes("You need to complete the Heroes' Guild entry quest."); // todo confirm for 2004
     return(false);
@@ -121,7 +130,7 @@ if (%hero_progress < ^hero_complete) {
 return(true);
 
 [proc,levelrequire_legends_quest]()(boolean)
-if (%legends_progress < ^legends_complete) {
+if (%legendsquest < ^legends_complete) {
     mes("You have not earned the right to wear this yet.");
     mes("You need to complete the Legends' Quest."); // todo confirm for 2004
     return(false);
@@ -129,9 +138,9 @@ if (%legends_progress < ^legends_complete) {
 return(true);
 
 [proc,levelrequire_zanaris_quest]()(boolean)
-if (%zanaris_progress < ^zanaris_complete) {
+if (%zanaris < ^zanaris_complete) {
     mes("You have not earned the right to wear this yet.");
-    mes("You need to complete the Lost City of Zanaris Quest."); // todo confirm for 2004
+    mes("You need to complete the Lost City Of Zanaris Quest."); // todo confirm for 2004
     return(false);
 }
 return(true);

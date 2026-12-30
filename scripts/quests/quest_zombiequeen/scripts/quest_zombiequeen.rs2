@@ -1,9 +1,11 @@
-[oploc1,loc_2216]
+[oploc1,shilo_brokencart]
 ~mesbox("You see a broken cart has been placed here.|You suspect it's intended to keep people out."); // OSRS lb
 
-[oploc2,loc_2216]
+[oploc2,shilo_brokencart]
 if(coordx(coord) <= coordx(loc_coord)) {
+    mes("You climb up onto the cart."); // https://youtu.be/mxX7rB1PnEM?si=XKr8CZwpZT0GPPUu&t=47 
     mes("You nimbly jump from one side of the cart...");
+    p_delay(1);
     mes("...to the other and climb down again.");
     p_telejump(movecoord(loc_coord, 3, 0, 1));
     return;
@@ -16,8 +18,8 @@ if(npc_find(coord, mosol_rei, 8, 0) = true) {
 ~mesbox("It looks as if you can climb across the cart. Would you like to try?");
 switch_int(~p_choice2("Yes, I am very nimble and agile!", 1, "No, I am happy where I am thanks!", 2)) {
     case 1 :
-        mes("You nimbly jump from one side of the cart...");
-        mes("...to the other and climb down again.");
+        mes("You search the cart."); // https://i.imgur.com/ZCWLdBC.png
+        mes("You attempt to climb up onto the cart...");
         p_telejump(movecoord(loc_coord, -1, 0, 1));
     case 2 :
         if_close;
@@ -27,7 +29,7 @@ switch_int(~p_choice2("Yes, I am very nimble and agile!", 1, "No, I am happy whe
 }
 
 [oploc1,_shilo_metalgate]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+if(%zombiequeen >= ^zombiequeen_complete) {
     if(coordx(coord) < coordx(loc_coord)) {
         p_teleport(loc_coord);
         mes("You open the gates and make your way back out of the village.");
@@ -50,7 +52,7 @@ switch_int(~p_choice2("Yes, I am very nimble and agile!", 1, "No, actually, I ha
         mes("The gates slowly begin to open...");
         p_delay(0); // 1t
         mes("Suddenly some Zombies grab you and start dragging you inside!");
-        queue(shilo_mist_queue, 16);
+        queue(shilo_mist_queue, 16, 0);
         ~shilo_metalgates_open;
         ~forcemove(0_44_46_54_9);
     case 2 :
@@ -87,19 +89,19 @@ while(loc_findnext = true) {
             def_int $orig_angle = loc_angle;
             // Temp note: dur updated
             loc_del(3);
-            if(loc_type = loc_2259) {
+            if(loc_type = zqshilogateclosedl) {
                 // Temp note: dur updated
                 loc_add(movecoord($central_coord, -1, 0, 0), loc_1562, 3, loc_shape, 3);
                 loc_add(movecoord($central_coord, -1, 0, 1), loc_1563, 1, loc_shape, 3);
             }
             // Temp note: dur updated
             loc_add($central_coord, inviswall, $orig_angle, loc_shape, 3);
-            sound_synth(grate_open, 0, 0);
+            sound_synth(grate_open, 1, 0);
     }
 }
 
 [oploc1,_shilo_woodengate]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+if(%zombiequeen >= ^zombiequeen_complete) {
     def_coord $loc_coord = loc_coord;
     loc_findallzone(movecoord(coord, 1, 0, 0));
     while(loc_findnext = true) {
@@ -109,14 +111,14 @@ if(%zombiequeen_progress >= ^zombiequeen_complete) {
             def_loc $type = loc_type;
             // Temp note: dur updated
             loc_change(inviswall, 3);
-            if($type = loc_2261) {
+            if($type = zqwoodengateclosed_l) {
                 // Temp note: dur updated
-                loc_add(movecoord($central_coord, 1, 0, 0), loc_2263, 1, loc_shape, 3);
-                loc_add(movecoord($central_coord, 2, 0, 0), loc_2264, 1, loc_shape, 3); 
+                loc_add(movecoord($central_coord, 1, 0, 0), zqwoodengateclosed_l_inactive, 1, loc_shape, 3);
+                loc_add(movecoord($central_coord, 2, 0, 0), zqwoodengateclosed_r_inactive, 1, loc_shape, 3); 
             }
         }
     }
-    sound_synth(door_open, 0, 0); // gate_open
+    sound_synth(door_open, 1, 0); // gate_open
     if(coordx(coord) <= coordx($loc_coord)) {
         mes("You make your way out of Shilo Village.");
         if (coordz(coord) ! coordz($loc_coord)) {
@@ -132,54 +134,47 @@ if(%zombiequeen_progress >= ^zombiequeen_complete) {
 }
 mes("The gate won't open.");
 
-[oploc2,loc_2237]
-if(loc_find(0_45_48_37_18, loc_2240) = true) {
+[label,zq_prequest_dialogue]
+~chatnpc("<p,scared>I'm getting out of here Bwana, the place is infested with zombies.");
+
+[oploc2,zqquest_hidytree]
+if(loc_find(0_45_48_37_18, hillsideclosedl) = true) {
     mes("The trees are already pulled apart revealing some doors.");
     return;
 }
 mes("You search the palm trees...");
 mes("...and reveal an ancient doorway set into the side of the hill!");
-if(loc_find(0_45_48_37_18, loc_2244) = true & .loc_find(0_45_48_36_18, loc_2245) = true) {
-    loc_change(loc_2240, ^max_32bit_int);
-    .loc_change(loc_2241, ^max_32bit_int);
-    %zq_map_mechanisms = setbit(%zq_map_mechanisms, 15);
+if(loc_find(0_45_48_37_18, zq_doorblock_jungle1) = true & .loc_find(0_45_48_36_18, zq_doorblock_jungle2) = true) {
+    loc_change(hillsideclosedl, ^max_32bit_int);
+    .loc_change(hillsideclosedr, ^max_32bit_int);
 }
-// for w/e reason it handles despawn with a player timer
-settimer(hide_rashiliyia_doors, 50);
+longqueue(hide_rashiliyia_doors, 50, 0, ^accelerate);
 
-[timer,hide_rashiliyia_doors]
-if((loc_find(0_45_48_37_18, loc_2240) = true & .loc_find(0_45_48_36_18, loc_2241) = true) | (loc_find(0_45_48_37_18, loc_2238) = true & .loc_find(0_45_48_36_18, loc_2239) = true)) {
-    loc_change(loc_2244, ^max_32bit_int);
-    .loc_change(loc_2245, ^max_32bit_int);
+[queue,hide_rashiliyia_doors]
+if((loc_find(0_45_48_37_18, hillsideclosedl) = true & .loc_find(0_45_48_36_18, hillsideclosedr) = true) | (loc_find(0_45_48_37_18, loc_2238) = true & .loc_find(0_45_48_36_18, loc_2239) = true)) {
+    loc_change(zq_doorblock_jungle1, ^max_32bit_int);
+    .loc_change(zq_doorblock_jungle2, ^max_32bit_int);
     if(distance(.loc_coord, coord) <= 2 | distance(loc_coord, coord) <= 2) mes("The trees spring back into place and hide the doors again.");
-}
-%zq_map_mechanisms = clearbit(%zq_map_mechanisms, 15);
-
-[proc,rashiliyia_door_logout]
-if(testbit(%zq_map_mechanisms, 15) = ^true) {
-    if(loc_find(0_45_48_37_18, loc_2240) = true | loc_find(0_45_48_37_18, loc_2238) = true) loc_change(loc_2244, ^max_32bit_int);
-    if(loc_find(0_45_48_36_18, loc_2241) = true | loc_find(0_45_48_36_18, loc_2239) = true) loc_change(loc_2245, ^max_32bit_int);
-    %zq_map_mechanisms = clearbit(%zq_map_mechanisms, 15);
 }
 
 [oploc1,_rashiliyia_tomb_door_closed]
-if(%zombiequeen_progress >= ^zombiequeen_unlocked_rashliyia_tomb) {
+if(%zombiequeen >= ^zombiequeen_unlocked_rashliyia_tomb) {
     @open_rash_tombdoor;
 }
 ~mesbox("There seems to be some sort of recepticle on the door.|Perhaps it needs a key?");
 
 [oploc2,_rashiliyia_tomb_door_closed]
-if(%zombiequeen_progress >= ^zombiequeen_unlocked_rashliyia_tomb) {
+if(%zombiequeen >= ^zombiequeen_unlocked_rashliyia_tomb) {
     @open_rash_tombdoor;
 }
-if(%zombiequeen_progress = ^zombiequeen_entered_tomb_bervirius & testbit(%zq_map_mechanisms, ^zq_found_door) = ^false) %zq_map_mechanisms = setbit(%zq_map_mechanisms, ^zq_found_door);
+if(%zombiequeen = ^zombiequeen_entered_tomb_bervirius & testbit(%zq_map_mechanisms, ^zq_found_door) = ^false) %zq_map_mechanisms = setbit(%zq_map_mechanisms, ^zq_found_door);
 ~mesbox("Examining the door, you see that it has a very|strange lock. You're shocked to find that it seems to|be made out of bone!"); // double spaces where the linebreaks are here in OSRS
 
 [oplocu,_rashiliyia_tomb_door_closed]
 if(last_useitem = zqbonekey) {
     mes("You try the bone key with the lock.");
     p_delay(0); // 1t
-    if(%zombiequeen_progress = ^zombiequeen_entered_tomb_bervirius) %zombiequeen_progress = ^zombiequeen_unlocked_rashliyia_tomb;
+    if(%zombiequeen = ^zombiequeen_entered_tomb_bervirius) %zombiequeen = ^zombiequeen_unlocked_rashliyia_tomb;
     @open_rash_tombdoor;
 }
 // no nothing interesting happens
@@ -188,34 +183,34 @@ if(last_useitem = zqbonekey) {
 [oplocu,_rashiliyia_tomb_door_opened] @enter_rash_tomb;
 
 [label,enter_rash_tomb]
-if(%zombiequeen_progress < ^zombiequeen_unlocked_rashliyia_tomb) {
+if(%zombiequeen < ^zombiequeen_unlocked_rashliyia_tomb) {
     if(loc_find(0_45_48_37_18, loc_2238) = true & .loc_find(0_45_48_36_18, loc_2239) = true) {
-        loc_change(loc_2244, ^max_32bit_int);
-        .loc_change(loc_2245, ^max_32bit_int);
+        loc_change(zq_doorblock_jungle1, ^max_32bit_int);
+        .loc_change(zq_doorblock_jungle2, ^max_32bit_int);
         mes("The trees spring back into place and hide the doors again.");
     }
     return;
 }
 mes("You walk into the darkness of the cavern.");
-sound_synth(grate_close, 0, 0);
+sound_synth(grate_close, 1, 0);
 p_teleport(0_45_148_49_53);
 ~mesbox("The doors close behind you with the sound of crunching bone.|Before you stretches a winding tunnel blocked by an ancient gate.");
 
 [label,open_rash_tombdoor]
-if(loc_find(0_45_48_37_18, loc_2240) = true) loc_change(loc_2238, ^max_32bit_int);
-if(loc_find(0_45_48_36_18, loc_2241) = true) loc_change(loc_2239, ^max_32bit_int);
+if(loc_find(0_45_48_37_18, hillsideclosedl) = true) loc_change(loc_2238, ^max_32bit_int);
+if(loc_find(0_45_48_36_18, hillsideclosedr) = true) loc_change(loc_2239, ^max_32bit_int);
 mes("A shimmering light dances over the doors, before you can blink, the doors");
 mes("creak open.");
-queue(rash_queue, 6); // 6t, it is a queue
+queue(rash_queue, 6, 0); // 6t, it is a queue
 
-[oploc1,loc_2242] @zq_open_tombexit;
-[oploc1,loc_2243] @zq_open_tombexit;
+[oploc1,hillsideexitclosedl] @zq_open_tombexit;
+[oploc1,hillsideexitclosedr] @zq_open_tombexit;
 
-[oploc2,loc_2242] @zq_search_tombexit;
-[oploc2,loc_2243] @zq_search_tombexit;
+[oploc2,hillsideexitclosedl] @zq_search_tombexit;
+[oploc2,hillsideexitclosedr] @zq_search_tombexit;
 
-[oplocu,loc_2242] @zq_tombexit_useitem(last_useitem);
-[oplocu,loc_2243] @zq_tombexit_useitem(last_useitem);
+[oplocu,hillsideexitclosedl] @zq_tombexit_useitem(last_useitem);
+[oplocu,hillsideexitclosedr] @zq_tombexit_useitem(last_useitem);
 
 [label,zq_tombexit_useitem](obj $item)
 ~rash_summon;
@@ -227,7 +222,7 @@ if($item = zqbonekey) {
     p_delay(1);
     mes("You walk outside into the warmth of the jungle heat.");
     p_delay(1);
-    if(%zombiequeen_progress < ^zombiequeen_complete & inv_total(inv, zqcorpse) = 0) mes("You get a sense that something seems incomplete."); // only inv check
+    if(%zombiequeen < ^zombiequeen_complete & inv_total(inv, zqcorpse) = 0) mes("You get a sense that something seems incomplete."); // only inv check
     p_teleport(0_45_48_36_21);
     return;
 }
@@ -253,11 +248,11 @@ p_teleport(0_45_48_36_21);
 ~rash_summon;
 ~mesbox("You can see a small recepticle, not unlike the one on the opposite side of the door!");
 
-[oploc1,loc_2255] @rashtomb_open_gate;
-[oploc1,loc_2256] @rashtomb_open_gate;
+[oploc1,zombiequeengateclosedl] @rashtomb_open_gate;
+[oploc1,zombiequeengateclosedr] @rashtomb_open_gate;
 
-[oploc2,loc_2255] @rashtomb_search_gate;
-[oploc2,loc_2256] @rashtomb_search_gate;
+[oploc2,zombiequeengateclosedl] @rashtomb_search_gate;
+[oploc2,zombiequeengateclosedr] @rashtomb_search_gate;
 
 [label,rashtomb_search_gate]
 ~mesbox("There is an ancient symbol on the gate. It looks like a human figure with something around its neck. It looks pretty scary.");
@@ -270,12 +265,12 @@ if(inv_total(worn, zqdeadbeads) = 0 & coordz(coord) > coordz(loc_coord)) {
 def_coord $loc_coord = loc_coord;
 loc_findallzone(coord);
 while(loc_findnext = true) {
-     if(loc_type = loc_2255 | loc_type = loc_2256) {
+     if(loc_type = zombiequeengateclosedl | loc_type = zombiequeengateclosedr) {
             def_coord $central_coord = loc_coord;
             def_int $orig_angle = loc_angle;
             // Temp note: dur updated
             loc_del(3);
-            if(loc_type = loc_2255) {
+            if(loc_type = zombiequeengateclosedl) {
                 // Temp note: dur updated
                 loc_add(movecoord($central_coord, 0, 0, 1), loc_1562, 0, loc_shape, 3);
                 loc_add(movecoord($central_coord, 1, 0, 1), loc_1563, 2, loc_shape, 3); 
@@ -284,11 +279,11 @@ while(loc_findnext = true) {
             loc_add($central_coord, inviswall, $orig_angle, loc_shape, 3);
      }
 }
-sound_synth(grate_open, 0, 0);
+sound_synth(grate_open, 1, 0);
 if(coordz(coord) > coordz($loc_coord)) {
     p_teleport(0_45_148_49_43);
 } else {
-    if(%zombiequeen_progress < ^zombiequeen_complete & inv_total(worn, zqdeadbeads) = 0) {
+    if(%zombiequeen < ^zombiequeen_complete & inv_total(worn, zqdeadbeads) = 0) {
         p_teleport(movecoord($loc_coord, 0, 0, 1));
         p_delay(1);
     }
@@ -296,13 +291,14 @@ if(coordz(coord) > coordz($loc_coord)) {
     ~rash_summon;
 }
 if(inv_total(worn, zqdeadbeads) > 0) {
+    if (%zombiequeen < ^zombiequeen_entered_with_beads) %zombiequeen = ^zombiequeen_entered_with_beads;
     mes("The Beads of the Dead start to glow...");
 }
 
 [queue,rash_queue] ~rash_summon;
 
 [proc,rash_summon]
-if(%zombiequeen_progress >= ^zombiequeen_complete 
+if(%zombiequeen >= ^zombiequeen_complete 
     | %zq_rash_timer > map_clock 
     | inv_total(worn, zqdeadbeads) > 0
     | inzone(0_45_148_0_0, 0_45_148_63_63, coord) = false) {
@@ -313,65 +309,65 @@ def_coord $spawn_coord = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk)
 spotanim_map(shilomist, $spawn_coord, 5, 0);
 facesquare($spawn_coord);
 npc_add($spawn_coord, zqzombiequeen, 100);
-//sound_synth(swamp_gas, 0, 0);
+//sound_synth(swamp_gas, 1, 0);
 npc_setmode(playerface);
 %zq_rash_timer = calc(map_clock + 200);
 %npc_attacking_uid = uid;
 p_delay(0); // 1t delay, enqueue the script to the npc
 npc_queue(10, 0, 0);
 
-[oploc1,loc_2217]
+[oploc1,ahzarhoon_entrance]
 p_arrivedelay;
-switch_int(%zombiequeen_progress) {
+switch_int(%zombiequeen) {
     case default :
-        loc_change(loc_2219, 50);
+        loc_change(ahzarhoon_entrance_fissure_withrope, 50);
         ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby.");
     case ^zombiequeen_dug_mound, ^zombiequeen_lit_mound :
-        loc_change(loc_2218, 50);
+        loc_change(ahzarhoon_entrance_fissure, 50);
         ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. It's very dark beyond the fissure.");
     case ^zombiequeen_started, ^zombiequeen_found_mound, ^zombiequeen_searched_mound :
-        if(%zombiequeen_progress < ^zombiequeen_found_mound) %zombiequeen_progress = ^zombiequeen_found_mound;
+        if(%zombiequeen < ^zombiequeen_found_mound) %zombiequeen = ^zombiequeen_found_mound;
         ~mesbox("It looks as if something is buried here.");
     case ^zombiequeen_not_started : ~mesbox("It just looks like some bumpy ground.");
 }
 
-[oploc2,loc_2217]
+[oploc2,ahzarhoon_entrance]
 p_arrivedelay;
-switch_int(%zombiequeen_progress) {
+switch_int(%zombiequeen) {
     case default :
-        loc_change(loc_2219, 50);
+        loc_change(ahzarhoon_entrance_fissure_withrope, 50);
         ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby.");
         @zombiequeen_enter_fissure;        
     case ^zombiequeen_dug_mound, ^zombiequeen_lit_mound :
-        loc_change(loc_2218, 50);
+        loc_change(ahzarhoon_entrance_fissure, 50);
         ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. It's very dark beyond the fissure. Do you want to try to crawl through the fissure?");
         @zombiequeen_enter_fissure;
     case ^zombiequeen_started, ^zombiequeen_found_mound, ^zombiequeen_searched_mound :
-        if(%zombiequeen_progress < ^zombiequeen_searched_mound) %zombiequeen_progress = ^zombiequeen_searched_mound;
+        if(%zombiequeen < ^zombiequeen_searched_mound) %zombiequeen = ^zombiequeen_searched_mound;
         ~mesbox("It looks as if something is buried here. You may need some tools to excavate further.");
     case ^zombiequeen_not_started : ~mesbox("It just looks like some bumpy ground.");
 }
 
-[oploc1,loc_2218]
+[oploc1,ahzarhoon_entrance_fissure]
 p_arrivedelay;
-if(%zombiequeen_progress < ^zombiequeen_dug_mound) {
+if(%zombiequeen < ^zombiequeen_dug_mound) {
     mes("Some earth falls down and fills in the fissure.");
-    loc_change(loc_2217, 50);
+    loc_change(ahzarhoon_entrance, 50);
     return;
-} else if(%zombiequeen_progress >= ^zombiequeen_roped_mound) {
-    loc_change(loc_2219, 50);
+} else if(%zombiequeen >= ^zombiequeen_roped_mound) {
+    loc_change(ahzarhoon_entrance_fissure_withrope, 50);
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby.");
 } else {
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. Beyond the fissure is a long fall.");
 }
 
-[oploc2,loc_2218]
+[oploc2,ahzarhoon_entrance_fissure]
 p_arrivedelay;
-if(%zombiequeen_progress < ^zombiequeen_dug_mound) {
+if(%zombiequeen < ^zombiequeen_dug_mound) {
     mes("Some earth falls down and fills in the fissure.");
-    loc_change(loc_2218, 50);
-} else if(%zombiequeen_progress >= ^zombiequeen_roped_mound) {
-    loc_change(loc_2219, 50);
+    loc_change(ahzarhoon_entrance_fissure, 50);
+} else if(%zombiequeen >= ^zombiequeen_roped_mound) {
+    loc_change(ahzarhoon_entrance_fissure_withrope, 50);
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby. Do you want to try to crawl through the fissure?");
     @zombiequeen_enter_fissure;
 } else {
@@ -386,11 +382,11 @@ if($op = 2) {
     say("It looks very dangerous, and dark... Scary!");
     return;
 }
-if(%zombiequeen_progress = ^zombiequeen_dug_mound) {
+if(%zombiequeen = ^zombiequeen_dug_mound) {
     ~mesbox("The fissure looks very dark, you're not sure what lies beyond.");
     return;
 }
-if(%zombiequeen_progress = ^zombiequeen_lit_mound) {
+if(%zombiequeen = ^zombiequeen_lit_mound) {
     ~mesbox("It looks like there is a steep drop just after the fissure. It may be dangerous to try to climb down without any sort of support.");
     return;
 }
@@ -400,7 +396,7 @@ if(stat(agility) < 32) {
     mes("You need a level 32 agility to attempt this.");
     return;
 }
-bas_running(null); // disable running
+runanim(null); // disable running
 mes("You start to contort your body...");
 p_teleport(0_45_46_42_56);
 p_delay(0);
@@ -409,12 +405,12 @@ mes("the rock.");
 anim(human_pickupfloor, 0);
 p_delay(0);
 ~update_bas;
-if(%zombiequeen_progress = ^zombiequeen_roped_mound) %zombiequeen_progress = ^zombiequeen_entered_ah_za_rhoon;
+if(%zombiequeen = ^zombiequeen_roped_mound) %zombiequeen = ^zombiequeen_entered_ah_za_rhoon;
 mes("You cleverly use the rope to slowly lower yourself to the floor.");
 stat_advance(agility, 30);
 p_teleport(0_45_146_18_57);
 
-[oplocu,loc_2217]
+[oplocu,ahzarhoon_entrance]
 if(last_useitem = spade) {
     @zombiequeen_mound_dig;
 }
@@ -425,16 +421,16 @@ p_arrivedelay;
 p_arrivedelay;
 p_stopaction;
 facesquare(loc_coord);
-switch_int(%zombiequeen_progress) {
+switch_int(%zombiequeen) {
     case default :
-        loc_change(loc_2218, 50);
+        loc_change(ahzarhoon_entrance_fissure, 50);
         anim(human_dig, 0);
         p_delay(1);
         anim(human_stumble_back, 0);
         p_delay(1);
         ~mesbox("You have already excavated this area. Your spade clangs against the granite.");
     case ^zombiequeen_started, ^zombiequeen_found_mound, ^zombiequeen_searched_mound :
-        %zombiequeen_progress = ^zombiequeen_dug_mound;
+        %zombiequeen = ^zombiequeen_dug_mound;
         mes("You start digging...");
         anim(human_dig_long, 0);
         p_delay(1);
@@ -444,39 +440,39 @@ switch_int(%zombiequeen_progress) {
         p_delay(1);
         mes("And see that there is a small fissure...");
         p_delay(1);
-        loc_change(loc_2218, 50);
+        loc_change(ahzarhoon_entrance_fissure, 50);
         mes("You might just be able to crawl through it...");
         p_delay(1);
         anim(null, 0);
     case ^zombiequeen_not_started : ~mesbox("You start digging...|But without knowing what you're digging for...|You decide to give up.");
 }
 
-[oplocu,loc_2218]
+[oplocu,ahzarhoon_entrance_fissure]
 def_obj $use_obj = last_useitem;
 p_arrivedelay;
-if(%zombiequeen_progress < ^zombiequeen_dug_mound) {
+if(%zombiequeen < ^zombiequeen_dug_mound) {
     mes("Some earth falls down and fills in the fissure.");
-    loc_change(loc_2217, 50);
+    loc_change(ahzarhoon_entrance, 50);
     return;
 }
 switch_obj($use_obj) {
     case rope :
-        if(%zombiequeen_progress = ^zombiequeen_dug_mound) {
+        if(%zombiequeen = ^zombiequeen_dug_mound) {
             mes("It's too dark to clearly see where to fix that.");
             return;
         }
-        if(%zombiequeen_progress >= ^zombiequeen_roped_mound) {
+        if(%zombiequeen >= ^zombiequeen_roped_mound) {
             mes("There is already a rope attached!");
             return;
         }
         anim(human_pickupfloor, 0);
         p_delay(0);
         inv_del(inv, rope, 1);
-        loc_change(loc_2219, 50);
-        %zombiequeen_progress = ^zombiequeen_roped_mound;
+        loc_change(ahzarhoon_entrance_fissure_withrope, 50);
+        %zombiequeen = ^zombiequeen_roped_mound;
         ~objbox(rope, "You see where to attach the rope very clearly. You secure the rope well.", 250, 0, 0);
     case lit_candle, lit_black_candle, torch_lit : // not all light sources work so not using cat here so this won't cause a bug for 2005
-        if(%zombiequeen_progress > ^zombiequeen_lit_mound) {
+        if(%zombiequeen > ^zombiequeen_lit_mound) {
             mes("You have already seen inside the fissure.");
             return;
         }
@@ -484,48 +480,48 @@ switch_obj($use_obj) {
         p_delay(0);
         // guessed linebreaks, what osrs has doesn't work and dialogue is different to rsc
         ~objbox($use_obj, "You drop the <lowercase(oc_name($use_obj))> into the fissure and see|that there is quite a large drop after you get through|the hole. There is a good anchor point nearby onto which|you could tie a rope.", 250, 0, ^objbox_height);
-        %zombiequeen_progress = ^zombiequeen_lit_mound;
+        %zombiequeen = ^zombiequeen_lit_mound;
         inv_del(inv, $use_obj, 1);
         ~mesbox("The <lowercase(oc_name($use_obj))> burns out.");
         ~mesbox("Some rope might help here.");
     case default : ~displaymessage(^dm_default);
 }
 
-[oploc1,loc_2219]
+[oploc1,ahzarhoon_entrance_fissure_withrope]
 p_arrivedelay;
-if(%zombiequeen_progress < ^zombiequeen_dug_mound) {
+if(%zombiequeen < ^zombiequeen_dug_mound) {
     mes("Some earth falls down and fills in the fissure.");
-    loc_change(loc_2217, 50);
-} else if (%zombiequeen_progress < ^zombiequeen_roped_mound) {
-    loc_change(loc_2218, 50);
+    loc_change(ahzarhoon_entrance, 50);
+} else if (%zombiequeen < ^zombiequeen_roped_mound) {
+    loc_change(ahzarhoon_entrance_fissure, 50);
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. It's very dark beyond the fissure. Do you want to try to crawl through the fissure?");
 } else {
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby.");
 }
 
-[oploc2,loc_2219]
+[oploc2,ahzarhoon_entrance_fissure_withrope]
 p_arrivedelay;
-if(%zombiequeen_progress < ^zombiequeen_dug_mound) {
+if(%zombiequeen < ^zombiequeen_dug_mound) {
     mes("Some earth falls down and fills in the fissure.");
-    loc_change(loc_2217, 50);
-} else if (%zombiequeen_progress < ^zombiequeen_roped_mound) {
-    loc_change(loc_2218, 50);
+    loc_change(ahzarhoon_entrance, 50);
+} else if (%zombiequeen < ^zombiequeen_roped_mound) {
+    loc_change(ahzarhoon_entrance_fissure, 50);
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. It's very dark beyond the fissure. Do you want to try to crawl through the fissure?");
 } else {
     ~mesbox("You see a small fissure in the granite that you might just be able to crawl through. You can see that a rope is attached nearby. Do you want to try to crawl through the fissure?");
     @zombiequeen_enter_fissure;
 }
 
-[oplocu,loc_2219]
+[oplocu,ahzarhoon_entrance_fissure_withrope]
 p_arrivedelay;
-if(%zombiequeen_progress < ^zombiequeen_dug_mound) {
+if(%zombiequeen < ^zombiequeen_dug_mound) {
     mes("Some earth falls down and fills in the fissure.");
-    loc_change(loc_2217, 50);
+    loc_change(ahzarhoon_entrance, 50);
     return;
 }
 ~displaymessage(^dm_default);
 
-[oploc1,loc_2231]
+[oploc1,zqclimbingrocks]
 def_int $z_dist = -4;
 stat_advance(agility, 10);
 if(coordx(coord) = coordx(loc_coord)) {
@@ -539,8 +535,8 @@ if(coordx(coord) > coordx(loc_coord)) {
     }
     p_delay(0);
     ~agility_force_move(0, human_climbing, movecoord(coord, -2, 0, 0));
-    // stumble loop on both fails
-    if(stat_random(agility, 125, 250) = false) {
+    if(stat_random(agility, 170, 253) = false) {
+        sound_synth(stumble_loop, 10, 0);
         ~agility_exactmove(human_climbing_fall, 0, 1, coord, movecoord(coord, 2, 0, 0), 0, 50, ^exact_west, false);
         anim(null, 0);
         mes("You fall and hurt yourself.");
@@ -552,8 +548,9 @@ if(coordx(coord) > coordx(loc_coord)) {
     ~agility_force_move(0, human_climbing, movecoord(coord, -2, 0, 0));
 } else if (coordx(coord) < coordx(loc_coord)) {
     ~agility_exactmove(human_climbing_down, 15, 0, coord, movecoord(coord, 4, 0, 0), 0, 120, ^exact_west, false);
-    if(stat_random(agility, 125, 250) = false) {
+    if(stat_random(agility, 170, 253) = false) {
         anim(human_climbing_fall, 0);
+        sound_synth(stumble_loop, 10, 0);
         p_delay(1);
         anim(null, 0);
         mes("You fall and hurt yourself.");
@@ -571,13 +568,13 @@ if(coordx(coord) > coordx(loc_coord)) {
 
 [timer,cairn_island_bridge]
 if(inzone(0_43_46_24_35, 0_43_46_29_35, coord) = true) {
-    if(stat_random(agility, 125, 250) = false) {
+    if(stat_random(agility, 75, 250) = false) {
         // fall
         mes("You fall!");
         p_stopaction;
         cleartimer(cairn_island_bridge);
         ~set_walkbas(human_walk_logbalance_stumble);
-        // stumble_loop, 10
+        sound_synth(stumble_loop, 10, 0);
         facesquare(movecoord(coord, 0, 0, -2));
         p_delay(0);
 
@@ -589,7 +586,7 @@ if(inzone(0_43_46_24_35, 0_43_46_29_35, coord) = true) {
 
         say("Choke!");
         spotanim_map(watersplash, coord, 0, 3);
-        sound_synth(pool_plop, 0, 0);
+        sound_synth(pool_plop, 1, 0);
         ~set_readywalkturn_bas(human_swim_ready, human_swim_ready, human_swim);
         p_delay(0);
 
@@ -615,10 +612,10 @@ if(inzone(0_43_46_24_35, 0_43_46_29_35, coord) = true) {
     settimer(cairn_island_bridge, 20); // it's always 20 ticks
 }
 
-[oploc1,loc_2234]
+[oploc1,zqrocks]
 ~mesbox("These rocks look like they have been stacked uniformly.");
 
-[oploc2,loc_2234]
+[oploc2,zqrocks]
 // stage check
 if(testbit(%zq_map_mechanisms, ^zq_read_tattered_scroll) = ^true) {
     ~mesbox("You investigate the rocks and find a dank, narrow crawl-way. Do you want to crawl into this dank, dark, narrow, possibly dangerous hole?");
@@ -630,7 +627,7 @@ if(testbit(%zq_map_mechanisms, ^zq_read_tattered_scroll) = ^true) {
             }
             ~mesbox("You contort your body and prepare to squirm worm like into the hole.");
             anim(human_pickupfloor, 5);
-            if(stat_random(agility, 125, 250) = false) {
+            if(stat_random(agility, 170, 253) = false) {
                 ~set_walkbas(human_drowning);
                 ~forcemove(loc_coord);
                 mes("You manage to get yourself stuck.");
@@ -647,7 +644,7 @@ if(testbit(%zq_map_mechanisms, ^zq_read_tattered_scroll) = ^true) {
                 return;
             }
             ~mesbox("You struggle through the narrow crevice in the rocks.");
-            if(%zombiequeen_progress = ^zombiequeen_left_ah_za_rhoon) %zombiequeen_progress = ^zombiequeen_entered_tomb_bervirius;
+            if(%zombiequeen = ^zombiequeen_left_ah_za_rhoon) %zombiequeen = ^zombiequeen_entered_tomb_bervirius;
             p_teleport(0_43_146_8_45);
             ~mesbox("And drop to your feet into a narrow underground corridor.");
         case 2 : mes("You decide that the surface is the place for you!");
@@ -656,10 +653,10 @@ if(testbit(%zq_map_mechanisms, ^zq_read_tattered_scroll) = ^true) {
 }
 ~mesbox("You find nothing of significance. And it does look quite scary.");
 
-[oploc1,loc_2226]
+[oploc1,zqtableraft]
 ~mesbox("This table might be useful with some adjustment.");
 
-[oploc2,loc_2226]
+[oploc2,zqtableraft]
 if(testbit(%zq_map_mechanisms, 0) = ^true) {
     ~mesbox("There isn't enough wood left in this table to make anything!");
     return;
@@ -684,7 +681,7 @@ switch_int(~p_choice3("A ladder", 1, "A crude raft", 2, "A pole vault", 3)) {
         if_close;
         mes("You place it carefully on the water!");
         // Temp note: dur updated
-        loc_add(0_45_146_17_29, loc_2227, 0, centrepiece_straight, 7);
+        loc_add(0_45_146_17_29, zqlograft, 0, centrepiece_straight, 7);
         cam_shake(4, 0, 20, 5);
         cam_shake(1, 0, 20, 4);
         stat_advance(crafting, 30);
@@ -698,30 +695,30 @@ switch_int(~p_choice3("A ladder", 1, "A crude raft", 2, "A pole vault", 3)) {
         say("Weeeeeeee!");
         // Temp note: dur updated
         loc_del(2);
-        loc_add(0_45_146_12_17, loc_2227, 0, centrepiece_straight, 3);
+        loc_add(0_45_146_12_17, zqlograft, 0, centrepiece_straight, 3);
         p_telejump(0_45_146_12_17);
         p_delay(1);
         // Temp note: dur updated
         loc_del(2);
-        loc_add(0_45_146_22_7, loc_2227, 1, centrepiece_straight, 3);
+        loc_add(0_45_146_22_7, zqlograft, 1, centrepiece_straight, 3);
         p_telejump(0_45_146_22_7);
         p_delay(1);
         say("Weeeeeeee!");
         // Temp note: dur updated
         loc_del(2);
-        loc_add(0_45_146_38_6, loc_2227, 1, centrepiece_straight, 3);
+        loc_add(0_45_146_38_6, zqlograft, 1, centrepiece_straight, 3);
         p_telejump(0_45_146_38_6);
         p_delay(1);
         // Temp note: dur updated
         loc_del(2);
-        loc_add(0_45_146_47_7, loc_2227, 1, centrepiece_straight, 3);
+        loc_add(0_45_146_47_7, zqlograft, 1, centrepiece_straight, 3);
         p_telejump(0_45_146_47_7);
         p_delay(1);
         mes("You come to a huge waterfall...");
         say("* Uh oh! *");
         // Temp note: dur updated
         loc_del(2);
-        loc_add(0_45_146_55_7, loc_2227, 1, centrepiece_straight, 3);
+        loc_add(0_45_146_55_7, zqlograft, 1, centrepiece_straight, 3);
         p_telejump(0_45_146_55_7);
         cam_moveto(0_45_146_48_7, 550, 100, 100);
         cam_lookat(0_46_146_7_7, 20, 100, 100);
@@ -729,7 +726,7 @@ switch_int(~p_choice3("A ladder", 1, "A crude raft", 2, "A pole vault", 3)) {
         mes("...And plough through it!");
         // Temp note: dur updated
         loc_del(2);
-        loc_add(0_45_146_61_7, loc_2227, 1, centrepiece_straight, 3);
+        loc_add(0_45_146_61_7, zqlograft, 1, centrepiece_straight, 3);
         p_teleport(0_45_146_61_7);
         p_delay(1);
         cam_reset;
@@ -738,24 +735,24 @@ switch_int(~p_choice3("A ladder", 1, "A crude raft", 2, "A pole vault", 3)) {
         p_delay(0);
         p_telejump(movecoord(coord, 1, 0, 0));
         // Temp note: dur updated
-        loc_add(coord, loc_2227, 1, centrepiece_straight, 3);
+        loc_add(coord, zqlograft, 1, centrepiece_straight, 3);
         p_delay(1);
         // Temp note: dur updated
         loc_del(2);
         p_telejump(movecoord(coord, 1, 0, 0));
         // Temp note: dur updated
-        loc_add(coord, loc_2227, 1, centrepiece_straight, 8);
+        loc_add(coord, zqlograft, 1, centrepiece_straight, 8);
         p_delay(0);
         mes("The raft soons breaks up.");
         // Temp note: dur updated
-        loc_change(loc_1988, 6);
+        loc_change(lograft_broken, 6);
         ~agility_exactmove(human_walk_logbalance_stumble, 5, 0, coord, movecoord(coord, 0, 0, 1), 6, 30, ^exact_east, false);
         // Temp note: dur updated
         loc_del(2);
-        sound_synth(pool_plop, 0, 0);
+        sound_synth(pool_plop, 1, 0);
         spotanim_map(watersplash, coord, 0, 0);
         // Temp note: dur updated
-        loc_add(movecoord(coord, 1, 0, 0), loc_1988, 1, centrepiece_straight, 6);
+        loc_add(movecoord(coord, 1, 0, 0), lograft_broken, 1, centrepiece_straight, 6);
         ~set_readywalkturn_bas(human_swim_ready, human_swim_ready, human_swim);
         p_delay(0);
         ~forcemove(movecoord(coord, 0, 0, 1));
@@ -763,7 +760,7 @@ switch_int(~p_choice3("A ladder", 1, "A crude raft", 2, "A pole vault", 3)) {
         // Temp note: dur updated
         loc_del(2);
         // Temp note: dur does not need updated ? @indio
-        loc_add(0_45_46_53_7, loc_1988, 1, centrepiece_straight, 10);
+        loc_add(0_45_46_53_7, lograft_broken, 1, centrepiece_straight, 10);
         ~forcemove(movecoord(coord, 0, 0, 1));
     case 3 :
         if(stat_random(crafting, 125, 250) = true) {
@@ -774,22 +771,22 @@ switch_int(~p_choice3("A ladder", 1, "A crude raft", 2, "A pole vault", 3)) {
         ~mesbox("You happily start hacking away at the table but realise that you won't have enough wood to properly finish the item off!");
 }
 
-[oploc1,loc_2221]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc1,zqsecretstone]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this stone.");
     return;
 }
 ~mesbox("This stone seems to have strange markings on it.");
 
-[oploc2,loc_2221]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc2,zqsecretstone]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this stone.");
     return;
 }
 ~mesbox("This stone seems to have strange markings on it. Maybe Trufitus can decipher them? The stone is too heavy to carry but the letters stand proud on a plaque. Maybe you could seperate the plaque from the rock?");
 
-[oplocu,loc_2221]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oplocu,zqsecretstone]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this.");
     return;
 }
@@ -831,7 +828,7 @@ if ($choice = 1) {
     mes("You decide against throwing the item away.");
 }
 
-[oploc2,loc_2220]
+[oploc2,secretrubble]
 ~mesbox("You see that there is a narrow gap through into the darkness. You could try to wriggle through and see where it takes you.");
 def_int $choice = ~p_choice2_header("Yes, I'll wriggle through.", 1, "No, I'll stay here.", 2, "Wriggle through the rubble?");
 if ($choice = 1) {
@@ -842,8 +839,8 @@ if ($choice = 1) {
     mes("You decide to stay where you are.");
 }
 
-[oploc2,loc_2222]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc2,secretrubblebook]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this.");
     return;
 }
@@ -855,7 +852,7 @@ if(~obj_gettotal(zqberviriusscroll) > 0) {
 def_int $choice = ~p_choice2("Yes, I'm quite sure.", 1, "No, I think I'll keep it.", 2);
 if ($choice = 1) {
     ~mesbox("You start to slowly move the rocks to one side.");
-    if(stat_random(agility, 125, 250) = false) {
+    if(stat_random(agility, 75, 250) = false) {
         queue(damage_player, 0, calc(((stat_base(hitpoints) * 10) / 100) + 1)); // assuming regular queue, strongqueue in OSRS
         ~mesbox("You accidentally knock some rocks and the ceiling starts to cave in.|Some rocks fall on you."); // this wont show up cause of damage in OSRS
         return;
@@ -887,8 +884,8 @@ if ($choice = 1) {
     mes("You decide against throwing the item away.");
 }
 
-[oploc2,loc_2223]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc2,zqsacks]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this.");
     return;
 }
@@ -919,16 +916,16 @@ if ($choice = 1) {
     mes("You decide against throwing the item away.");
 }
 
-[oploc1,loc_2224]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc1,zqgallows]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this.");
     return;
 }
 ~mesbox("You take a look at the gallows. It's pretty eerie looking.");
 ~mesbox("A grisly sight meets your eyes. A human corpse hangs from the noose. His hands have been tied behind his back.");
 
-[oploc2,loc_2224]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc2,zqgallows]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You notice nothing significant about this.");
     return;
 }
@@ -979,10 +976,10 @@ if(inzone(0_43_48_42_15, 0_43_48_46_18, coord) = true) {
 }
 ~mesbox("You hear a ghostly wailing sound coming from the corpse and a whispering voice says,'Let me rest in a sacred place and assist you I will'");
 
-[oploc1,loc_2225]
+[oploc1,zqwaterfallrocks]
 ~mesbox("There is a huge cascading waterfall in front of you, the roar of the water is quite loud. To the east you can see what looks like a trecherous pathway, it might lead outside.");
 
-[oploc2,loc_2225]
+[oploc2,zqwaterfallrocks]
 ~mesbox("You see a huge waterfall blocking your path.  The path leads on through the cascading waterfall, but it looks quite dangerous. Would you like to try and follow the path?");
 switch_int(~p_choice2_header("Yes, I'll follow the path.", 1, "No, I'll look for another exit.", 2, "Follow the path?")) {
     case 1 :
@@ -999,10 +996,10 @@ switch_int(~p_choice2_header("Yes, I'll follow the path.", 1, "No, I'll look for
         }
         ~forcemove(movecoord(coord, 2, 0, 0));
         p_delay(0);
-        if(stat_random(agility, 125, 250) = false) {
+        if(stat_random(agility, 75, 250) = false) {
             mes("You fall!");
             ~set_walkbas(human_drowning);
-            sound_synth(pool_plop, 0, 0);
+            sound_synth(pool_plop, 1, 0);
             if(coordz(coord) < 9351) {
                 spotanim_map(watersplash, movecoord(coord, 0, 0, -1), 0, 3);
                 ~agility_exactmove(human_sidestep_fall, 30, 0, coord, movecoord(coord, 0, 0, -1), 31, 46, ^exact_east, false);
@@ -1062,17 +1059,17 @@ switch_int(~p_choice2_header("Yes, I'll follow the path.", 1, "No, I'll look for
         ~mesbox("You decide to have another look around. And see if you can find a better way to get out.");
 }
 
-[mapzoneexit,0_45_145] queue(exit_ah_za_rhoon, 0);
-[mapzoneexit,0_45_146] queue(exit_ah_za_rhoon, 0);
+[mapzoneexit,0_45_145] queue(exit_ah_za_rhoon, 0, 0);
+[mapzoneexit,0_45_146] queue(exit_ah_za_rhoon, 0, 0);
 
 [queue,exit_ah_za_rhoon]
 if(inzone(0_45_145_0_0, 0_45_146_63_63, coord) = true) {
     return;
 }
-if(%zombiequeen_progress = ^zombiequeen_entered_ah_za_rhoon) %zombiequeen_progress = ^zombiequeen_left_ah_za_rhoon;
+if(%zombiequeen = ^zombiequeen_entered_ah_za_rhoon) %zombiequeen = ^zombiequeen_left_ah_za_rhoon;
 
-[oploc1,loc_2235]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc1,zqdolmen]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("There is nothing new about this dolmen.");
     return;
 }
@@ -1084,8 +1081,8 @@ if(~zqhaspommel = true & ~obj_gettotal(zqcrystal) > 0) {
     ~mesbox("The dolmen is intricately decorated with the symbol of two crossed palm trees. It might be the family crest? You can see that there are some items on the dolmen.");
 }
 
-[oploc2,loc_2235]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+[oploc2,zqdolmen]
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("There is nothing new about this dolmen.");
     return;
 }
@@ -1125,10 +1122,10 @@ if(~obj_gettotal(zqberviriusscroll2) = 0) {
     }
 }
 
-[oplocu,loc_2235]
+[oplocu,zqdolmen]
 if(last_useitem = zqcorpse) {
     // can't find any way to get a 2nd corpse, not sure what the interaction is if the quest is already complete
-    if(%zombiequeen_progress = ^zombiequeen_retrieved_corpse) {
+    if(%zombiequeen = ^zombiequeen_retrieved_corpse) {
         ~objbox(zqcorpse, "You carefully place Rashiliyia's remains on the dolmen.|You feel a strange vibration in the air.", 250, 0, 0);
         if_close;
         if(npc_find(coord, zqzombiequeen, 7, 0) = false) {
@@ -1144,7 +1141,7 @@ if(last_useitem = zqcorpse) {
         spotanim_map(shilomist, npc_coord, 5, 0);
         npc_del;
         inv_del(inv, zqcorpse, 1);
-        queue(zombiequeen_quest_complete, 0);
+        queue(zombiequeen_quest_complete, 0, 0);
     } 
     return;
 }
@@ -1213,7 +1210,7 @@ switch_int(~p_choice2_header("Yes, I'm sure.", 1, "Nope, I've had second thought
 }
 
 [opheld1,zqcrystal]
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("The crystal does not respond anymore.");
     return;
 }
@@ -1318,16 +1315,16 @@ switch_int(~p_choice2_header("Yes, I'll drop it.", 1, "No, I'll keep the Bone Ke
         ~objbox(zqbonekey, "You decide to keep the Bone Key.", 250, 0, 0);
 }
 
-[oploc1,loc_2236]
+[oploc1,zqhandholds]
 p_arrivedelay;
 mes("You attempt to climb the granite rock.");
 ~set_readywalkturn_bas(human_climbing_ready, human_climbing, human_climbing);
 ~forcemove(movecoord(loc_coord, 1, 0, 0));
-if(stat_random(agility, 125, 250) = false) {
+if(stat_random(agility, 70, 250) = false) {
     mes("You fall!");
     ~update_bas;
     say("Arrggghhhhhh!");
-    // sound_synth stumble_loop loops = 10
+    sound_synth(stumble_loop, 10, 0);
     ~agility_exactmove(null, 0, 0, coord, movecoord(coord, -2, 0, 0), 31, 50, ^exact_east, false);
     ~damage_self(~random_range(1, 10)); // this range should be correct
     return;
@@ -1341,20 +1338,24 @@ p_delay(1);
 
 [opobj3,fake_coins]
 // copied rsc's linebreaks cause OSRS ones don't fit
-mes("As soon as you touch the coins");
-mes("you hear the grinding sound of bones");
-mes("against stone as you see skeletons and");
-mes("zombies rising up out of the ground.");
-mes("The coins turn to dust in your hands.");
-npc_huntall(coord, 5, 0);
-while (npc_huntnext = true) {
-    if(npc_category = undead_one) ~npc_retaliate(0);
+if(obj_coord = 0_45_148_35_31) {
+    mes("As soon as you touch the coins");
+    mes("you hear the grinding sound of bones");
+    mes("against stone as you see skeletons and");
+    mes("zombies rising up out of the ground.");
+    mes("The coins turn to dust in your hands.");
+    npc_huntall(coord, 5, 0);
+    while (npc_findnext = true) {
+        if(npc_category = undead_one) ~npc_retaliate(0);
+    }
+    if(add(%lastcombat, 8) < map_clock) @rash_summon_minions(uid);
+    return;
 }
-if(add(%lastcombat, 8) < map_clock) @rash_summon_minions(uid);
+@pickup_obj;
 
 [oploc1,_zqtombdoor]
-queue(rash_queue, 6); // this is the only interaction that queues it besides entering the area
-if(%zombiequeen_progress < ^zombiequeen_unlocked_tombdoor) {
+queue(rash_queue, 6, 0); // this is the only interaction that queues it besides entering the area
+if(%zombiequeen < ^zombiequeen_unlocked_tombdoor) {
     mes("This door is completely sealed, it is very ornately carved.");
     return;
 }
@@ -1366,36 +1367,36 @@ if(coordz(coord) <= coordz(loc_coord)) {
 } else {
     p_teleport(loc_coord);
 }
-if((loc_find(0_45_148_12_8, loc_2246) = true | loc_find(0_45_148_12_8, loc_2248) = true | loc_find(0_45_148_12_8, loc_2249) = true) & (.loc_find(0_45_148_13_8, loc_2247) = true | .loc_find(0_45_148_13_8, loc_2250) = true)) {
+if((loc_find(0_45_148_12_8, thzq_tombrooml1) = true | loc_find(0_45_148_12_8, thzq_tombrooml2) = true | loc_find(0_45_148_12_8, thzq_tombrooml3) = true) & (.loc_find(0_45_148_13_8, thzq_tombroomr1) = true | .loc_find(0_45_148_13_8, thzq_tombroomr2) = true)) {
     // Temp note: dur updated
-    loc_change(loc_2249, 3);
-    .loc_change(loc_2250, 3);
+    loc_change(thzq_tombrooml3, 3);
+    .loc_change(thzq_tombroomr2, 3);
     loc_change(inviswall, 3);
     .loc_change(inviswall, 3);
-    loc_add(movecoord(loc_coord, 0, 0, 1), loc_2251, 0, loc_shape, 3);
-    .loc_add(movecoord(.loc_coord, 0, 0, 1), loc_2252, 2, .loc_shape, 3);
-    sound_synth(coffin_open, 0, 0);
+    loc_add(movecoord(loc_coord, 0, 0, 1), thzq_tombrooml_inac, 0, loc_shape, 3);
+    .loc_add(movecoord(.loc_coord, 0, 0, 1), thzq_tombroomr_inac, 2, .loc_shape, 3);
+    sound_synth(coffin_open, 1, 0);
 }
 
 [oploc2,_zqtombdoor]
 ~rash_summon;
-if((loc_find(0_45_148_12_8, loc_2246) = true | loc_find(0_45_148_12_8, loc_2248) = true | loc_find(0_45_148_12_8, loc_2249) = true) & (.loc_find(0_45_148_13_8, loc_2247) = true | .loc_find(0_45_148_13_8, loc_2250) = true)) {
+if((loc_find(0_45_148_12_8, thzq_tombrooml1) = true | loc_find(0_45_148_12_8, thzq_tombrooml2) = true | loc_find(0_45_148_12_8, thzq_tombrooml3) = true) & (.loc_find(0_45_148_13_8, thzq_tombroomr1) = true | .loc_find(0_45_148_13_8, thzq_tombroomr2) = true)) {
     switch_int(~get_zqtombdoorstate) {
         case 0 :
-            loc_change(loc_2246, 50);
-            .loc_change(loc_2247, 50);
+            loc_change(thzq_tombrooml1, 50);
+            .loc_change(thzq_tombroomr1, 50);
             ~mesbox("The door is ornately carved with depictions of skeletal warriors. You notice that some of the skeletal warriors depictions are not complete.Instead, there are recesses where some of the bones should be. There are three recesses.");
         case 1 :
-            loc_change(loc_2248, 50);
-            .loc_change(loc_2247, 50);
+            loc_change(thzq_tombrooml2, 50);
+            .loc_change(thzq_tombroomr1, 50);
             ~mesbox("The door is ornately carved with depictions of skeletal warriors. You notice that some of the skeletal warriors depictions are not complete.Instead, there are recesses where some of the bones should be. There are two recesses.");
         case 2 :
-            loc_change(loc_2249, 50);
-            .loc_change(loc_2247, 50);
+            loc_change(thzq_tombrooml3, 50);
+            .loc_change(thzq_tombroomr1, 50);
             ~mesbox("The door is ornately carved with depictions of skeletal warriors. You notice that some of the skeletal warriors depictions are not complete.Instead, there are recesses where some of the bones should be. There are one recess.");
         case 3 :
-            loc_change(loc_2249, 50);
-            .loc_change(loc_2250, 50);
+            loc_change(thzq_tombrooml3, 50);
+            .loc_change(thzq_tombroomr2, 50);
             ~mesbox("The door is ornately carved with depictions of skeletal warriors. All the skeletons are complete. It looks as if you walk through this door.");
     }
 }
@@ -1404,19 +1405,19 @@ if((loc_find(0_45_148_12_8, loc_2246) = true | loc_find(0_45_148_12_8, loc_2248)
 def_obj $last_obj = last_useitem;
 ~rash_summon;
 if($last_obj = bones) {
-    if(%zombiequeen_progress >= ^zombiequeen_unlocked_tombdoor) {
+    if(%zombiequeen >= ^zombiequeen_unlocked_tombdoor) {
         mes("There are no more recesses to fill, you filled them all.");
-        if(loc_find(0_45_148_12_8, loc_2246) = false) mes("The doors seem busy at the moment.");
-        if(loc_find(0_45_148_13_8, loc_2247) = false) mes("The doors seem busy at the moment.");
+        if(loc_find(0_45_148_12_8, thzq_tombrooml1) = false) mes("The doors seem busy at the moment.");
+        if(loc_find(0_45_148_13_8, thzq_tombroomr1) = false) mes("The doors seem busy at the moment.");
     } else switch_int(~get_zqtombdoorstate) {
         case 0 :
             anim(human_pickuptable, 0);
             p_delay(0); // 1t
             mes("You carefully place a bone in the door...");
             inv_del(inv, bones, 1);
-            if((loc_find(0_45_148_12_8, loc_2246) = true | loc_find(0_45_148_12_8, loc_2248) = true | loc_find(0_45_148_12_8, loc_2249) = true) & (.loc_find(0_45_148_13_8, loc_2247) = true | .loc_find(0_45_148_13_8, loc_2250) = true)) {
-                loc_change(loc_2248, 50);
-                .loc_change(loc_2247, 50);
+            if((loc_find(0_45_148_12_8, thzq_tombrooml1) = true | loc_find(0_45_148_12_8, thzq_tombrooml2) = true | loc_find(0_45_148_12_8, thzq_tombrooml3) = true) & (.loc_find(0_45_148_13_8, thzq_tombroomr1) = true | .loc_find(0_45_148_13_8, thzq_tombroomr2) = true)) {
+                loc_change(thzq_tombrooml2, 50);
+                .loc_change(thzq_tombroomr1, 50);
             }
             ~set_zqtombdoorstate(1);
             ~objbox(bones, "You place the bone into the skeletal door and it fits. There are two recesses left now.", 250, 0, divide(^objbox_height, 2));
@@ -1425,9 +1426,9 @@ if($last_obj = bones) {
             p_delay(0); // 1t
             mes("You carefully place another bone in the door...");
             inv_del(inv, bones, 1);
-            if((loc_find(0_45_148_12_8, loc_2246) = true | loc_find(0_45_148_12_8, loc_2248) = true | loc_find(0_45_148_12_8, loc_2249) = true) & (.loc_find(0_45_148_13_8, loc_2247) = true | .loc_find(0_45_148_13_8, loc_2250) = true)) {
-                loc_change(loc_2249, 50);
-                .loc_change(loc_2247, 50);
+            if((loc_find(0_45_148_12_8, thzq_tombrooml1) = true | loc_find(0_45_148_12_8, thzq_tombrooml2) = true | loc_find(0_45_148_12_8, thzq_tombrooml3) = true) & (.loc_find(0_45_148_13_8, thzq_tombroomr1) = true | .loc_find(0_45_148_13_8, thzq_tombroomr2) = true)) {
+                loc_change(thzq_tombrooml3, 50);
+                .loc_change(thzq_tombroomr1, 50);
             }
             ~set_zqtombdoorstate(2);
             ~objbox(bones, "You place the bone into the skeletal door and it fits. There is just one recess left now.", 250, 0, divide(^objbox_height, 2));
@@ -1436,12 +1437,12 @@ if($last_obj = bones) {
             p_delay(0); // 1t
             mes("You carefully place another bone in the door...");
             inv_del(inv, bones, 1);
-            if((loc_find(0_45_148_12_8, loc_2246) = true | loc_find(0_45_148_12_8, loc_2248) = true | loc_find(0_45_148_12_8, loc_2249) = true) & (.loc_find(0_45_148_13_8, loc_2247) = true | .loc_find(0_45_148_13_8, loc_2250) = true)) {
-                loc_change(loc_2249, 50);
-                .loc_change(loc_2250, 50);
+            if((loc_find(0_45_148_12_8, thzq_tombrooml1) = true | loc_find(0_45_148_12_8, thzq_tombrooml2) = true | loc_find(0_45_148_12_8, thzq_tombrooml3) = true) & (.loc_find(0_45_148_13_8, thzq_tombroomr1) = true | .loc_find(0_45_148_13_8, thzq_tombroomr2) = true)) {
+                loc_change(thzq_tombrooml3, 50);
+                .loc_change(thzq_tombroomr2, 50);
             }
             ~set_zqtombdoorstate(3);
-            %zombiequeen_progress = ^zombiequeen_unlocked_tombdoor;
+            %zombiequeen = ^zombiequeen_unlocked_tombdoor;
             ~objbox(bones, "You place the bone into the last recess on the skeletal door and it fits. All the recesses are filled...", 250, 0, divide(^objbox_height, 2));
             mes("You fit the last bone into the recess.");
             ~mesbox("The door seems to change slightly. Two depictions of skeletal warriors turn their heads towards you. They are alive! The Skeletons wrench themselves free of the door. Stepping out of the door, with grinning teeth they push the huge doors open.");
@@ -1458,18 +1459,18 @@ if($last_obj = bones) {
 [proc,get_zqtombdoorstate]()(int)
 return (getbit_range(%zq_map_mechanisms, 7, 8));
 
-[oploc1,loc_2257]
+[oploc1,zq_rashrocks]
 ~rash_summon;
 def_boolean $failed = false;
-if(stat_random(agility, 125, 250) = false) {
+if(stat_random(agility, 150, 252) = false) {
     $failed = true;
 }
 if(coordz(coord) > 9512) {
-    if(%zombiequeen_progress < ^zombiequeen_complete & inv_total(worn, zqdeadbeads) = 0) {
+    if(%zombiequeen < ^zombiequeen_complete & inv_total(worn, zqdeadbeads) = 0) {
         mes("You simply cannot concentrate enough to climb down the rocks.");
         return;
     }
-    mes("You carefully pick your way down the rocks.");
+    mes("You carefully try to pick your way down the rocks.");
     if($failed = true) mes("You fall!");
     // forces walk speed on OSRS, must be p_teleport though since if you're 3 tiles from the dest it will teleport you instead of walking
     p_teleport(0_45_148_48_41);
@@ -1505,12 +1506,12 @@ if(coordz(coord) > 9512) {
     }
 }
 
-[oploc1,loc_2258] @search_tombdolmen;
-[oploc2,loc_2258] @search_tombdolmen;
+[oploc1,zqrashdolmen] @search_tombdolmen;
+[oploc2,zqrashdolmen] @search_tombdolmen;
 
 [label,search_tombdolmen]
 ~rash_summon;
-if(%zombiequeen_progress >= ^zombiequeen_complete) {
+if(%zombiequeen >= ^zombiequeen_complete) {
     mes("You have already completed this quest.");
     p_delay(0);
     mes("Rashiliyia's remains have been put to rest.");
@@ -1519,7 +1520,7 @@ if(%zombiequeen_progress >= ^zombiequeen_complete) {
 } else if(testbit(%zq_map_mechanisms, ^zq_defeated_nazastarool3) = ^true) { // the rash corpse checks only check if you defeated the 3rd form
     ~objbox(zqcorpse, "You search the dolmen... And find the mumified remains of a human female.", 250, 0, 0);
     if(inv_freespace(inv) > 0) { 
-        if(%zombiequeen_progress = ^zombiequeen_unlocked_tombdoor) %zombiequeen_progress = ^zombiequeen_retrieved_corpse;
+        if(%zombiequeen = ^zombiequeen_unlocked_tombdoor) %zombiequeen = ^zombiequeen_retrieved_corpse;
         %zq_map_mechanisms = clearbit_range(%zq_map_mechanisms, 9, 11); // todo: this might happen when checking dolmen with progress >= 14 and no rash corpse on player instead, functionally this is the same though
     }
     inv_add(inv, zqcorpse, 1);
@@ -1529,14 +1530,14 @@ if(%zombiequeen_progress >= ^zombiequeen_complete) {
 
 [label,zq_showdown_nazastarool]
 npc_huntall(coord, 5, 0);
-while (npc_huntnext = true) {
+while (npc_findnext = true) {
     // attacking_uid check (not aggrewssive check)
     if((npc_type = zq_mainzombie1 | npc_type = zq_mainzombie2 | npc_type = zq_mainzombie3) & %npc_attacking_uid = uid) {
         mes("The dolmen remains silent.");
         return;
     }
 }
-queue(cr_queue, 10);
+queue(cr_queue, 10, 0);
 cam_shake(0, 10, 0, 0);
 ~mesbox("You touch the dolmen, and the ground starts to shake. You hear an unearthly voice booming and you step away from the dolmen in anticipation.");
 if_close;
@@ -1581,7 +1582,7 @@ if(testbit(%zq_map_mechanisms, ^zq_defeated_nazastarool1) = ^false) {
 }
 
 [opobj3,zqcorpse]
-if(%zombiequeen_progress >= ^zombiequeen_complete | ~obj_gettotal(zqcorpse) > 0 | testbit(%zq_map_mechanisms, ^zq_defeated_nazastarool3) = ^false) {
+if(%zombiequeen >= ^zombiequeen_complete | ~obj_gettotal(zqcorpse) > 0 | testbit(%zq_map_mechanisms, ^zq_defeated_nazastarool3) = ^false) {
     mes("The object must have been a trick of the light...");
     obj_del;
     return;
@@ -1593,11 +1594,11 @@ anim(null, 0);
 p_delay(0);
 anim(human_pickuptable, 0);
 obj_takeitem(inv);
-sound_synth(pick2, 0, 0);
+sound_synth(pick2, 1, 0);
 p_delay(1);
-if(%zombiequeen_progress = ^zombiequeen_unlocked_tombdoor) %zombiequeen_progress = ^zombiequeen_retrieved_corpse;
+if(%zombiequeen = ^zombiequeen_unlocked_tombdoor) %zombiequeen = ^zombiequeen_retrieved_corpse;
 %zq_map_mechanisms = clearbit_range(%zq_map_mechanisms, 9, 11);
-~objbox(zqcorpse, "You take the mummified remains of a human female.|You feel certain that these are Rashiliyia's remains.|You|carefully place the remains in your inventory.", 250, 0, 0);
+~objbox(zqcorpse, "You take the mummified remains of a human female.|You feel certain that these are Rashiliyia's remains.|You carefully place the remains in your inventory.", 250, 0, 0);
 
 [opheld5,zqcorpse]
 ~objbox(zqcorpse, "The remains of Rashiliyia look quite delicate. You sense|that a spirit needs to be put to rest.|Are you sure that you want to drop the remains?", 250, 0, 0);
@@ -1611,7 +1612,7 @@ switch_int(~p_choice2("Yes, I am sure.", 1, "No, I'll keep hold of the remains."
         obj_add($coord, zqcorpse, 1, 5);
         p_delay(1); // 2t
         spotanim_map(smokepuff, $coord, 5, 0);
-        sound_synth(smokepuff, 0, 0);
+        sound_synth(smokepuff, 1, 0);
         p_delay(1); // 2t
         obj_del;
         npc_add($coord, zqzombiequeen, 30);
@@ -1623,10 +1624,6 @@ switch_int(~p_choice2("Yes, I am sure.", 1, "No, I'll keep hold of the remains."
     case 2 : mes("You decide to keep hold of Rashiliyia's remains.");
 }
 
-// maybe move this somewhere else
-[queue,cr_queue]
-cam_reset;
-
 [proc,random_undead_one]()(npc)
 switch_int(random(4)) {
     case 0 : return (zqskeleton_unarmed);
@@ -1636,7 +1633,7 @@ switch_int(random(4)) {
 }
 
 [queue,zombiequeen_quest_complete]
-%zombiequeen_progress = ^zombiequeen_complete;
+%zombiequeen = ^zombiequeen_complete;
 stat_advance(crafting, 38750);
 session_log(^log_adventure, "Quest complete: Shilo Village");
 // todo: find image for proof on sizing

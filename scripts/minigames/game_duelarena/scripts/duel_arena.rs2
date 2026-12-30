@@ -1,6 +1,6 @@
 [opplayer1,_]
 if (.busy = true) {
-    mes("<.displayname> is busy at the moment."); // https://youtu.be/YkJQDvB14-U?t=26
+    mes("Other player is busy at the moment."); // https://youtu.be/YkJQDvB14-U?t=26
     return;
 }
 // prevent people from dueling in a duel or if you arent in the duel area
@@ -19,14 +19,14 @@ if (map_members = ^false) { // theres an area f2p worlds have access to that let
 }
 
 mes("Sending duel offer...");
-%duel_settings = 0;
-%duelpartner = .uid;
+%dueloptions = 0;
+%duel2accept = .uid;
 
-if (.%duelpartner = uid & %duelstatus = ^duelstatus_received) {
+if (.%duel2accept = uid & %duelstatus = ^duelstatus_received) {
     if (.p_finduid(.uid) = true) {
         .p_stopaction;
     }
-    %duel_settings = 0;
+    %dueloptions = 0;
     if_settext(duel_select_type:status, "");
     if_settext(duel_select_type:otherplayer, "Dueling with: <.displayname>");
     inv_transmit(dueloffer, duel_select_type:inv);
@@ -55,8 +55,8 @@ inv_stoptransmit(duel_select_type:otherinv);
 inv_stoptransmit(duel_side:inv);
 
 
-if (.finduid(%duelpartner) = true) {
-    .%duelpartner = null;
+if (.finduid(%duel2accept) = true) {
+    .%duel2accept = null;
     .if_close;
     if (%duelstatus ! ^duelstatus_pending_accept & .%duelstatus ! ^duelstatus_pending_accept) {
         .mes("Other player declined stake and duel options."); // 2006 https://youtu.be/HFp6hOkiCns?t=304
@@ -64,7 +64,7 @@ if (.finduid(%duelpartner) = true) {
 }
 
 ~moveallinv(dueloffer, inv);
-%duelpartner = null;
+%duel2accept = null;
 
 [if_close,duel_confirm]
 inv_stoptransmit(duel_confirm:inv);
@@ -72,17 +72,17 @@ inv_stoptransmit(duel_confirm:otherinv);
 if (%duelstatus >= ^duelstatus_confirm) { 
     return; // duel accepted
 }
-if (.finduid(%duelpartner) = true) {
+if (.finduid(%duel2accept) = true) {
     .if_close;
     .mes("Other player declined stake and duel options."); // 2006 https://youtu.be/HFp6hOkiCns?t=304
-    .%duelpartner = null;
+    .%duel2accept = null;
 }
 ~moveallinv(dueloffer, inv);
-%duelpartner = null;
+%duel2accept = null;
 
 [if_button,duel_select_type:accept]
 %duelstatus = ^duelstatus_pending_accept;
-if (.finduid(%duelpartner) = true & ~enough_duel_space = true) { // https://youtu.be/WHpZQ5fbr5w
+if (.finduid(%duel2accept) = true & ~enough_duel_space = true) { // https://youtu.be/WHpZQ5fbr5w
     if (.%duelstatus = ^duelstatus_pending_accept & ~.enough_duel_space = true) {
         // Accept stake and move onto second screen!
         inv_stoptransmit(duel_select_type:inv);
@@ -131,34 +131,30 @@ if (.finduid(%duelpartner) = true & ~enough_duel_space = true) { // https://yout
         if_settext(duel_confirm:status, "");
         .if_settext(duel_confirm:status, "");
 
-        if_settext(duel_confirm:com_97, "Are you sure you want to fight this duel?");
-        .if_settext(duel_confirm:com_97, "Are you sure you want to fight this duel?");
-
         %duelstatus = ^duelstatus_accept;
         .%duelstatus = ^duelstatus_accept;
     } else {
-        .if_settext(duel_select_type:status, "Other player has accepted...");
+        .if_settext(duel_select_type:status, "Other player has accepted.");
         if_settext(duel_select_type:status, "Waiting for other player...");
     }
 }
 
 [proc,enough_duel_space]()(boolean)
 def_int $space_needed = 0;
-if (testbit(%duel_settings, ^no_weapons) = ^true) {
+if (testbit(%dueloptions, ^no_weapons) = ^true) {
     $space_needed = add($space_needed, ~enum_inv_itemspace(worn, inv, duel_arena_weapon_slots));
 }
-if (testbit(%duel_settings, ^no_armour) = ^true) {
+if (testbit(%dueloptions, ^no_armour) = ^true) {
     $space_needed = add($space_needed, ~enum_inv_itemspace(worn, inv, duel_arena_armour_slots));
 }
-if (testbit(%duel_settings, ^no_jewelry) = ^true) {
+if (testbit(%dueloptions, ^no_jewelry) = ^true) {
     $space_needed = add($space_needed, ~enum_inv_itemspace(worn, inv, duel_arena_jewelry_slots));
 }
 if ($space_needed > inv_freespace(inv)) {
     if_settext(duel_select_type:status, "You do not have enough space for the items removed.");
     return(false);
 }
-$space_needed = add($space_needed, ~moveallinv_itemspace2(dueloffer, inv));
-$space_needed = add($space_needed, ~both_moveallinv_itemspace2(dueloffer, inv));
+$space_needed = add($space_needed, ~both_moveallinv_itemspace(dueloffer, dueloffer, inv));
 if ($space_needed > inv_freespace(inv)) {
     if_settext(duel_select_type:status, "You do not have enough space for the stake.");
     return(false);
@@ -167,21 +163,20 @@ return(true);
 
 [proc,.enough_duel_space]()(boolean)
 def_int $space_needed = 0;
-if (testbit(.%duel_settings, ^no_weapons) = ^true) {
+if (testbit(.%dueloptions, ^no_weapons) = ^true) {
     $space_needed = add($space_needed, ~.enum_inv_itemspace(worn, inv, duel_arena_weapon_slots));
 }
-if (testbit(.%duel_settings, ^no_armour) = ^true) {
+if (testbit(.%dueloptions, ^no_armour) = ^true) {
     $space_needed = add($space_needed, ~.enum_inv_itemspace(worn, inv, duel_arena_armour_slots));
 }
-if (testbit(.%duel_settings, ^no_jewelry) = ^true) {
+if (testbit(.%dueloptions, ^no_jewelry) = ^true) {
     $space_needed = add($space_needed, ~.enum_inv_itemspace(worn, inv, duel_arena_jewelry_slots));
 }
 if ($space_needed > .inv_freespace(inv)) {
     .if_settext(duel_select_type:status, "You do not have enough space for the items removed.");
     return(false);
 }
-$space_needed = add($space_needed, ~.moveallinv_itemspace2(dueloffer, inv));
-$space_needed = add($space_needed, ~.both_moveallinv_itemspace2(dueloffer, inv));
+$space_needed = add($space_needed, ~.both_moveallinv_itemspace(dueloffer, dueloffer, inv));
 if ($space_needed > .inv_freespace(inv)) {
     .if_settext(duel_select_type:status, "You do not have enough space for the stake.");
     return(false);
@@ -192,7 +187,7 @@ return(true);
 [if_button,duel_confirm:accept]
 %duelstatus = ^duelstatus_pending_confirm;
 
-if (.finduid(%duelpartner) = true) {
+if (.finduid(%duel2accept) = true) {
     if (.%duelstatus = ^duelstatus_pending_confirm) {
         mes("Accepted stake and duel options.");
         .mes("Accepted stake and duel options.");
@@ -202,11 +197,11 @@ if (.finduid(%duelpartner) = true) {
 
         if_close;
         .if_close;
-        queue(duel_arena_prepare_start, 0);
-        .queue(duel_arena_prepare_start, 0);
+        queue(duel_arena_prepare_start, 0, 0);
+        .queue(duel_arena_prepare_start, 0, 0);
     } else {
         .if_settext(duel_confirm:status, "Other player has accepted."); // https://youtu.be/HFp6hOkiCns?t=481
-        if_settext(duel_confirm:status, "Waiting for other player."); 
+        if_settext(duel_confirm:status, "Waiting for other player..."); 
     }
 }
 
@@ -230,7 +225,7 @@ inv_moveitem(dueloffer, inv, $obj, $total);
 
 %duelstatus = ^duelstatus_reset;
 if_settext(duel_select_type:status, "");
-if (.finduid(%duelpartner) = true) {
+if (.finduid(%duel2accept) = true) {
     session_log(^log_moderator, "Removed stake <oc_debugname($obj)> x<tostring($total)> to <.name>");
     .%duelstatus = ^duelstatus_reset;
     .if_settext(duel_select_type:status, "");
@@ -268,20 +263,19 @@ inv_moveitem(inv, dueloffer, $obj, $total);
 
 %duelstatus = ^duelstatus_reset;
 if_settext(duel_select_type:status, "");
-if (.finduid(%duelpartner) = true) {
+if (.finduid(%duel2accept) = true) {
     session_log(^log_moderator, "Added stake <oc_debugname($obj)> x<tostring($total)> to <.name>");
     .%duelstatus = ^duelstatus_reset;
     .if_settext(duel_select_type:status, "");
 }
 
-// ---
 
 [proc,duel_arena_checks]()(boolean)
 if (~inzone_coord_pair_table(duel_arena_zones, coord) = true & ~in_duel_arena(coord) = false) {
     mes("You cannot attack players in the challenge area."); // https://youtu.be/r606q1TBTJ8?t=53 https://youtu.be/zcFLOWkTSIo?t=3
     return(false);
 }
-if (.uid ! %duelpartner) {
+if (.uid ! %duel2accept) {
     mes("You can only attack your opponent!"); // https://storage.googleapis.com/tannerdino/images/batwifahat-purpl.jpg
     return(false);
 }
@@ -313,14 +307,14 @@ if (~in_duel_arena(coord) = false) {
 if (~in_duel_arena(coord) = false) {
     return;
 }
-if (.finduid(%duelpartner) = true) {
+if (.finduid(%duel2accept) = true) {
     .%duelstatus = ^duelstatus_reset;
-    .%duelpartner = null;
+    .%duel2accept = null;
     .if_close;
-    .queue(duel_arena_disconnect, 0);
+    .queue(duel_arena_disconnect, 0, 0);
 }
 %duelstatus = ^duelstatus_reset;
-%duelpartner = null;
+%duel2accept = null;
 ~moveallinv(dueloffer, inv);
 
 [queue,duel_arena_disconnect]

@@ -4,7 +4,7 @@ if(inv_total(inv, trail_clue_medium_anagram011) > 0) {
     ~progress_clue_medium(trail_clue_medium_anagram011, "The king has given you another clue scroll!");
     return;
 }
-switch_int(%tree_progress) {
+switch_int(%treequest) {
     case ^tree_not_started :
         ~chatplayer("<p,neutral>Hello.");
         ~chatnpc("<p,happy>Well hello stranger.|My name's Bolren, I'm the king of the tree gnomes.");
@@ -27,8 +27,8 @@ switch_int(%tree_progress) {
                 switch_int(~p_choice2("I would be glad to help.", 1, "I'm sorry but I won't be involved.", 2)) {
                     case 1 :
                         ~chatplayer("<p,neutral>I would be glad to help.");
-                        %tree_progress = ^tree_started;
-                        ~send_quest_progress(questlist:tree, %tree_progress, ^tree_complete);
+                        %treequest = ^tree_started;
+                        ~send_quest_progress(questlist:tree, %treequest, ^tree_complete);
                         ~chatnpc("<p,neutral>Thank you. The battlefield is to the north of the maze. Commander Montai will inform you of their current situation.");
                         ~chatnpc("<p,sad>That is if he's still alive.");
                         ~chatnpc("<p,neutral>My assistant shall guide you out. Good luck friend, try your best to return the orb.");
@@ -69,7 +69,7 @@ switch_int(%tree_progress) {
             case 1 :
                 ~chatplayer("<p,neutral>I will find the warlord and bring back the orbs.");
                 ~chatnpc("<p,neutral>You are brave,|but this task will be tough even for you.|I wish you the best of luck.|Once again you are our only hope.");
-                %tree_progress = ^tree_returned_first_orb;
+                %treequest = ^tree_returned_first_orb;
                 inv_del(inv, orb_of_protection, 1);
                 ~chatnpc("<p,neutral>I will safeguard this orb|and pray for your safe return.|My assistant will guide you out.");
                 @elkoy_leavemaze_second;
@@ -97,21 +97,18 @@ switch_int(%tree_progress) {
         // going to queue the quest finish instead here
         inv_del(inv, orbs_of_protection, 1);
         p_stopaction;
-        queue(tree_quest_complete, 0);
+        queue(tree_quest_complete, 0, 0);
         ~mesbox("The gnomes begin to chant. Meanwhile, King Bolren holds the orbs of protection out in front of him.");
         if_close;
         p_walk(0_39_49_46_34);
         npc_walk(0_39_49_46_33);
         npc_setmode(none); // no mode because we don't want bolren to start moving
-        facesquare(movecoord(coord, 8, 0, 0));
-        npc_facesquare(movecoord(coord, 8, 0, 0));
-        ~gnome_chant(0_39_49_45_32, 0_39_49_46_31, "Su tana.");
-        ~gnome_chant(0_39_49_46_36, 0_39_49_45_35, "En tania.");
-        ~gnome_chant(0_39_49_45_32, 0_39_49_46_31, "Su tana.");
-        ~gnome_chant(0_39_49_46_36, 0_39_49_45_35, "En tania.");
-        if(npc_find(coord, king_bolren, 4, 0) = false) { 
-            return; // should never happen, just switching active npc
-        }
+        facesquare(0_39_49_47_34);
+        npc_facesquare(0_39_49_47_33);
+        ~gnome_chant(0_39_49_45_36, "Su tana.");
+        ~gnome_chant(0_39_49_45_31, "En tania.");
+        ~gnome_chant(0_39_49_45_36, "Su tana.");
+        ~gnome_chant(0_39_49_45_31, "En tania.");
         npc_anim(midget_cast_globes, 20);
         spotanim_npc(gnome_globes, 20, 124);
         p_delay(6); 
@@ -133,16 +130,15 @@ switch_int(%tree_progress) {
         }
 }
 
-[proc,gnome_chant](coord $coord1, coord $coord2, string $message)
-if (npc_findexact($coord1, chantergnome) = true) {
-    npc_facesquare(movecoord(coord, 2, 0, 0));
-    npc_say($message);
-    npc_anim(midget_chanting, 0);
-}
-
-if (npc_findexact($coord2, chantergnome) = true) {
-    npc_facesquare(movecoord(coord, 2, 0, 0));
-    npc_say($message);
-    npc_anim(midget_chanting, 0);
+[proc,gnome_chant](coord $coord, string $message)
+npc_findallany($coord, 2, ^vis_off);
+while (.npc_findnext = true) {
+    if(.npc_type = chantergnome) {
+        .npc_setmode(none);
+        .npc_walk(.%npc_start_coord);
+        .npc_facesquare(0_39_49_47_34);
+        .npc_say($message);
+        .npc_anim(midget_chanting, 0);
+    }
 }
 p_delay(1);

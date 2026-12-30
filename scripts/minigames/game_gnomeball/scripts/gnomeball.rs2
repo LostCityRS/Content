@@ -11,9 +11,11 @@ if (%gnomeball_progress = ^gnomeball_game_started) {
         ~update_all(null);
     }
     ~gnomeball_reset;
+    return;
 }
+~initalltabs;
 
-[oploc1,gnomeball_gate]
+[oploc1,gate_gnomeball_game]
 def_obj $rhand = inv_getobj(worn, ^wearpos_rhand);
 def_obj $lhand = inv_getobj(worn, ^wearpos_lhand);
 def_boolean $exiting = ~check_axis(coord, loc_coord, loc_angle);
@@ -35,6 +37,7 @@ if ($exiting = false) {
         inv_del(inv, ball_gnomeball_game, inv_total(inv, ball_gnomeball_game));
         %gnomeball_owedball = ^true;
     }
+    if_settab(gnomeball, 0);
 } else {
     ~open_and_close_door(loc_param(next_loc_stage), $exiting, false);
     if (%gnomeball_owedball = ^true) {
@@ -67,8 +70,9 @@ if (%gnomeball_progress > ^gnomeball_not_started) {
 if (inv_getobj(worn, ^wearpos_rhand) = ball_gnomeball_game) {
     inv_delslot(worn, ^wearpos_rhand);
 }
+~initalltabs;
 %gnomeball_owedball = ^false;
-%gnomeball = 0;
+%score_gnomeball_game = 0;
 npc_findallany(^gnomeball_centre_coord, 14, ^vis_off);
 while (npc_findnext = true) {
     if (%npc_attacking_uid = uid) {
@@ -95,7 +99,7 @@ if (~inzone_coord_pair_table(gnomeball_zones, coord) = true) {
     mes("The ball magically returns to the ref as you put it down.");
     inv_delslot(inv, last_slot);
     anim(human_pickupfloor, 0);
-    sound_synth(pick, 0, 0);
+    sound_synth(pick, 1, 0);
     return;
 }
 ~dropslot(last_slot);
@@ -128,7 +132,7 @@ if (~inzone_coord_pair_table(gnomeball_zones, coord) = true) {
         inv_delslot(worn, ^wearpos_rhand);
     }
     %gnomeball_owedball = ^false;
-    %gnomeball = 0;
+    %score_gnomeball_game = 0;
     npc_findallany(^gnomeball_centre_coord, 14, ^vis_off);
     while (npc_findnext = true) {
         if (%npc_attacking_uid = uid) {

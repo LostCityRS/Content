@@ -9,7 +9,7 @@ p_telejump($coord);
 // force walk to a specific location, this isn't the 
 // same as an exactmove 
 [proc,agility_force_move](int $xp, seq $walk_seq, coord $dest)
-~set_walkbas($walk_seq);
+~set_forcemove_bas($walk_seq);
 def_int $change_x = calc(coordx($dest) - coordx(coord));
 def_int $change_z = calc(coordz($dest) - coordz(coord));
 ~agility_walk($change_x, $change_z, true);
@@ -102,19 +102,20 @@ p_delay($movement_delay);
 // Standard delayed fail used in agility
 [proc,agility_delay_fail](coord $fall_face, coord $fail_coord, int $damage, string $message)
 anim(human_walk_logbalance_stumble, 0);
+sound_synth(stumble_loop, 10, 0);
 facesquare($fall_face);
 p_delay(1);
 p_telejump($fail_coord);
-damage(uid, 1, $damage);
-if (gender() = 0) {
-    sound_synth(human_hit2, 0, 20);
+damage(uid, ^hitmark_damage, $damage);
+if (gender() = ^gender_male) {
+    sound_synth(human_hit2, 1, 20);
 } else {
-    sound_synth(female_hit2, 0, 20);
+    sound_synth(female_hit2, 1, 20);
 }
 mes($message);
 p_delay(0);
 if (stat(hitpoints) = 0){
-    ~player_die;
+    queue(player_death, 0, 0);
     return;
 }
 ~ring_of_life_check;
@@ -151,6 +152,16 @@ mes($message);
 
 [proc,set_readywalkturn_bas](seq $ready_seq, seq $turn_seq, seq $walk_seq)
 ~bas_set($ready_seq, $turn_seq, $walk_seq, $walk_seq, $walk_seq, $walk_seq, null);
+
+[proc,set_forcemove_bas](seq $walk_seq)
+switch_seq($walk_seq) {
+    case human_walk_logbalance : ~set_readywalk_bas(human_walk_logbalance_ready, human_walk_logbalance);
+    case human_climbing : ~set_readywalk_bas(human_climbing_ready, human_climbing);
+    case human_climbing_down : ~set_readywalk_bas(human_climbing_ready, human_climbing_down);
+    case human_walk_sidestep : ~set_readywalkturn_bas(human_ready_sidestep, human_ready_sidestep, human_walk_sidestep);
+    case human_walk_sidestepl : ~set_readywalkturn_bas(human_ready_sidestepl, human_ready_sidestepl, human_walk_sidestepl);
+    case default : ~set_walkbas($walk_seq);
+}
 
 // Finds an identical loc on the $merge_pos coord to switch active_loc to
 [proc,change_merged_loc](coord $merge_pos)

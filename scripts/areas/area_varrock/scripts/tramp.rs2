@@ -32,16 +32,16 @@ switch_int(~p_choice4("Sorry, I haven't got any.", 1, "Go get a job!", 2, "Ok. H
             ~chatnpc("<p,happy>Don't worry about it.");
         } else if($option = 2) {
             ~chatplayer("<p,quiz>Do you think they would let me join?");
-            if(%blackarmgang_progress >= ^blackarmgang_joined) { // In Black arm
+            if(%blackarmgang >= ^blackarmgang_joined) { // In Black arm
                 ~chatnpc("<p,confused>I was under the impression you were already a member...");
                 return;
             }
-            if(%phoenixgang_progress >= ^phoenixgang_joined) { // In phoenix
+            if(%phoenixgang >= ^phoenixgang_joined) { // In phoenix
                 @tramp_phoenixmember;
             }
-            if(%blackarmgang_progress = 0) {
-                %blackarmgang_progress = 1;
-                ~send_quest_progress(questlist:blackarmgang, %blackarmgang_progress, ^blackarmgang_complete);
+            if(%blackarmgang = ^blackarmgang_not_started) {
+                %blackarmgang = ^blackarmgang_started;
+                ~send_quest_progress(questlist:blackarmgang, %blackarmgang, ^blackarmgang_complete);
             }
             ~chatnpc("<p,neutral>You never know.|You'll find a lady down there called Katrine.|Speak to her.");
             ~chatnpc("<p,neutral>But don't upset her, she's pretty dangerous.");

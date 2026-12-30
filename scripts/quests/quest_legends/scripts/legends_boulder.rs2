@@ -1,6 +1,6 @@
 [opnpc1,boulder_legends]
 npc_huntall(coord, 5, 0);
-while (npc_huntnext = true) {
+while (npc_findnext = true) {
     if (npc_type = nezikchened & %aggressive_npc = npc_uid) {
         mes("The rock is motionless and impossible to budge.");
         return;
@@ -9,7 +9,7 @@ while (npc_huntnext = true) {
 anim(human_push, 0);
 mes("You attempt to push the boulder out of the way.");
 
-if(%legends_progress >= ^legends_defeated_nezikchened_water) {
+if(%legendsquest >= ^legends_defeated_nezikchened_water) {
     if(npc_coord ! %npc_start_coord) {
         mes("This boulder has already");
         mes("been pushed as far as it can go.");
@@ -20,9 +20,9 @@ if(%legends_progress >= ^legends_defeated_nezikchened_water) {
         return;
     }
     mes("You push the boulder out of the way.");
-    loc_add(npc_coord, legends_sacred_water, 0, centrepiece_straight, 30);
+    loc_add(npc_coord, lgwaterpool, 0, centrepiece_straight, 30);
     npc_walk(movecoord(npc_coord, -2, 0, 0)); // TODO: this npc walks in osrs but it doesn't move the boulder on here
-    sound_synth(grate_open, 0, 0); // this is the correct sound
+    sound_synth(grate_open, 1, 0); // this is the correct sound
     npc_queue(10, 0, 30);
 } else {
     ~mesbox("A thick green mist seems to emanate from the water... It slowly congeals into the shape of a body.");
@@ -35,11 +35,11 @@ if(%legends_progress >= ^legends_defeated_nezikchened_water) {
     @echned_dialogue;
 }
 
-[oploc1,legends_sacred_water]
+[oploc1,lgwaterpool]
 ~mesbox("You see some sparkling effervescent water, it looks somehow similar to the water above ground.");
 
-[oplocu,legends_sacred_water]
-if(%legends_progress < ^legends_defeated_nezikchened_water) {
+[oplocu,lgwaterpool]
+if(%legendsquest < ^legends_defeated_nezikchened_water) {
     mes("Some magical force keeps you away from the water."); // OSRS
     return;
 }
@@ -47,7 +47,7 @@ if (last_useitem = goldbowlbless_empty) {
     inv_del(inv, goldbowlbless_empty, 1);
     inv_add(inv, goldbowlbless_pure, 1);
     %legends_bits = setbit_range_toint(%legends_bits, 0, ^legends_golden_bowl_uses_start, ^legends_golden_bowl_uses_end);
-    if(%legends_progress = ^legends_defeated_nezikchened_water) %legends_progress = ^legends_sacred_water_collected;
+    if(%legendsquest = ^legends_defeated_nezikchened_water) %legendsquest = ^legends_sacred_water_collected;
     ~objbox(goldbowlbless_pure, "You get some sacred water in the golden blessed bowl.", 250, 0, divide(^objbox_height, 2));
 } else if (last_useitem = vial_enchanted) {
     inv_del(inv, vial_enchanted, 1);

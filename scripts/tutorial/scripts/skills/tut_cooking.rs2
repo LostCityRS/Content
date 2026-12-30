@@ -10,14 +10,14 @@ if (oc_param(last_useitem, is_water_source) = ^true) {
 
 [oplocu,newbierange]
 if (last_useitem = bread_dough) {
-    anim(human_potterywheel, 0);
-    sound_synth(fry, 0, 0);
+    anim(human_cooking, 0);
+    sound_synth(fry, 1, 0);
     p_delay(2);
-    if (%tutorial_progress = ^newbie_cook_instructor_mixed_dough) {
+    if (%tutorial = ^newbie_cook_instructor_mixed_dough) {
         inv_del(inv, bread_dough, 1);
         inv_add(inv, bread, 1);
         ~tutorial_give_xp(cooking, 400);
-        %tutorial_progress = ^newbie_cook_instructor_baked_bread;
+        %tutorial = ^newbie_cook_instructor_baked_bread;
         ~set_tutorial_progress;
     } else {
         inv_del(inv, bread_dough, 1);
@@ -32,14 +32,14 @@ if (last_useitem = bread_dough) {
         }
     }
 } else if (last_useitem = newbieraw_shrimp) {
-    anim(human_potterywheel, 0);
-    sound_synth(fry, 0, 0);
+    anim(human_cooking, 0);
+    sound_synth(fry, 1, 0);
     p_delay(2);
     inv_del(inv, newbieraw_shrimp, 1);
     @tut_random_shrimp_chance;
 } else if (last_useitem = raw_rat_meat) {
-      anim(human_potterywheel, 0);
-      sound_synth(fry, 0, 0);
+      anim(human_cooking, 0);
+      sound_synth(fry, 1, 0);
       p_delay(2);
       inv_del(inv, raw_rat_meat, 1);
       @tut_random_meat_chance;
@@ -50,33 +50,33 @@ if (last_useitem = bread_dough) {
 [label,tut_attempt_cook_item](obj $uncooked_item)
 if ($uncooked_item = newbieraw_shrimp) {
     p_arrivedelay;
-    if (%tutorial_progress = ^newbie_survival_instructor_cook_shrimps) {
+    if (%tutorial = ^newbie_survival_instructor_cook_shrimps) {
         anim(human_firecooking, 0);
-        sound_synth(fry, 0, 0);
+        sound_synth(fry, 1, 0);
         p_delay(2);
         inv_del(inv, newbieraw_shrimp, 1);
         inv_add(inv, burntfish1, 1);
-        %tutorial_progress = ^newbie_survival_instructor_burnt_shrimps;
+        %tutorial = ^newbie_survival_instructor_burnt_shrimps;
         ~tutorial_step_burn_shrimp;
-    } else if (%tutorial_progress = ^newbie_survival_instructor_burnt_shrimps) {
+    } else if (%tutorial = ^newbie_survival_instructor_burnt_shrimps) {
         anim(human_firecooking, 0);
-        sound_synth(fry, 0, 0);
+        sound_synth(fry, 1, 0);
         p_delay(2);
         inv_del(inv, newbieraw_shrimp, 1);
         inv_add(inv, shrimp, 1);
         ~tutorial_give_xp(cooking, 300);
-        %tutorial_progress = ^newbie_survival_instructor_complete;
+        %tutorial = ^newbie_survival_instructor_complete;
         ~tutorial_step_survival_recap;
     } else {
         anim(human_firecooking, 0);
-        sound_synth(fry, 0, 0);
+        sound_synth(fry, 1, 0);
         p_delay(2);
         inv_del(inv, newbieraw_shrimp, 1);
         @tut_random_shrimp_chance;
     }
 } else if ($uncooked_item = raw_rat_meat) {
     anim(human_firecooking, 0);
-    sound_synth(fry, 0, 0);
+    sound_synth(fry, 1, 0);
     p_delay(2);
     inv_del(inv, raw_rat_meat, 1);
     @tut_random_meat_chance;
@@ -114,7 +114,7 @@ inv_del(inv, bucket_water, 1);
 inv_add(inv, pot_empty, 1);
 inv_add(inv, bucket_empty, 1);
 inv_add(inv, bread_dough, 1);
-if (%tutorial_progress = ^newbie_cook_instructor_make_dough) {
-    %tutorial_progress = ^newbie_cook_instructor_mixed_dough;
+if (%tutorial = ^newbie_cook_instructor_make_dough) {
+    %tutorial = ^newbie_cook_instructor_mixed_dough;
 }
 ~set_tutorial_progress;

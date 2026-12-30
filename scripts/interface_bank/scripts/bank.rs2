@@ -4,12 +4,12 @@
 [inv_button4,bank_main:inv] @bank_withdraw(last_slot, ^max_32bit_int);
 [inv_button5,bank_main:inv] @bank_withdraw(last_slot, null);
 [inv_buttond,bank_main:inv] inv_movetoslot(bank, bank, last_slot, last_targetslot);
-[if_button,bank_main:com_94] %bank_noted = 0;
-[if_button,bank_main:com_93] %bank_noted = 1;
+[if_button,bank_main:com_94] %bankcert = 0;
+[if_button,bank_main:com_93] %bankcert = 1;
 [if_close,bank_main] @closebank;
 
 [label,openbank]
-%bank_noted = 0;
+%bankcert = 0;
 ~reorganize_inv(bank);
 inv_transmit(inv, bank_side:inv);
 inv_transmit(bank, bank_main:inv);
@@ -18,7 +18,7 @@ if_openmain_side(bank_main, bank_side);
 [label,closebank]
 inv_stoptransmit(bank_side:inv);
 inv_stoptransmit(bank_main:inv);
-queue(reorganize_bank, 0); // confirmed queued
+queue(reorganize_bank, 0, 0); // confirmed queued
 
 // reorganize the bank like when you open the bank.
 // this is because a player can move objs around in the bank
@@ -45,11 +45,11 @@ if ($requested_number < $number) $number = $requested_number;
 
 [proc,bank_withdraw_request](inv $inv, obj $obj, int $amount, int $slot)
 def_obj $cert_or_uncert = oc_uncert($obj);
-if (%bank_noted ! 0) {
+if (%bankcert ! 0) {
     $cert_or_uncert = oc_cert($obj);
 }
 
-if (%bank_noted = ^true & oc_cert($obj) = $obj) {
+if (%bankcert = ^true & oc_cert($obj) = $obj) {
     mes("This item can not be withdrawn as a note."); // 2005
 }
 
@@ -71,32 +71,38 @@ def_int $overflow = inv_itemspace2($inv, $cert_or_uncert, $amount, inv_size($inv
 def_int $withdraw = sub($amount, $overflow);
 if ($withdraw > 0) {
     session_log(^log_moderator, "Withdrew <oc_debugname($obj)> x<tostring($withdraw)> from bank");
-    switch_int (%bank_noted) {
+    switch_int (%bankcert) {
         case 0 : inv_moveitem_uncert(bank, $inv, $obj, $withdraw);
         case default : inv_moveitem_cert(bank, $inv, $obj, $withdraw);
     }
 }
 
-[proc,bank_deposit_request](inv $inv, obj $obj, int $amount, int $slot)
+[proc,bank_deposit_request](inv $inv, obj $obj, int $amount, int $slot, int $mes)(boolean)
 def_int $overflow = inv_itemspace2(bank, oc_uncert($obj), $amount, ^max_32bit_int);
-if (sub(^max_32bit_int, $amount) < inv_total(bank, $obj)) {
-    mes("You already have a full stack of that item in the bank."); // 2024 osrs
-} else if ($overflow >= $amount) {
+if (sub(^max_32bit_int, $amount) < inv_total(bank, oc_uncert($obj))) {
+    if($mes = ^true) mes("You already have a full stack of that item in the bank."); // 2024 osrs
+    return(false);
+}
+if ($overflow >= $amount) {
     // https://youtu.be/2BgXLZD-xgo?t=28
     // https://youtu.be/Ep4gaI5ic1s?t=197
-    mes("You don't have enough space in your bank account."); // osrs
-    return;
+    if($mes = ^true) mes("You don't have enough space in your bank account."); // osrs
+    return(false);
 }
 def_int $deposit = sub($amount, $overflow);
 if ($deposit > 0) {
     session_log(^log_moderator, "Deposited <oc_debugname($obj)> x<tostring($deposit)> into bank");
     inv_moveitem_uncert($inv, bank, $obj, $deposit);
+    if($inv = worn) {
+        ~unequip_effect($obj, ^true);
+    }
 }
+return(true);
 
-[proc,bank_check_nobreak](obj $obj)(boolean)
-if (~bank_find_obj_unbankable($obj) = true) {
-    mes("A magical force prevents you from banking this item!"); // osrs
-    return(true);
+[proc,bank_check_allowed](obj $obj, int $send_mes)(boolean)
+if (oc_param($obj, unbankable) = ^true) {
+    if($send_mes = ^true) mes("A magical force prevents you from banking this item!"); // osrs
+    return(false);
 }
 
 if (playermember = ^false) {
@@ -106,15 +112,7 @@ if (playermember = ^false) {
         // https://web.archive.org/web/20041126073829/http://img39.imageshack.us/img39/3412/firemaking.jpg (2004)
         mes("You need to subscribe for a members account if you want to");
         mes("store any more items in the bank.");
-        return(true);
+        return(false);
     }
 }
-return(false);
-
-// returns if an obj is considered to be unbankable.
-// experience lamps, quest items, etc.
-[proc,bank_find_obj_unbankable](obj $obj)(boolean)
-switch_obj ($obj) {
-    case macro_genilamp : return(true); // cant bank xp lamps
-    case default : return(false);
-}
+return(true);

@@ -15,7 +15,7 @@ if (last_useitem = bronze_axe) {
 }
 
 [label,tut_woodcutting]
-if (%tutorial_progress < ^newbie_survival_instructor_cut_tree) {
+if (%tutorial < ^newbie_survival_instructor_cut_tree) {
     ~mesbox("You cannot cut down this tree yet.|You must progress further in the tutorial.");
     return;
 }
@@ -26,7 +26,7 @@ if (inv_freespace(inv) = 0) {
     return;
 }
 
-if (%tutorial_progress > ^newbie_survival_instructor_complete) {
+if (%tutorial > ^newbie_survival_instructor_complete) {
     ~mesbox("Perhaps you've done enough woodcutting now.");
     return;
 }
@@ -49,23 +49,23 @@ def_int $counter = 0;
 
 ~tutorial_please_wait_woodcutting;
 anim(human_woodcutting_bronze_axe, 0);
-sound_synth(woodchop_4, 0, 18);
+sound_synth(woodchop_4, 1, 18);
 while (map_clock < %action_delay) {
     if ($counter = 2) {
-        sound_synth(woodchop_4, 0, 0);
+        sound_synth(woodchop_4, 1, 0);
     }
 
     if ($counter > 0 & calc($counter % 3) = 0 & $counter ! 9) {
-        sound_synth(woodchop_4, 0, 8);
+        sound_synth(woodchop_4, 1, 8);
     }
 
     if ($counter = 7) {
-        sound_synth(woodchop_4, 0, 18);
+        sound_synth(woodchop_4, 1, 18);
     }
 
     if ($counter > 0 & calc($counter % 4) = 0) {
         anim(human_woodcutting_bronze_axe, 0);
-        sound_synth(woodchop_4, 0, 18);
+        sound_synth(woodchop_4, 1, 18);
     }
 
     p_delay(0);
@@ -81,14 +81,14 @@ loc_change($next_stage, $respawnrate);
 anim(null, $respawnrate);
 
 ~tutorial_give_xp(woodcutting, 250);
-if (%tutorial_progress = ^newbie_survival_instructor_cut_tree) {
+if (%tutorial = ^newbie_survival_instructor_cut_tree) {
     @tut_advance_woodcutting;
 } else {
     @give_logs;
 }
 
 [label,tut_advance_woodcutting]
-%tutorial_progress = ^newbie_survival_instructor_build_fire;
+%tutorial = ^newbie_survival_instructor_build_fire;
 hint_stop();
 inv_add(inv, newbielogs, 1);
 ~tutorial_step_build_fire;
@@ -100,7 +100,7 @@ inv_add(inv, newbielogs, 1);
 ~objbox(newbielogs, "You get some logs.", 250, 0, 0);
 
 [oploc1,newbieoaktree]
-if (%tutorial_progress < ^newbie_survival_instructor_cut_tree) {
+if (%tutorial < ^newbie_survival_instructor_cut_tree) {
     ~mesbox("You cannot cut down this tree yet.|You must progress further in the tutorial.");
     return;
 } else {

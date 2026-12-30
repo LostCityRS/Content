@@ -1,7 +1,7 @@
 [if_button,gnomeball:com_6]
 if_close;
 if (p_finduid(uid) = true) {
-    if (loc_find(^gnomeball_goal_coord, gnome_goal) = true) {
+    if (loc_find(^gnomeball_goal_coord, goal_gnomeball_game) = true) {
         @gnomeball_shoot;
     }
 }
@@ -35,7 +35,7 @@ cam_lookat(coord, 250, 100, 100);
 p_delay(1);
 facesquare(loc_coord);
 anim(human_throw_gnomeball, 0);
-sound_synth(throw, 0, 10);
+sound_synth(throw, 1, 10);
 def_coord $land_coord = ~gnomeball_shoot_random(loc_coord);
 def_int $duration = ~coord_projectile(coord, $land_coord, gnomeball_travel, 40, 2, 41, 15, 0, 11, 5);
 
@@ -44,15 +44,15 @@ inv_delslot(worn, ^wearpos_rhand);
 p_delay(divide($duration, 30));
 if ($land_coord = loc_coord) {
     mes("and score!"); // aug 2004, https://youtu.be/LWfcA_C2bJY?si=1xvGzgrQ53VgBsAx&t=50
-    %gnomeball = min(add(max(%gnomeball, 0), 1), 5);
-    if (%gnomeball = 5) {
+    %score_gnomeball_game = min(add(max(%score_gnomeball_game, 0), 1), 5);
+    if (%score_gnomeball_game = 5) {
         mes("You win!");
         %gnomeball_owedball = ^true;
-        %gnomeball = 0;
+        %score_gnomeball_game = 0;
         stat_advance(ranged, 300);
         stat_advance(agility, 300);
     } else {
-        stat_advance(ranged, multiply(add(%gnomeball, 3), 10));
+        stat_advance(ranged, multiply(add(%score_gnomeball_game, 3), 10));
     }
     cam_moveto(movecoord(loc_coord, -5, 0, 2), 300, 10, 20);
     cam_lookat(movecoord(loc_coord, -7, 0, 5), 250, 10, 20);

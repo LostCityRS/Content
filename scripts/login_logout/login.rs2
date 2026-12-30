@@ -2,12 +2,12 @@
 mes("Welcome to RuneScape.");
 cam_reset;
 
-%music_mode = 1; // set to auto on login
-if (%game_brightness = 0) {
+%musicplay = 1; // set to auto on login
+if (%option_brightness = 0) {
     // sane defaults for game controls
-    %game_brightness = 2;
-    %music_volume = 2;
-    %sound_volume = 2;
+    %option_brightness = 2;
+    %option_music = 2;
+    %option_sounds = 2;
 }
 
 // register the soft timer that handles replenishing stats
@@ -24,7 +24,7 @@ settimer(general_macro_events, 500);
 // - https://youtu.be/T0ulsgorBkY?list=PLn23LiLYLb1Y3P9S9qZbijcJihiD416jT
 // - https://youtu.be/HwGAzcmvF9k?list=PLn23LiLYLb1Y3P9S9qZbijcJihiD416jT
 // npc spawns only after interface is closed
-queue(macro_event_login, 0);
+queue(macro_event_login, 0, 0);
 // so pk skulls persist after logging back in
 ~set_pk_skull_login;
 // so antifire persists after logging back in
@@ -49,15 +49,14 @@ if(inzone(movecoord(^grandtree_jail_coord, 0, 0, -2), movecoord(^grandtree_jail_
     ~grandtree_spawn_charlie;
 }
 
-if (%tutorial_progress < ^tutorial_complete & ~in_tutorial_island(coord) = true) {
-    ~update_bas;
+~update_all(inv_getobj(worn, ^wearpos_rhand));
+cam_reset;
+if (%tutorial < ^tutorial_complete & ~in_tutorial_island(coord) = true) {
     @start_tutorial;
 }
 ~initalltabs;
-~update_all(inv_getobj(worn, ^wearpos_rhand));
-cam_reset;
-queue(follower_login, 0);
-if (map_production = true) {
+queue(follower_login, 0, 0);
+if (map_live = true) {
     last_login_info;
 }
 
@@ -79,7 +78,7 @@ if_settab(friends, ^tab_friends);
 if_settab(ignore, ^tab_ignore);
 if_settab(logout, ^tab_logout);
 if_settab(controls, ^tab_player_controls);
-if (lowmemory = true) {
+if (lowmem = true) {
     if_settab(options_ld, ^tab_game_options);
     if_settab(music_ld, ^tab_musicplayer);
 } else {

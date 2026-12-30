@@ -17,8 +17,7 @@ if(map_members = ^true & inv_total(inv, trail_clue_hard_riddle017) > 0) {
         ~chatnpc("<p,goblinchat>That not right!");
         return;
     }
-    ~chatnpc("<p,goblinchat>Human do puzzle for me!");
-    ~give_trail_puzzle(trail_clue_hard_riddle017_puzzlebox, "Bentnoze has given you a puzzle box!");
+    ~give_trail_puzzle(trail_clue_hard_riddle017_puzzlebox, "<p,goblinchat>Human do puzzle for me!", "Bentnoze has given you a puzzle box!");
     return;
 }
 if (~quest_dragon_getting_map_parts = true & %dragon_goblin = ^quest_dragon_knows_about_goblin) {
@@ -33,7 +32,7 @@ if (~quest_dragon_getting_map_parts = true & %dragon_goblin = ^quest_dragon_know
     }
     ~chatplayer("<p,quiz>So how is life for the goblins?");
 }
-switch_int (%gobdip_progress) {
+switch_int (%goblinquest) {
     case 6 : @goblin_diplomacy_completed;
     case default : @goblin_diplomacy_greet_general_bentnoze;
 }

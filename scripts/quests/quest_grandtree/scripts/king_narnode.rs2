@@ -1,9 +1,9 @@
 [opnpc1,grandtree_narnode]
-if(coordy(npc_coord) > 0 & (%grandtree_progress <= ^grandtree_found_journal | %grandtree_progress > ^grandtree_released_prison)) {
+if(coordy(npc_coord) > 0 & (%grandtree < ^grandtree_found_journal | %grandtree > ^grandtree_released_prison)) {
     mes("The King doesn't seem interested in talking.");
     return;
 }
-switch_int(%grandtree_progress) {
+switch_int(%grandtree) {
     case ^grandtree_complete :
         ~chatplayer("<p,happy>Hello your highness!");
         ~chatnpc("<p,happy>Well, hello again Traveller! How are you?");
@@ -29,7 +29,7 @@ switch_int(%grandtree_progress) {
             ~chatnpc("<p,laugh>That's magic trees for you!");
             ~chatnpc("<p,happy>All the best Traveller and thanks again!");
             ~chatplayer("<p,happy>You too, your highness!");
-            queue(grandtree_quest_complete, 0);
+            queue(grandtree_quest_complete, 0, 0);
             return;
         }
         ~chatplayer("<p,sad>No sign of it so far.");
@@ -63,7 +63,7 @@ switch_int(%grandtree_progress) {
             ~.chatnpc("<p,neutral>Yes sir!");
             ~chatnpc("<p,sad>You have my full apologies Traveller!");
             ~chatnpc("<p,happy>And my gratitude!");
-            %grandtree_progress = ^grandtree_searching_daconia;
+            %grandtree = ^grandtree_searching_daconia;
             %daconia_rock_root = ~random_range(1, 15);
             ~chatnpc("<p,sad>A reward will have to wait though, the tree is still dying!|The guards are clearing Glough's rock supply now|but there must be more Daconia hidden somewhere in the roots!|Help us search, we have little time!");
         }
@@ -109,7 +109,7 @@ switch_int(%grandtree_progress) {
             ~objbox(grandtree_twigt, "The King has given you some twigs lashed together.", 250, 0, 0);
             ~chatnpc("<p,neutral>On the other hand, if Glough's right about the humans we will need an army of gnomes to protect ourselves. So I've decided to allow Glough to raise a mighty gnome army.");
             ~chatnpc("<p,angry>The Grand Tree's still slowly dying, if it is human sabotage we must respond!");
-            %grandtree_progress = ^grandtree_given_twigs;
+            %grandtree = ^grandtree_given_twigs;
             inv_del(inv, grandtree_invasionplans, 1);
             @narnode_add_twigs;
         }
@@ -158,7 +158,7 @@ switch_int(%grandtree_progress) {
         ~chatnpc("<p,neutral>Yes Glough really knows what he's doing.|The human has been detained until we know who else is involved.");
         ~chatnpc("<p,sad>Maybe Glough was right, maybe humans are invading!");
         ~chatplayer("<p,sad>I doubt it, can I speak to the prisoner?");
-        %grandtree_progress = ^grandtree_found_prisoner;
+        %grandtree = ^grandtree_found_prisoner;
         ~chatnpc("<p,neutral>Certainly. He's on the top level of the tree.|Be careful, it's a long way down!");
     case ^grandtree_relayed_message_narnode :
         ~chatnpc("<p,quiz>Hello Traveller, did you speak to Glough?");
@@ -215,9 +215,9 @@ switch_int(%grandtree_progress) {
                     p_delay($npc_dist);
                 }
                 npc_facesquare(movecoord(^narnode_trapdoor_coord, -1, 0, -1));
-                if(loc_find(movecoord(^narnode_trapdoor_coord, -1, 0, -1), loc_2446) = true) {
+                if(loc_find(movecoord(^narnode_trapdoor_coord, -1, 0, -1), grandtree_trapdoorunder) = true) {
                     // Temp note: dur does not need updated ? @indio
-                    loc_change(loc_2445, 10);
+                    loc_change(grandtree_trapdooropen, 10);
                 }
                 npc_say("Down here.");
                 ~forcewalk(movecoord(^narnode_trapdoor_coord, 0, 0, -1));
@@ -297,8 +297,8 @@ switch_int(~p_choice2("I'm sorry, I don't want to get involved.", 1, "I'd be hap
         ~objbox(grandtree_translationbook, "The king has given you a translation book.", 250, 0, divide(^objbox_height, 2));
         ~chatplayer("<p,quiz>What is it?");
         ~chatnpc("<p,neutral>It's a translation book, you'll need it to translate what Hazelmere says. Do that carefully! His words are our only hope! You'll find his dwellings high upon a towering hill, on an island east of Yanille.");
-        %grandtree_progress = ^grandtree_started;
-        ~send_quest_progress(questlist:grandtree, %grandtree_progress, ^grandtree_complete);
+        %grandtree = ^grandtree_started;
+        ~send_quest_progress(questlist:grandtree, %grandtree, ^grandtree_complete);
         inv_add(inv, grandtree_barksample, 1);
         inv_add(inv, grandtree_translationbook, 1);
         @grandtree_narnode_back_up;
@@ -404,7 +404,7 @@ switch_int(~p_choice4("All with be fine on the third night.", 1, "You must wait 
 ~chatnpc("<p,neutral>Hazelmere created the Daconia stones. They are a safety measure, in case the tree grew out of control. They're the only thing that can kill the tree.");
 ~chatnpc("<p,shock>This is terrible! The stones must be recovered!");
 ~chatplayer("<p,quiz>Can I help?");
-%grandtree_progress = ^grandtree_relayed_message_narnode;
+%grandtree = ^grandtree_relayed_message_narnode;
 ~chatnpc("<p,neutral>First I must warn the tree guardians. Please, could you tell the chief tree guardian Glough. He lives in a tree house just in front of the Grand Tree.");
 ~chatnpc("<p,neutral>If he's not there he will be at his girlfriend Anita's place. Meet me back here once you've told him.");
 ~chatplayer("<p,neutral>OK! I'll be back soon.");
@@ -417,7 +417,7 @@ switch_int(~p_choice4("All with be fine on the third night.", 1, "You must wait 
 [label,narnode_trust_glough]
 ~chatplayer("<p,neutral>I don't think you can trust Glough, your highness. He seems to have an unnatural hatred for humans.");
 ~chatnpc("<p,neutral>I know he can be a bit extreme at times. But he's the best tree guardian I have, he has made the gnomes paranoid about humans though.");
-%grandtree_progress = ^grandtree_released_prison;
+%grandtree = ^grandtree_released_prison;
 ~chatnpc("<p,neutral>I'm afraid Glough has placed guards on the front gate to stop you escaping! Let my glider pilot fly you away until things calm down around here.");
 ~chatplayer("<p,neutral>Well, OK.");
 ~chatnpc("<p,sad>I'm sorry again Traveller!");

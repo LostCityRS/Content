@@ -4,10 +4,10 @@ obj_add(coord, zamorak_cape, 1, 100);
 
 [debugproc,test_sail](int $var)
 if(p_finduid(uid) = false) return;
-%boat_takeoff = $var;
+%journey_number = $var;
 // todo: should com_0 be set to "You sail to <$place_name>."?
 if_openmain(ship_journey);
-midi_jingle(^sailing_journey_jingle, ^sailing_journey_jingle_millis);
+midi_jingle("sailing journey");
 
 [debugproc,objbox](obj $obj)
 if (p_finduid(uid) = true) {

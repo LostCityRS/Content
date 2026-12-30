@@ -1,6 +1,6 @@
 [opheldu,ground_bat_bones]
 if(last_useitem = vial_water | last_useitem = guamvial | last_useitem = jangervial) {
-  if(%itwatchtower_progress < ^itwatchtower_learned_potion) { // this check is also one way
+  if(%itwatchtower < ^itwatchtower_learned_potion) { // this check is also one way
     ~chatplayer("<p,confused>Hmmm. Perhaps I shouldn't try and mix these items together. It might have unpredictable results...");
     return;
   }
@@ -10,7 +10,7 @@ if(last_useitem = vial_water | last_useitem = guamvial | last_useitem = jangervi
 
 [opheldu,jangerberries]
 if(last_useitem = vial_water | last_useitem = guamvial) {
-    if(%itwatchtower_progress < ^itwatchtower_learned_potion) {
+    if(%itwatchtower < ^itwatchtower_learned_potion) {
         ~chatplayer("<p,confused>Hmm, perhaps I shouldn't mix these together. It might have unpredictable results...");
         return;
     }
@@ -97,5 +97,5 @@ inv_del(inv, $solvent, 1);
 inv_add(inv, vial_empty, 1);
 anim(human_explodingvial, 0);
 spotanim_pl(explodingvial, 92, 0);
-sound_synth(explosion, 0, 0);
+sound_synth(explosion, 1, 0);
 ~damage_self(5);

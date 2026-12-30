@@ -1,6 +1,6 @@
 [apnpc1,grandtree_charlie]
 // no range 
-switch_int(%grandtree_progress) {
+switch_int(%grandtree) {
     case ^grandtree_found_invasion_plans :
         ~chatplayer("<p,angry>You were right! I searched Glough's chest and found some invasion plans!");
         ~chatnpc("<p,angry>Go to the King and tell him! Finally you have proof. Surely King Narnode will belive you now and set me free!"); // typo is authentic // https://chisel.weirdgloop.org/dialogue/content/95838
@@ -17,7 +17,7 @@ switch_int(%grandtree_progress) {
         ~chatplayer("<p,quiz>Where does she live?");
         ~chatnpc("<p,neutral>Just west of the toad swamp.");
         ~chatplayer("<p,neutral>OK, I'll see what I can find.");
-        %grandtree_progress = ^grandtree_clue_charlie; // OSRS increments this earlier
+        %grandtree = ^grandtree_clue_charlie; // OSRS increments this earlier
     case ^grandtree_released_prison :
         ~chatplayer("<p,sad>I can't figure this out Charlie!");
         ~chatnpc("<p,neutral>Go and see the foreman in the Karamja jungle, there's a shipyard there, you might find some clues. Don't forget the password is Ka-Lu-Min; if they realise that you're not working for Glough there'll be trouble!");
@@ -47,7 +47,7 @@ switch_int(%grandtree_progress) {
         ~chatnpc("<p,neutral>Glough paid me to go to this gnome on a hill.|I gave the gnome a seal and he gave me|some rocks to give to Glough.");
         ~chatnpc("<p,sad>I've been doing it for weeks, this time though Glough locked me up here! I just don't understand it.");
         ~chatplayer("<p,angry>Sounds like Glough is hiding something!");
-        %grandtree_progress = ^grandtree_spoken_prisoner;
+        %grandtree = ^grandtree_spoken_prisoner;
         ~chatnpc("<p,neutral>I don't know what he's up to. If you want to find out you'd better search his home.");
         ~chatplayer("<p,neutral>OK. Thanks Charlie.");
         ~chatnpc("<p,neutral>Good luck!");
@@ -75,8 +75,8 @@ if_close;
 // can't use door proc here since it opens incorrectly (notice the lock side)
 if(loc_find(movecoord(coord, 1, 0, 0), grandtree_prisondoor) = true) {
     // Temp note: dur updated
-    loc_add(loc_coord, loc_1546, 1, loc_shape, 7);
-    sound_synth(locked, 0, 0);
+    loc_add(loc_coord, prisondoor, 1, loc_shape, 7);
+    sound_synth(locked, 1, 0);
 } 
 p_teleport(movecoord(coord, 1, 0, 0));
 p_delay(2); // 3t

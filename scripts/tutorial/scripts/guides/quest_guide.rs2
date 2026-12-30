@@ -1,5 +1,5 @@
 [opnpc1,newbie_quest_instructor]
-switch_int(%tutorial_progress) {
+switch_int(%tutorial) {
     case ^newbie_quest_instructor_start : @newbie_quest_instructor_start;
     case ^newbie_quest_instructor_open_menu : @newbie_quest_instructor_menu_not_opened;
     case ^newbie_quest_instructor_opened_menu : @newbie_quest_instructor_journal_info;
@@ -7,14 +7,15 @@ switch_int(%tutorial_progress) {
 }
 
 [label,newbie_quest_instructor_start]
-~chatnpc("<p,neutral>Ah... welcome adventurer. I'm here to tell you all about|quests. Let's start by opening the quest side panel.");
-%tutorial_progress = ^newbie_quest_instructor_open_menu;
+// https://i.imgur.com/TY5cffC.png
+~chatnpc("<p,neutral>Ah... welcome adventurer. I'm here to tell|you all about quests. Let's start by opening|the quest side panel.");
+%tutorial = ^newbie_quest_instructor_open_menu;
 ~set_tutorial_progress;
 
 [label,newbie_quest_instructor_journal_info]
 ~chatnpc("<p,neutral>Now you have the journal open I'll tell you a bit about|it. As you see at the moment all the quests are shown|in red, a quest shown in red is unstarted.");
 ~newbie_quest_instructor_journal_info_no_intro;
-%tutorial_progress = ^newbie_quest_instructor_finished;
+%tutorial = ^newbie_quest_instructor_finished;
 ~set_tutorial_progress;
 
 [proc,newbie_quest_instructor_journal_info_no_intro]
@@ -43,5 +44,5 @@ if ($choice = 1) {
 
 [proc,set_hint_icon_newbie_quest_instructor]
 if (npc_find(0_48_48_12_52, newbie_quest_instructor, 10, 0) = true) {
-    hint_npc(npc_uid);
+    hint_npc;
 }

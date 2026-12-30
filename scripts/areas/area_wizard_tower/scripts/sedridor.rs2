@@ -1,13 +1,13 @@
 [opnpc1,head_wizard]
 ~chatnpc("<p,neutral>Welcome adventurer, to the world renowned|Wizards' Tower. How may I help you?");
 // we don't support teleporting until the quest is complete
-if(%runemysteries_progress = ^runemysteries_not_started) {
-    @multi2("Nothing thanks, I'm just looking around.", @head_wizard_nothing, "What are you doing down here?", @head_wizard_2);
-} else if(%runemysteries_progress = ^runemysteries_started) {
+if(%runemysteries = ^runemysteries_not_started) {
+    @multi2("Nothing thanks, I'm just looking around.", head_wizard_nothing, "What are you doing down here?", head_wizard_2);
+} else if(%runemysteries = ^runemysteries_started) {
     @rune_mysteries;
-} else if(%runemysteries_progress = ^runemysteries_given_talisman) {
+} else if(%runemysteries = ^runemysteries_given_talisman) {
     @head_wizard_incredible;
-} else if(%runemysteries_progress = ^runemysteries_received_package) {
+} else if(%runemysteries = ^runemysteries_received_package) {
     if(~obj_gettotal(research_package) = 0) {
         ~chatplayer("<p,sad>...I lost the package you gave me.");
         ~chatnpc("<p,shock>You WHAT?");
@@ -21,15 +21,15 @@ if(%runemysteries_progress = ^runemysteries_not_started) {
         ~chatnpc("<p,neutral>Well, please do so as soon as possible. Remember: to get to Varrock, head due North, through Draynor Village, around Draynor Manor, and then head East when");
         ~chatnpc("<p,neutral>you get to the Barbarian village. The man you seek is named Aubury, and he owns the rune shop there. It is vital he receives this package.");
     }
-} else if(%runemysteries_progress = ^runemysteries_given_package) {
+} else if(%runemysteries = ^runemysteries_given_package) {
     ~chatnpc("<p,neutral>Ah, <displayname()>. How goes your quest? Have you delivered the research notes to my friend Aubury yet?");
     ~chatplayer("<p,neutral>Yes, I have.");
     ~chatnpc("<p,quiz>And did he give you anything in return?");
     ~chatplayer("<p,confused>No... he told me to go back after he'd had a quick look at the research you sent him.");
     ~chatnpc("<p,confused>I think perhaps you should go and speak to him again then, adventurer.");
-} else if(%runemysteries_progress = ^runemysteries_received_notes) {
+} else if(%runemysteries = ^runemysteries_received_notes) {
     @head_wizard_notes;
-} else if(%runemysteries_progress = ^runemysteries_complete) {
+} else if(%runemysteries = ^runemysteries_complete) {
     
     def_int $option = ~p_choice2("Nothing thanks, I'm just looking around.", 1, "Can you teleport me to the Rune Essence?", 2);
     if ($option = 1) {
@@ -46,7 +46,7 @@ if(%runemysteries_progress = ^runemysteries_not_started) {
 
 [opnpcu,head_wizard]
 // no air talisman interaction i'm assuming since osrs dialogue is streamlined here (it starts from beginning in osrs)
-if(last_useitem = research_notes & %runemysteries_progress = ^runemysteries_received_notes) @head_wizard_notes;
+if(last_useitem = research_notes & %runemysteries = ^runemysteries_received_notes) @head_wizard_notes;
 ~displaymessage(^dm_default);
 
 [label,rune_mysteries]
@@ -104,7 +104,7 @@ if (inv_total(inv, air_talisman) = 0) {
     return;
 }
 inv_del(inv, air_talisman, 1);
-%runemysteries_progress = ^runemysteries_given_talisman;
+%runemysteries = ^runemysteries_given_talisman;
 ~mesbox("You hand the Talisman to the wizard.");
 @head_wizard_incredible;
 
@@ -126,7 +126,7 @@ if ($option = 1) {
     // inv check seems to be added with OSRS rework
     ~mesbox("The head wizard gives you a package.");
     inv_add(inv, research_package, 1);
-    %runemysteries_progress = ^runemysteries_received_package;
+    %runemysteries = ^runemysteries_received_package;
     ~chatnpc("<p,neutral>Best of luck with your quest, <displayname()>.");
 } else if ($option = 2) {
     ~chatplayer("<p,neutral>No, I'm busy.");
@@ -177,4 +177,4 @@ if(inv_total(inv, research_notes) = 0) {
 ~mesbox("You hand the head wizard the research notes.|He hands you back the Air Talisman.");
 inv_del(inv, research_notes, 1);
 inv_add(inv, air_talisman, 1);
-queue(rune_mysteries_complete, 0);
+queue(rune_mysteries_complete, 0, 0);

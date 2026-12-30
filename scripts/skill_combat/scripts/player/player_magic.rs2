@@ -18,7 +18,7 @@ p_opnpct(db_getfield($spell_data, magic_spell_table:spellcom, 0));
 
 // osrs's opnpct triggers are unused
 [apnpct,magic:wind_strike]
-if (%tutorial_progress < ^tutorial_complete) {
+if (~in_tutorial_island(coord) = true) {
    ~pvm_tutorial_spell(^wind_strike);
 } else {
    ~pvm_default_spell(^wind_strike);
@@ -77,11 +77,7 @@ if (~pvm_debuff_allowed($spell_data) = false) {
 def_int $duration = ~pvm_spell_cast($spell_data);
 // if player DOESNT splash:
 if (~player_npc_hit_roll(^magic_style) = true) {
-    def_int $maxhit = ~magic_spell_maxhit($spell_data);
-    if (npc_type = count_draynor & inv_total(inv, garlic) > 0) {
-        $maxhit = add($maxhit, 1);
-    }
-    ~pvm_spell_success($spell_data, $maxhit, $duration);
+    ~pvm_spell_success($spell_data, ~magic_spell_maxhit($spell_data), $duration);
     ~pvm_stat_change_effect($spell_data);
     ~pvm_freeze_effect($spell_data);
 } else {
@@ -192,21 +188,9 @@ if (%damagestyle = ^style_melee_defensive) { // check varp directly
 // play spell success sound
 sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
 // roll 0-maxhit
-def_int $damage = randominc(min($maxhit, npc_param(max_dealt)));
-if(npc_type = salarin_the_twisted) {
-    def_int $spell = db_getfield($spell_data, magic_spell_table:spell, 0);
-    // strike spells are the only way to damage salarin the twisted, the damage is fixed 9-12
-    switch_int ($spell) {
-        case ^wind_strike : $damage = 9;
-        case ^water_strike : $damage = 10;
-        case ^earth_strike : $damage = 11;
-        case ^fire_strike : $damage = 12;
-    }
-}
-else if (npc_type = chronozon) {
-    def_int $spell = db_getfield($spell_data, magic_spell_table:spell, 0);
-    ~chronozon_spell($spell);
-}
+def_int $spell = db_getfield($spell_data, magic_spell_table:spell, 0);
+def_int $damage = ~pvm_magic_damage($spell, $maxhit);
+
 // if maxhit is defined then damage npc
 ~npc_retaliate(calc($duration / 30 + 1)); // delayed an extra tick in osrs
 if ($maxhit ! null) {
@@ -218,7 +202,7 @@ if ($maxhit ! null) {
     // npc_anim(npc_param(defend_anim), $duration); // delay npc this tick
     // npc sound
     if (npc_param(defend_sound) ! null) {
-        sound_synth(npc_param(defend_sound), 0, $duration); // delay 1 client tick for the hit queue
+        sound_synth(npc_param(defend_sound), 1, $duration); // delay 1 client tick for the hit queue
     }
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience($damagestyle, $damage_capped, %npc_combat_xp_multiplier);

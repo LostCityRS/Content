@@ -34,7 +34,7 @@ if (~npc_check_notcombat_self = false) {
 anim(%com_defendanim, 0);
 npc_anim(npc_param(attack_anim), 0);
 if (npc_param(attack_sound) ! null) {
-    sound_synth(npc_param(attack_sound), 0, 0);
+    sound_synth(npc_param(attack_sound), 1, 0);
 }
 ~count_draynor_garlic;
 ~npc_meleeattack;
@@ -75,8 +75,8 @@ anim(human_stake, 0);
 npc_setmode(none);
 npc_walk(npc_coord);
 npc_queue(4, 0, 0);
-if (%vampire_progress < ^vampire_complete) {
-    queue(quest_vampire_complete, 3);
+if (%vampire < ^vampire_complete) {
+    queue(quest_vampire_complete, 3, 0);
 }
 
 [ai_timer,count_draynor]

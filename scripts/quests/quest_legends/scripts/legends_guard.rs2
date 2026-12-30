@@ -15,7 +15,7 @@ p_delay(1);
 @legends_guard_start;
 
 [label,legends_guard_start]
-if (%legends_progress = ^legends_complete) {
+if (%legendsquest = ^legends_complete) {
     // In OSRS, these first two chatnpcs don't have a pause button and continue automatically after a delay.
     // We don't have a good way of doing this afaik (can hide the text on "click here to continue" but it can
     // still be clicked to trigger "Please wait"), so this behaviour is a guess.
@@ -25,8 +25,8 @@ if (%legends_progress = ^legends_complete) {
     ~chatnpc("<p,neutral>Legends Guild Member Approaching!");
     ~chatnpc("<p,neutral>Welcome <text_gender("Sir", "Madam")>! I hope you enjoy your time in the Legends' Guild.");
 }
-else if (%legends_progress = ^legends_not_started) {
-    ~chatnpc("<p,neutral>Yes <text_gender("sir", "ma'am")>, how can I help you?");
+else if (%legendsquest = ^legends_not_started) {
+    ~chatnpc("<p,neutral>Yes <text_gender("Sir", "Ma'am")>, how can I help you?");
     @multi4("What is this place?", legends_guard_what,
             "How do I get in here?", legends_guard_how,
             "Can I speak to someone in charge?", legends_guard_charge,
@@ -47,10 +47,10 @@ else {
 [label,legends_guard_eligible]
 ~chatplayer("<p,neutral>Can I go on the quest?");
 ~mesbox("The guard gets out a scroll of paper and starts looking through it.");
-if (%crest_progress >= ^crest_complete & %hero_progress >= ^hero_complete & 
-    %zombiequeen_progress >= ^zombiequeen_complete & %upass_progress >= ^upass_complete & 
-    %waterfall_progress >= ^waterfall_complete) {
-    if (%questpoints >= ^legends_required_questpoints) {
+if (%crestquest >= ^crest_complete & %heroquest >= ^hero_complete & 
+    %zombiequeen >= ^zombiequeen_complete & %upass >= ^upass_complete & 
+    %waterfall_quest >= ^waterfall_complete) {
+    if (%qp >= ^legends_required_questpoints) {
         ~chatnpc("<p,neutral>Well, it looks as if you are eligible for the quest. Grand Vizier Erkle will give you the details about the quest. You can go and talk to him about it if you like?");
             @multi3("Who is Grand Vizier Erkle?", legends_guard_who,
                     "Yes, I'd like to talk to Grand Vizier Erkle.", legends_guard_enter,
@@ -61,7 +61,7 @@ if (%crest_progress >= ^crest_complete & %hero_progress >= ^hero_complete &
     }
 }
 else {
-    if (%questpoints >= ^legends_required_questpoints) {
+    if (%qp >= ^legends_required_questpoints) {
         ~chatnpc("<p,sad>I'm very sorry but you need to complete more quests before you can go on this quest.");
     }
     else {
@@ -79,30 +79,32 @@ else {
 
 [label,legends_guard_open_gate]
 if_close;
-if(%temp > 0) { // if you had started the dialogue by clicking on the gate, it will open as a standard gate
-    ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), sub(%temp, 1), grate_open);
+// if you had started the dialogue by clicking on the gate, it will open as a standard gate
+if(%temp = 2 & loc_find(^legends_guild_gate_east_coord, legendsguildgater) = true) {
+    ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), ^right, grate_open);
     return;
 }
-if (loc_find(^legends_guild_gate_west_coord, legends_gate_west) = true) {
-    def_coord $inside_dest = ^legends_guild_gate_dest_in_coord;
-    if (coord ! loc_coord) {
-        // If you're not right next to the gate: sends you two steps away, then opens gate
-        // and triggers walk to left inside tile on same tick. Always starts on right outside
-        // tile and finishes on left inside tile.
-        def_coord $player_coord = coord;
-        // https://youtu.be/Lid8enDEF_U?si=_WsthPuYw2_-MSwZ&t=256, will always walk, use forcemove
-        ~forcemove(^legends_guild_gate_dest_out_coord);
-        p_delay(0);
-    }
-    else {
-        // If you are right next to it, you just go in straight away and don't cross sides.
-        $inside_dest = movecoord(coord, 0, 0, 1);
-    }
-    sound_synth(grate_open, 0, 0);
-    ~open_double_doors_left(2, double_door_open_and_close_right, null);
-    // 2 tile p_teleport (OSRS)
-    p_teleport($inside_dest);
+if(%temp = 1 & loc_find(^legends_guild_gate_west_coord, legendsguildgatel) = true) {
+    ~open_and_close_double_door2(~check_axis(coord, loc_coord, loc_angle), ^left, grate_open);
+    return;
 }
+
+def_coord $inside_dest = ^legends_guild_gate_dest_in_coord;
+if (coord ! ^legends_guild_gate_west_coord) {
+    // If you're not right next to the gate: sends you two steps away, then opens gate
+    // and triggers walk to left inside tile on same tick. Always starts on right outside
+    // tile and finishes on left inside tile.
+    // https://youtu.be/Lid8enDEF_U?si=_WsthPuYw2_-MSwZ&t=256, will always walk, use forcemove
+    ~forcemove(^legends_guild_gate_dest_out_coord);
+    p_delay(0);
+} else {
+    // If you are right next to it, you just go in straight away and don't cross sides.
+    $inside_dest = movecoord(coord, 0, 0, 1);
+}
+sound_synth(grate_open, 1, 0);
+if (loc_find(^legends_guild_gate_west_coord, legendsguildgatel) = true) ~open_double_doors_left(3, double_door_open_and_close_right, null);
+// 2 tile p_teleport (OSRS)
+p_teleport($inside_dest);
 
 [label,legends_guard_enter]
 ~chatplayer("<p,neutral>Yes, I'd like to talk to Grand Vizier Erkle.");
@@ -122,27 +124,27 @@ if (loc_find(^legends_guild_gate_west_coord, legends_gate_west) = true) {
 def_int $incomplete_count = 0;
 def_string $quest_name = "";
 def_string $incomplete_quests = "";
-if (%hero_progress < ^hero_complete) {
+if (%heroquest < ^hero_complete) {
     $quest_name = "Heroes' Quest, ";
     $incomplete_count = add($incomplete_count, 1);
     $incomplete_quests = append($incomplete_quests, $quest_name);
 }
-if (%crest_progress < ^crest_complete) {
+if (%crestquest < ^crest_complete) {
     $quest_name = "Family Crest, ";
     $incomplete_count = add($incomplete_count, 1);
     $incomplete_quests = append($incomplete_quests, $quest_name);
 }
-if (%zombiequeen_progress < ^zombiequeen_complete) {
+if (%zombiequeen < ^zombiequeen_complete) {
     $quest_name = "Shilo Village, ";
     $incomplete_count = add($incomplete_count, 1);
     $incomplete_quests = append($incomplete_quests, $quest_name);
 }
-if (%upass_progress < ^upass_complete) {
+if (%upass < ^upass_complete) {
     $quest_name = "Underground Pass, ";
     $incomplete_count = add($incomplete_count, 1);
     $incomplete_quests = append($incomplete_quests, $quest_name);
 }
-if (%waterfall_progress < ^waterfall_complete) {
+if (%waterfall_quest < ^waterfall_complete) {
     $quest_name = "Waterfall Quest, ";
     $incomplete_count = add($incomplete_count, 1);
     $incomplete_quests = append($incomplete_quests, $quest_name);
@@ -156,7 +158,7 @@ else {
     $incomplete_quests = append($incomplete_quests, append(" and ", ~string_removeright($quest_name, 2)));
     ~chatnpc("<p,neutral>Well, you'll need to complete the following quests: <$incomplete_quests>.");
 }
-if (%questpoints < ^legends_required_questpoints) {
+if (%qp < ^legends_required_questpoints) {
     ~chatnpc("<p,neutral>You also need a total of 107 quest points.");
 }
 else {
@@ -165,7 +167,7 @@ else {
 ~chatnpc("<p,neutral>They don't call it the Legends Guild for nothing you know! Best of luck if you intend to become a member!");
 
 [proc,legends_guard_missing_qp]()(string)
-def_int $qp_needed = calc(^legends_required_questpoints - %questpoints);
+def_int $qp_needed = calc(^legends_required_questpoints - %qp);
 if($qp_needed = 1) {
     return ("one more quest point");
 }

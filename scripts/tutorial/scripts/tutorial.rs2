@@ -46,7 +46,7 @@ if_settab(null, ^tab_musicplayer);
 ~tutorial_set_active_tabs;
 ~tutorial_set_npc_hints;
 
-if (%tutorial_progress = ^newbie_basics_instructor_start) {
+if (%tutorial = ^newbie_basics_instructor_start) {
     p_telejump(0_48_48_22_34);
     if_openmain(player_kit);
     allowdesign(true);
@@ -55,77 +55,77 @@ if (%tutorial_progress = ^newbie_basics_instructor_start) {
 @music_playbyregion(coord);
 
 [proc,tutorial_set_active_tabs]
-if (%tutorial_progress > ^newbie_basics_instructor_start) {
-    if (lowmemory = true) {
+if (%tutorial > ^newbie_basics_instructor_start) {
+    if (lowmem = true) {
         if_settab(options_ld, ^tab_game_options);
     } else {
         if_settab(options, ^tab_game_options);
     }
 }
 
-if (%tutorial_progress > ^newbie_survival_instructor_open_inventory) {
+if (%tutorial > ^newbie_survival_instructor_open_inventory) {
     inv_transmit(inv, inventory:inv);
     if_settab(inventory, ^tab_inventory);
 }
 
-if (%tutorial_progress > ^newbie_survival_instructor_open_skill_menu) {
+if (%tutorial > ^newbie_survival_instructor_open_skill_menu) {
     if_settab(stats, ^tab_skills);
 }
 
-if (%tutorial_progress > ^newbie_cook_instructor_baked_bread) {
-    if (lowmemory = true) {
+if (%tutorial > ^newbie_cook_instructor_baked_bread) {
+    if (lowmem = true) {
         if_settab(music_ld, ^tab_musicplayer);
     } else {
         if_settab(music, ^tab_musicplayer);
     }
 }
 
-if (%tutorial_progress > ^newbie_cook_instructor_opened_music_tab) {
+if (%tutorial > ^newbie_cook_instructor_opened_music_tab) {
     ~update_weight; // update weight
     if_settab(controls, ^tab_player_controls);
 }
 
-if (%tutorial_progress > ^newbie_quest_instructor_open_menu) {
+if (%tutorial > ^newbie_quest_instructor_open_menu) {
     ~update_questlist;
     if_settab(questlist, ^tab_quest_journal);
 }
 
 
-if (%tutorial_progress > ^newbie_combat_instructor_wielding_weapons) {
+if (%tutorial > ^newbie_combat_instructor_wielding_weapons) {
     ~update_bonuses; // update bonuses if
     inv_transmit(worn, wornitems:wear);
     if_settab(wornitems, ^tab_wornitems);
 }
 
-if (%tutorial_progress > ^newbie_combat_instructor_open_combat_interface) {
+if (%tutorial > ^newbie_combat_instructor_open_combat_interface) {
     ~update_weapon_category(inv_getobj(worn, ^wearpos_rhand));
 }
 
-if (%tutorial_progress > ^brother_noob_open_prayer_tab) {
+if (%tutorial > ^brother_noob_open_prayer_tab) {
     if_settab(prayer, ^tab_prayer);
 }
 
-if (%tutorial_progress > ^brother_noob_after_prayer_tab) {
+if (%tutorial > ^brother_noob_after_prayer_tab) {
     if_settab(friends, ^tab_friends);
 }
 
-if (%tutorial_progress > ^brother_noob_open_friends_tab) {
+if (%tutorial > ^brother_noob_open_friends_tab) {
     if_settab(ignore, ^tab_ignore);
 }
 
-if (%tutorial_progress > ^tutorial_open_magic_tab) {
+if (%tutorial > ^tutorial_open_magic_tab) {
     if_settab(magic, ^tab_magic);
 }
 
 [proc,tutorial_set_npc_hints]
-if (%tutorial_progress = ^newbie_survival_instructor_fish_shrimps) {
+if (%tutorial = ^newbie_survival_instructor_fish_shrimps) {
     if (npc_findexact(0_48_48_29_20, 0_48_48_newbiefishing) = true) {
-        hint_npc(npc_uid);
+        hint_npc;
     }
 }
 
-if (%tutorial_progress = ^newbie_combat_instructor_during_attacking_melee
-    | %tutorial_progress = ^newbie_combat_instructor_before_attacking_ranged) {
+if (%tutorial = ^newbie_combat_instructor_during_attacking_melee
+    | %tutorial = ^newbie_combat_instructor_before_attacking_ranged) {
     ~set_hint_icon_giant_rat;
 }
 
@@ -134,49 +134,49 @@ if (%tutorial_progress = ^newbie_combat_instructor_during_attacking_melee
 if_close;
 
 [if_close,player_kit]
-queue(tutorial_designed_character, 0);
+queue(tutorial_designed_character, 0, 0);
 
 [queue,tutorial_designed_character]
-%tutorial_progress = ^newbie_basics_instructor_designed_character;
+%tutorial = ^newbie_basics_instructor_designed_character;
 allowdesign(false);
 
 [tutorial,_]
-if (%tutorial_progress = 2) {
-    %tutorial_progress = 3;
+if (%tutorial = 2) {
+    %tutorial = 3;
     ~tutorial_step_player_controls_left_click;
-} else if (%tutorial_progress = ^newbie_survival_instructor_open_inventory) {
+} else if (%tutorial = ^newbie_survival_instructor_open_inventory) {
     inv_add(inv, bronze_axe, 1);
     inv_add(inv, tinderbox, 1);
-    %tutorial_progress = ^newbie_survival_instructor_cut_tree;
-} else if (%tutorial_progress = ^newbie_survival_instructor_open_skill_menu) {
-    %tutorial_progress = ^newbie_survival_instructor_opened_skill_menu;
-} else if (%tutorial_progress = ^newbie_cook_instructor_baked_bread) {
-    %tutorial_progress = ^newbie_cook_instructor_opened_music_tab;
-} else if (%tutorial_progress = ^newbie_cook_instructor_completed) {
-    %tutorial_progress = ^tutorial_open_player_controls;
-} else if(%tutorial_progress = ^newbie_quest_instructor_open_menu) {
-    %tutorial_progress = ^newbie_quest_instructor_opened_menu;
-} else if (%tutorial_progress = ^newbie_combat_instructor_wielding_weapons) {
-    %tutorial_progress = ^newbie_combat_instructor_worn_inventory;
-} else if (%tutorial_progress = ^newbie_combat_instructor_open_combat_interface) {
-    %tutorial_progress = ^newbie_combat_instructor_opened_combat_interface;
-} else if (%tutorial_progress = ^brother_noob_open_prayer_tab) {
-    %tutorial_progress = ^brother_noob_opened_prayer_tab;
-} else if (%tutorial_progress = ^brother_noob_after_prayer_tab) {
-    %tutorial_progress = ^brother_noob_open_friends_tab;
-} else if (%tutorial_progress = ^brother_noob_open_friends_tab) {
-    %tutorial_progress = ^brother_noob_after_friends_tab;
-} else if (%tutorial_progress = ^tutorial_open_magic_tab) {
-    %tutorial_progress = ^tutorial_opened_magic_tab;
+    %tutorial = ^newbie_survival_instructor_cut_tree;
+} else if (%tutorial = ^newbie_survival_instructor_open_skill_menu) {
+    %tutorial = ^newbie_survival_instructor_opened_skill_menu;
+} else if (%tutorial = ^newbie_cook_instructor_baked_bread) {
+    %tutorial = ^newbie_cook_instructor_opened_music_tab;
+} else if (%tutorial = ^newbie_cook_instructor_completed) {
+    %tutorial = ^tutorial_open_player_controls;
+} else if(%tutorial = ^newbie_quest_instructor_open_menu) {
+    %tutorial = ^newbie_quest_instructor_opened_menu;
+} else if (%tutorial = ^newbie_combat_instructor_wielding_weapons) {
+    %tutorial = ^newbie_combat_instructor_worn_inventory;
+} else if (%tutorial = ^newbie_combat_instructor_open_combat_interface) {
+    %tutorial = ^newbie_combat_instructor_opened_combat_interface;
+} else if (%tutorial = ^brother_noob_open_prayer_tab) {
+    %tutorial = ^brother_noob_opened_prayer_tab;
+} else if (%tutorial = ^brother_noob_after_prayer_tab) {
+    %tutorial = ^brother_noob_open_friends_tab;
+} else if (%tutorial = ^brother_noob_open_friends_tab) {
+    %tutorial = ^brother_noob_after_friends_tab;
+} else if (%tutorial = ^tutorial_open_magic_tab) {
+    %tutorial = ^tutorial_opened_magic_tab;
     if (npc_find(0_49_48_5_17, newbie_magic_instructor, 10, 0) = true) {
-        hint_npc(npc_uid);
+        hint_npc;
         @newbie_magic_instructor_opened_tab;
     }
 }
 ~set_tutorial_progress;
 
 [proc,set_tutorial_progress]
-switch_int(%tutorial_progress) {
+switch_int(%tutorial) {
     // Runescape Guide's House
     case ^newbie_basics_instructor_start,
         ^newbie_basics_instructor_designed_character : ~tutorial_step_getting_started;
@@ -261,20 +261,19 @@ switch_int(%tutorial_progress) {
     case ^tutorial_unsuccessful_wind_strike : ~tutorial_cast_wind_strike_splash;
     case ^tutorial_successful_wind_strike : ~tutorial_cast_wind_strike_success;
     case ^newbie_magic_instructor_finished : ~tutorial_cast_wind_strike_success;
-    case default : ~tutorialstep("Oops! Unhandled Tutorial Step.", "Please contact a server admin for assistance.||tutorial_progress value <tostring(%tutorial_progress)>");
+    case default : ~tutorialstep("Oops! Unhandled Tutorial Step.", "Please contact a server admin for assistance.||tutorial_progress value <tostring(%tutorial)>");
 }
 
 [label,tutorial_island_equip](int $slot)
-if (%tutorial_progress < ^newbie_combat_instructor_worn_inventory) {
-    ~mesbox("You'll be told how to equip items later.");
-    return;
-}
-
-def_obj $weapon = inv_getobj(inv, $slot);
-
-if (%tutorial_progress = ^newbie_combat_instructor_worn_inventory & $weapon = bronze_dagger) {
-    %tutorial_progress = ^newbie_combat_instructor_dagger_equipped;
-    ~set_tutorial_progress;
+if (~in_tutorial_island(coord) = true) {
+    if (%tutorial < ^newbie_combat_instructor_worn_inventory) {
+        ~mesbox("You'll be told how to equip items later.");
+        return;
+    }
+    if (%tutorial = ^newbie_combat_instructor_worn_inventory & inv_getobj(inv, $slot) = bronze_dagger) {
+        %tutorial = ^newbie_combat_instructor_dagger_equipped;
+        ~set_tutorial_progress;
+    }
 }
 
 @levelrequire_attack(1, $slot);
@@ -297,7 +296,7 @@ stat_advance($skill, $xp);
 tut_close();
 if_close;
 
-%tutorial_progress = ^tutorial_complete;
+%tutorial = ^tutorial_complete;
 p_telejump(0_50_50_22_22);
 
 inv_clear(inv);

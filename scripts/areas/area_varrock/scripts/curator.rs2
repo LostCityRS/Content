@@ -4,7 +4,7 @@ if (inv_total(inv, digplainletter) > 0) @curator_stamp_letter;
 if (inv_total(inv, level1certificate) > 0) @curator_level_1;
 if (inv_total(inv, level2certificate) > 0) @curator_level_2;
 if (inv_total(inv, level3certificate) > 0) @curator_level_3;
-if(%phoenixgang_progress = ^phoenixgang_joined | %blackarmgang_progress = ^blackarmgang_joined) {
+if(%phoenixgang = ^phoenixgang_joined | %blackarmgang = ^blackarmgang_joined) {
     if(inv_total(inv, arravshield1) > 0 & inv_total(inv, arravshield2) > 0) { // mostly 1-1 with RSC
         ~chatplayer("<p,quiz>I have retrieved the shield of Arrav|and I would like to claim my reward.");
         ~chatnpc("<p,shock>The shield of Arrav?|Let me see that!");
@@ -51,7 +51,7 @@ switch_obj(last_useitem) {
 
 [label,curator_stamp_letter]
 ~chatplayer("<p,happy>I have been given this letter by an examiner at the Dig Site. Can you stamp this for me?");
-~chatnpc("<p,confused>What we have here? A letter of recommendation indeed...");
+~chatnpc("<p,confused>What have we here? A letter of recommendation indeed...");
 ~chatnpc("<p,happy>Normally I wouldn't do this...|But in this instance I don't see why not.");
 // osrs sets varbit 2552 (varp 135, bit 9) to 1 signifying we've already stamped once, if we bring another letter to stamp the curator will instead say
 // player: I have another letter here; could you stamp it for me again?

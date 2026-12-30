@@ -10,7 +10,7 @@ switch_int(~p_choice2("Ok, have at ye oh evil knight!", 1, "Actually I think I'l
 [ai_queue3,black_knight_titan]
 if(finduid(%npc_aggressive_player) = true) {
     if_close;
-    queue(queue_defeat_titan, 0, npc_uid); //strongqueue probably
+    queue*(queue_defeat_titan, 0)(npc_uid); //strongqueue probably
 } else {
     npc_statheal(hitpoints, 0, 100);
 }
@@ -28,8 +28,8 @@ if (npc_finduid($npc) = true) {
 p_stopaction;
 // https://www.youtube.com/watch?v=KCjnsoBT0vA&t=97s
 if(inv_total(worn, excalibur) = 0) { // if this was queued we'll need to regain prot access
-    if(%grail_progress = ^grail_spoken_crone) {
-        %grail_progress = ^grail_failed_defeat_titan;
+    if(%grail = ^grail_spoken_crone) {
+        %grail = ^grail_failed_defeat_titan;
     }
     npc_statheal(hitpoints, 0, 100);
     mes("Maybe you need something more to beat the titan?");

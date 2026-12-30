@@ -77,14 +77,22 @@ if (~npc_check_notcombat = false) {
 if (~npc_check_notcombat_self = false) {
     return;
 }
-anim(%com_defendanim, 0);
+// dont use shield animation for the head attack: https://www.youtube.com/watch?v=lsXJDBPxW2k&t=32s
+// still works this way in osrs
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
 if (random(2) = 0) {
     npc_anim(dragon_attack, 0);
+    anim(%com_defendanim, 0);
 } else {
     npc_anim(dragon_head_attack, 0);
+    if ($weapon ! null & (map_members ! ^false | oc_members($weapon) ! true)) {
+        anim(oc_param($weapon, defend_anim), 0);
+    } else {
+        anim(human_unarmedblock, 0);
+    }
 }
 if (npc_param(attack_sound) ! null) {
-    sound_synth(npc_param(attack_sound), 0, 0);
+    sound_synth(npc_param(attack_sound), 1, 0);
 }
 ~npc_meleeattack;
 
@@ -92,18 +100,18 @@ if (npc_param(attack_sound) ! null) {
 if_close;
 spotanim_npc(firebreath_attack, 92, 0);
 npc_anim(dragon_firebreath_middle_attack, 0);
-sound_synth(dragonbreath, 0, 30);
+sound_synth(dragonbreath, 1, 30);
 %npc_action_delay = add(map_clock, 4);
 
-def_int $attack_roll = ~npc_magic_attack_roll_no_prot;
-def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+def_int $attack_roll = ~npc_magic_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(npc_param(damagetype));
 
 // damage player
 def_int $maxhit = 30;
 if (inv_total(worn, antidragonbreathshield) > 0) {
     $maxhit = 5;
     mes("Your shield absorbs most of the dragon fire!"); // late 2004
-} else if (%prayer_protectfrommagic = ^true) {
+} else if (%prayer12 = ^true) {
     $maxhit = 10;
 } else if (randominc($attack_roll) > randominc($defence_roll)) {
     $maxhit = add($maxhit, 20);
@@ -113,13 +121,13 @@ if (inv_total(worn, antidragonbreathshield) > 0) {
     mes("You manage to resist some of the dragon fire!");
 }
 
-if (map_clock < %antifire) {
-    //mes("<tostring(map_clock)>, <tostring(%antifire)>");
+if (map_clock < %dragonresist) {
     $maxhit = sub($maxhit, 15);
+    // https://www.youtube.com/watch?v=mwUtqgzqgpk&t=131s
+    mes("Your potion protects you from the heat of the dragon's breath!");
 }
 
 def_int $damage = randominc(max($maxhit, 0));
 queue(combat_damage_player, 0, $damage);
-queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
-%npc_action_delay = add(map_clock, 4);
+queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;

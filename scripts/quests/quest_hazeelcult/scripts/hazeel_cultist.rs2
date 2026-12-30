@@ -1,5 +1,5 @@
 [opnpc1,hazeel_cultist]
-switch_int(%hazeelcult_progress) {
+switch_int(%hazeelcultquest) {
     case ^hazeelcult_poured_poison :
         // guessed mesanims
         ~chatplayer("<p,neutral>Hiya.");
@@ -17,7 +17,7 @@ switch_int(%hazeelcult_progress) {
         } else {
             ~chatnpc("<p,angry>Leave me alone, can't you see I'm busy? We have a lot to do preparing for the imminent return of Lord Hazeel"); // no period
         }
-    case ^hazeelcult_poured_poison, ^hazeelcult_finished_side_task :
+    case ^hazeelcult_finished_side_task :
         if(%hazeelcult_side = ^hazeelcult_goodside) {
             @hazeel_cultist_goodsidequest;
         } else {

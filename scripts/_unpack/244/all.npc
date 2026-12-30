@@ -1,9 +1,11 @@
-[npc_1017]
+[chicken_brown]
+name=Chicken
 desc=Yep, definitely a chicken.
 walkanim=chicken_walk
 readyanim=chicken_ready
 op2=Attack
 vislevel=1
+model1=model_2849_npc
 recol1s=32767
 recol1d=13604
 recol2s=31649
@@ -12,10 +14,26 @@ recol3s=21104
 recol3d=11490
 recol4s=15855
 recol4d=11490
-name=Chicken
-model1=model_2849_npc
+category=chicken
+hitpoints=3
+param=attackbonus,-47
+param=strengthbonus,-42
+param=stabdefence,-42
+param=slashdefence,-42
+param=crushdefence,-42
+param=magicdefence,-42
+param=rangedefence,-42
+param=damagetype,^stab_style
+param=attack_anim,chicken_attack
+param=defend_anim,chicken_block
+param=death_anim,chicken_death
+param=attack_sound,chicken_attack
+param=defend_sound,chicken_hit
+param=death_sound,chicken_death
+param=retreat,1
 
-[npc_1018]
+[rooster]
+name=Rooster
 desc=He rules the...er...roost.
 walkanim=chicken_walk
 readyanim=chicken_ready
@@ -23,6 +41,7 @@ op2=Attack
 resizeh=172
 resizev=172
 vislevel=2
+model1=model_2849_npc
 recol1s=32767
 recol1d=15520
 recol2s=31649
@@ -31,6 +50,21 @@ recol3s=21104
 recol3d=11328
 recol4s=15855
 recol4d=11328
-name=Rooster
-model1=model_2849_npc
-
+attack=2
+strength=2
+hitpoints=7
+param=attackbonus,-20
+param=strengthbonus,-20
+param=stabdefence,-42
+param=slashdefence,-42
+param=crushdefence,-42
+param=magicdefence,-42
+param=rangedefence,-42
+param=damagetype,^stab_style
+param=attack_anim,chicken_attack
+param=defend_anim,chicken_block
+param=death_anim,chicken_death
+param=attack_sound,chicken_attack
+param=defend_sound,chicken_hit
+param=death_sound,chicken_death
+param=retreat,1

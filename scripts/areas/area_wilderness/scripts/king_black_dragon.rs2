@@ -48,7 +48,7 @@ if ($random < 10) { // osrs
 } else if ($random < 80) { // missing from osrs. drop rate is guessed 2/128
     obj_add(npc_coord, rune_axe, 1, ^lootdrop_duration);
 } else if ($random < 85) { // osrs, count is from rsc
-    obj_add(npc_coord, adamantite_bar, calc(random(2) + 1), ^lootdrop_duration);
+    obj_add(npc_coord, adamantite_bar, ~random_range(1,2), ^lootdrop_duration);
 } else if ($random < 88) { // osrs
     obj_add(npc_coord, runite_bar, 1, ^lootdrop_duration);
 } else if ($random < 90) { // osrs's gold ore
@@ -150,22 +150,22 @@ if (calc($z / 2) <= $x & calc($x / 2) <= $z) { // south-west
 def_int $duration = ~player_projectile($projectile_coord, coord, uid, firebreath_travel, 92, 31, 51, 16, -5, 64, 10);
 
 npc_anim(dragon_firebreath_middle_attack, 0);
-sound_synth(dragonbreath, 0, 30);
+sound_synth(dragonbreath, 1, 30);
 spotanim_pl(fireblast_impact, 124, $duration); // https://web.archive.org/web/20040928200427/http://rsblacknights.com/modules/gallery/images/KingBlackDragon/kb3.JPG
 %npc_action_delay = add(map_clock, 5);
 
 def_int $damage = 0;
 
-def_int $attack_roll = ~npc_magic_attack_roll_no_prot;
-def_int $defence_roll = ~player_defence_roll_specific(^magic_style);
+def_int $attack_roll = ~npc_magic_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(^magic_style);
 if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = randominc(~kbd_fiery_breath_maxhit);
-    if (%prayer_protectfrommagic = ^false & inv_total(worn, antidragonbreathshield) < 1) {
+    if (%prayer12 = ^false & inv_total(worn, antidragonbreathshield) < 1) {
         mes("You're horribly burnt by the dragon's fiery breath!"); // https://youtu.be/R3ozXHcQkgs?list=PLn23LiLYLb1bYAFU3Vdk3N9niuHs-b-4-&t=78
     }
 }
 queue(combat_damage_player, calc($duration / 30), $damage);
-queue(playerhit_n_retaliate, calc($duration / 30), npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 ~npc_set_attack_vars;
 // ------------
 
@@ -176,22 +176,22 @@ queue(playerhit_n_retaliate, calc($duration / 30), npc_uid); // this should be a
 if_close;
 spotanim_npc(triple_firebreath_attack, 92, 0);
 npc_anim(dragon_firebreath_all_attack, 0);
-sound_synth(dragonbreath, 0, 30);
+sound_synth(dragonbreath, 1, 30);
 %npc_action_delay = add(map_clock, 5);
 
 def_int $damage = 0;
 
-def_int $attack_roll = ~npc_magic_attack_roll_no_prot;
-def_int $defence_roll = ~player_defence_roll_specific(^magic_style);
+def_int $attack_roll = ~npc_magic_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(^magic_style);
 if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = randominc(~kbd_fiery_breath_maxhit);
-    if (%prayer_protectfrommagic = ^false & inv_total(worn, antidragonbreathshield) < 1) {
+    if (%prayer12 = ^false & inv_total(worn, antidragonbreathshield) < 1) {
         mes("You're horribly burnt by the dragon's fiery breath!"); // https://youtu.be/R3ozXHcQkgs?list=PLn23LiLYLb1bYAFU3Vdk3N9niuHs-b-4-&t=78
     }
 
 }
 queue(combat_damage_player, 0, $damage);
-queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 
 // ------------
@@ -201,13 +201,13 @@ if_close;
 spotanim_npc(acidbreath_attack, 92, 0);
 npc_anim(dragon_firebreath_right_attack, 0);
 
-sound_synth(toxicbreath, 0, 30);
+sound_synth(toxicbreath, 1, 30);
 %npc_action_delay = add(map_clock, 5);
 
 def_int $damage = 0;
 
-def_int $attack_roll = ~npc_magic_attack_roll_no_prot;
-def_int $defence_roll = ~player_defence_roll_specific(^magic_style);
+def_int $attack_roll = ~npc_magic_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(^magic_style);
 if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = randominc(~kbd_special_breath_maxhit);
     def_int $random = random(2); // 50% chance upon successful hit to inflict a unique effect (osrs)
@@ -222,7 +222,7 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
     }
 }
 queue(combat_damage_player, 0, $damage);
-queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 
 // ------------
@@ -231,18 +231,18 @@ queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
 if_close;
 // spotanim_npc(portal, 92, 0);
 npc_anim(dragon_firebreath_middle_attack, 0);
-sound_synth(lightningbreath, 0, 30);
+sound_synth(lightningbreath, 1, 30);
 spotanim_pl(nezik_flamestrike, 0, 60);
 %npc_action_delay = add(map_clock, 5);
 
 def_int $damage = 0;
 
-def_int $attack_roll = ~npc_magic_attack_roll_no_prot;
-def_int $defence_roll = ~player_defence_roll_specific(^magic_style);
+def_int $attack_roll = ~npc_magic_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(^magic_style);
 if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = randominc(~kbd_special_breath_maxhit);
     def_int $random = random(2); // 50% chance upon successful hit to inflict a unique effect (osrs)
-    if (%prayer_protectfrommagic = ^true & inv_total(worn, antidragonbreathshield) > 0) {
+    if (%prayer12 = ^true & inv_total(worn, antidragonbreathshield) > 0) {
         $random = random(8); // 1/8 chance (osrs). Not sure what it is exactly, ash says "Well protect player"
         if ($random ! 0) {
             mes("Your shield absorbs most of the dragon's shocking breath!"); // https://youtu.be/iXYRtqL-GNw?t=9
@@ -264,7 +264,7 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
     }
 }
 queue(combat_damage_player, 0, $damage);
-queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 // ------------
 
@@ -277,14 +277,14 @@ if_close;
 spotanim_npc(icebreath_attack, 92, 0);
 npc_anim(dragon_firebreath_left_attack, 0);
 
-sound_synth(kingicebreath, 0, 30);
+sound_synth(kingicebreath, 1, 30);
 %npc_action_delay = add(map_clock, 5);
 
 // freeze player
 def_int $damage = 0;
 
-def_int $attack_roll = ~npc_magic_attack_roll_no_prot;
-def_int $defence_roll = ~player_defence_roll_specific(^magic_style);
+def_int $attack_roll = ~npc_magic_attack_roll;
+def_int $defence_roll = ~pvm_defence_roll(^magic_style);
 if (randominc($attack_roll) > randominc($defence_roll)) {
     $damage = randominc(~kbd_special_breath_maxhit);
     def_int $random = random(2); // 50% chance upon successful hit to inflict a unique effect (osrs)
@@ -299,7 +299,7 @@ if (randominc($attack_roll) > randominc($defence_roll)) {
     }
 }
 queue(combat_damage_player, 0, $damage);
-queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 
 [queue,kbd_freeze_player](int $duration)
@@ -331,7 +331,7 @@ if ($random_attack = 0) {
 
 [proc,kbd_fiery_breath_maxhit]()(int)
 def_int $maxhit = 65;
-if (%prayer_protectfrommagic = ^true) {
+if (%prayer12 = ^true) {
     mes("You manage to resist some of the dragon's fiery breath!"); // https://youtu.be/R3ozXHcQkgs?list=PLn23LiLYLb1bYAFU3Vdk3N9niuHs-b-4-&t=78
     $maxhit = 20;
 }
@@ -339,7 +339,7 @@ if (inv_total(worn, antidragonbreathshield) > 0) {
     mes("Your shield absorbs most of the dragon's fiery breath!");
     $maxhit = 15;
 }
-if (map_clock < %antifire) {
+if (map_clock < %dragonresist) {
     mes("Your potion protects you from the heat of the dragon's breath!"); // https://youtu.be/7nY0kuIooZk?list=PLn23LiLYLb1bYAFU3Vdk3N9niuHs-b-4-&t=45
     $maxhit = sub($maxhit, 15);
 }
@@ -348,7 +348,7 @@ return($maxhit);
 
 [proc,kbd_special_breath_maxhit]()(int)
 def_int $maxhit = 50;
-if (%prayer_protectfrommagic = ^true) {
+if (%prayer12 = ^true) {
     $maxhit = 15;
 }
 if (inv_total(worn, antidragonbreathshield) > 0) {
@@ -356,10 +356,10 @@ if (inv_total(worn, antidragonbreathshield) > 0) {
 }
 return($maxhit);
 
-[oploc1,loc_1816]
+[oploc1,dragonkinginlever]
 p_delay(0); // delay in osrs? isntead of arrivedelay
 anim(human_leverdown, 0); // OSRS uses seq's not in 225, going to assume here
-sound_synth(lever, 0, 0);
+sound_synth(lever, 1, 0);
 // Temp note: dur updated
 loc_change(hauntedleverdown, 7);
 if_close;
@@ -371,10 +371,10 @@ p_delay(0);
 ~player_teleport_normal(0_42_153_29_10); // not sure if its an area or just right next to the lever
 mes("...And teleport into the Dragon's lair."); // changed to "Lair" (uppercase), on rev 317
 
-[oploc1,loc_1817]
+[oploc1,dragonkingoutlever]
 p_arrivedelay;
 anim(human_leverdown, 0); // OSRS uses seq's not in 225, going to assume here
-sound_synth(lever, 0, 0);
+sound_synth(lever, 1, 0);
 // Temp note: dur updated
 loc_change(hauntedleverdown, 7);
 if_close;

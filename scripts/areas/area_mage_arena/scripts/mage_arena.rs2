@@ -1,4 +1,4 @@
-[oploc1,loc_2871]
+[oploc1,magearena_ladder_to_cellar]
 p_arrivedelay;
 // https://youtu.be/uSO-ilQk5XY?si=mj3w1GIB5ZM0BnAZ&t=1089
 anim(human_reachforladder, 0);
@@ -6,13 +6,14 @@ p_delay(1);
 p_telejump(movecoord(coord, -549, 0, 756));
 mes("You climb down the ladder.");
 
-[oploc1,loc_2872]
+[oploc1,magearena_ladder_from_cellar]
 p_arrivedelay;
 ~climb_ladder(movecoord(coord, 549, 0, -756), true);
+mes("You climb up the ladder."); // https://web.archive.org/web/20040829183021if_/http://www.iownjoo.com:80/freeimghost/ajay/rs2thedevilscry1.jpg
 
 
-[oploc1,loc_2878] @jump_in_sparkling_pool(^sparkling_pool_chamber_coord);
-[oploc1,loc_2879] @jump_in_sparkling_pool(^sparkling_pool_return_coord);
+[oploc1,magearena_waterportal1] @jump_in_sparkling_pool(^sparkling_pool_chamber_coord);
+[oploc1,magearena_waterportal2] @jump_in_sparkling_pool(^sparkling_pool_return_coord);
 
 [label,jump_in_sparkling_pool](coord $tele_coord)
 def_int $width = 3;
@@ -70,7 +71,7 @@ p_exactmove(coord, $middle, 20, 35, $dir);
 p_delay(1);
 anim(human_smokepuff_tele_disappear, 0);
 spotanim_pl(watersplash, 0, 20);
-sound_synth(pool_plop, 0, 0);
+sound_synth(pool_plop, 1, 0);
 p_delay(1);
 p_teleport($tele_coord);
 anim(null, 0);
@@ -78,7 +79,7 @@ anim(null, 0);
 
 
 // need to find screenshots to confirm these
-[oploc1,loc_2880]
+[oploc1,magearena_scan]
 // if north of the loc
 if (coordz(coord) > coordz(loc_coord)) {
     if (%magearena < ^mage_arena_complete) {
@@ -144,7 +145,7 @@ return (false);
 p_delay(3);
 anim(human_castteleport, 60);
 spotanim_pl(teleport_casting, 92, 60);
-sound_synth(teleport_all, 0, 0);
+sound_synth(teleport_all, 1, 0);
 p_delay(2);
 p_teleport(map_findsquare(^mage_arena_finish_coord, 0, 2, ^map_findsquare_lineofwalk));
 anim(null, 0);

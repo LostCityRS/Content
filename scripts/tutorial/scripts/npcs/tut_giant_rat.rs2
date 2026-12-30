@@ -5,10 +5,9 @@
 gosub(npc_death);
 if (npc_findhero = ^true) {
     obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
-    obj_add(npc_coord, raw_rat_meat, 1, ^lootdrop_duration);
-    if (%tutorial_progress =  ^newbie_combat_instructor_during_attacking_melee
-        | %tutorial_progress =  ^newbie_combat_instructor_before_attacking_ranged) {
-        queue(set_rat_kill, 0);
+    if (%tutorial =  ^newbie_combat_instructor_during_attacking_melee
+        | %tutorial =  ^newbie_combat_instructor_before_attacking_ranged) {
+        queue(set_rat_kill, 0, 0);
     }
 }
 
@@ -31,11 +30,11 @@ anim(%com_defendanim, 0);
 npc_anim(npc_param(attack_anim), 0);
 %npc_action_delay = add(map_clock, npc_param(attackrate));
 if (npc_param(attack_sound) ! null) {
-    sound_synth(npc_param(attack_sound), 0, 0);
+    sound_synth(npc_param(attack_sound), 1, 0);
 }
 
 def_int $attack_roll = ~npc_melee_attack_roll;
-def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+def_int $defence_roll = ~pvm_defence_roll(npc_param(damagetype));
 def_int $maxhit = ~npc_melee_maxhit;
 def_int $damage = 0;
 
@@ -46,22 +45,22 @@ if (stat(hitpoints) = 1) {
     $damage = randominc($maxhit);
 }
 queue(combat_damage_player, 1, $damage);
-queue(playerhit_n_retaliate, 1, npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, 1)(npc_uid);
 ~npc_set_attack_vars;
 
 [opnpc2,newbiegiantrat]
 if (~player_in_combat_check = false) {
     return;
 }
-if (%tutorial_progress = ^newbie_combat_instructor_before_attacking_melee) {
-    %tutorial_progress = ^newbie_combat_instructor_during_attacking_melee;
+if (%tutorial = ^newbie_combat_instructor_before_attacking_melee) {
+    %tutorial = ^newbie_combat_instructor_during_attacking_melee;
    ~set_tutorial_progress;
 }
 @player_combat_start;
 
 [apnpc2,newbiegiantrat]
-if (%tutorial_progress > ^newbie_combat_instructor_before_attacking_ranged
-    & %tutorial_progress < ^tutorial_complete) {
+if (%tutorial > ^newbie_combat_instructor_before_attacking_ranged
+    & %tutorial < ^tutorial_complete) {
     if (inv_total(worn, shortbow) < 1 & inv_total(worn, bronze_arrow) < 1
         | inv_total(worn, shortbow) < 1 & inv_total(worn, bronze_arrow) > 1) {
         ~mesbox("You should equip a bow and some arrows before doing that.");
@@ -76,8 +75,8 @@ if (%tutorial_progress > ^newbie_combat_instructor_before_attacking_ranged
 
 // 2013 Vid shows that maybe the check is > tut_step && less than tut complete
 // https://youtu.be/7zsi7hiF4SQ?t=536
-/*if (%tutorial_progress > ^newbie_combat_instructor_before_attacking_ranged
-    & %tutorial_progress < ^tutorial_complete) {
+/*if (%tutorial > ^newbie_combat_instructor_before_attacking_ranged
+    & %tutorial < ^tutorial_complete) {
     ~mesbox("You've already done that.|Perhaps you should move on.");
     return;
 }*/
@@ -109,17 +108,17 @@ p_aprange($attackrange);
 @player_combat_start;
 
 [queue,set_rat_kill]
-if (%tutorial_progress = ^newbie_combat_instructor_during_attacking_melee) {
-    %tutorial_progress = ^newbie_combat_instructor_after_rat_kill_melee;
+if (%tutorial = ^newbie_combat_instructor_during_attacking_melee) {
+    %tutorial = ^newbie_combat_instructor_after_rat_kill_melee;
     ~set_tutorial_progress;
 }
 
-if (%tutorial_progress = ^newbie_combat_instructor_before_attacking_ranged) {
-    %tutorial_progress = ^newbie_combat_instructor_after_attacking_ranged;
+if (%tutorial = ^newbie_combat_instructor_before_attacking_ranged) {
+    %tutorial = ^newbie_combat_instructor_after_attacking_ranged;
     ~set_tutorial_progress;
 }
 
 [proc,set_hint_icon_giant_rat]
 if (npc_find(0_48_148_37_47, newbiegiantrat, 10, 0) = true) {
-    hint_npc(npc_uid);
+    hint_npc;
 }

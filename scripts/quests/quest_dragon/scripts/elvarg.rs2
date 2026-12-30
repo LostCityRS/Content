@@ -10,8 +10,8 @@ if (%npc_aggressive_player ! uid) { // if u didnt do the last hit
 }
 // finish dragon slayer quest
 // https://youtu.be/zmYEl97Smxs?list=PLn23LiLYLb1aqrojPTi1_Np81LJku2Nd0&t=222
-if (%dragon_progress < ^dragon_complete) {
-    queue(dragon_complete, 0);
+if (%dragonquest < ^dragon_complete) {
+    queue(dragon_complete, 0, 0);
 }
 
 [ai_queue1,elvarg] ~npc_default_retaliate_ap;
@@ -68,7 +68,7 @@ if (random(4) = 0) {
 if_close;
 spotanim_npc(firebreath_attack, 92, 0);
 npc_anim(dragon_firebreath_middle_attack, 0);
-sound_synth(dragonbreath, 0, 30);
+sound_synth(dragonbreath, 1, 30);
 %npc_action_delay = add(map_clock, 4);
 
 // damage player
@@ -79,14 +79,14 @@ def_int $damage = randominc($maxhit);
 stat_drain(prayer, 0, 10); // 10%
 
 queue(combat_damage_player, 0, $damage);
-queue(playerhit_n_retaliate, 0, npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, 0)(npc_uid);
 ~npc_set_attack_vars;
 
 
 [proc,elvarg_dragon_fire_ap] // https://youtu.be/2TJp-tnFyxc?list=PLn23LiLYLb1aqrojPTi1_Np81LJku2Nd0&t=44
 if_close;
 npc_anim(dragon_firebreath_middle_attack, 0);
-sound_synth(fire_wave_all, 0, 0);
+sound_synth(fire_wave_all, 1, 0);
 %npc_action_delay = add(map_clock, 4);
 
 // yes its south west tile, as shorn in https://youtu.be/2TJp-tnFyxc?list=PLn23LiLYLb1aqrojPTi1_Np81LJku2Nd0&t=44
@@ -101,7 +101,7 @@ def_int $damage = randominc($maxhit);
 stat_drain(prayer, 0, 10); // 10%
 
 queue(combat_damage_player, calc($duration / 30), $damage);
-queue(playerhit_n_retaliate, calc($duration / 30), npc_uid); // this should be a queue* command
+queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 ~npc_set_attack_vars;
 
 
@@ -112,21 +112,21 @@ if (inv_total(worn, antidragonbreathshield) > 0) {
     // https://youtu.be/zmYEl97Smxs?list=PLn23LiLYLb1aqrojPTi1_Np81LJku2Nd0&t=169
     mes("Your shield absorbs most of the dragon fire!");
     $maxhit = sub($maxhit, 60);
-    if (%prayer_protectfrommagic = ^true) {
+    if (%prayer12 = ^true) {
         $maxhit = sub($maxhit, 3);
         // https://youtu.be/lSV2whAirvY?t=41
         mes("Your prayers resist some of the dragon fire!");
     }
-    if (map_clock < %antifire) {
+    if (map_clock < %dragonresist) {
         $maxhit = sub($maxhit, 3);
         // guess based off this https://youtu.be/UXNFe3FeDgg?t=15
         mes("Your potion protects you from the heat of the dragon fire!");
     }
 } else {
-    if (%prayer_protectfrommagic = ^true) {
+    if (%prayer12 = ^true) {
         $maxhit = sub($maxhit, 15);
     }
-    if (map_clock < %antifire) {
+    if (map_clock < %dragonresist) {
         $maxhit = sub($maxhit, 15);
     }
 }

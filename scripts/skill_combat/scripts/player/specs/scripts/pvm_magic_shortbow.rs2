@@ -18,7 +18,7 @@ if (inv_getnum(worn, ^wearpos_quiver) < 2) { // requires two shots
 
 anim(snapshot, 0);
 spotanim_pl(sp_attack_snapshot_spotanim, 96, 0);
-sound_synth(snapshot, 0, 0);
+sound_synth(snapshot, 1, 0);
 def_int $duration = ~npc_projectile(coord, npc_uid, sp_attack_glow_arrow_travel, 40, 36, 20, 15, 3, 11, 3);
 def_int $duration2 = ~npc_projectile(coord, npc_uid, sp_attack_glow_arrow_travel, 40, 36, 50, 15, 3, 11, 3);
 
@@ -35,13 +35,10 @@ if (stat(hitpoints) = 0) { // inferred from dragon dagger
 def_int $damage = 0;
 def_int $combat_stat = ~combat_stat(add(stat(ranged), 10), oc_param($ammo, rangebonus)); // + 10 ranged levels
 def_int $maxhit = ~combat_maxhit($combat_stat);
-def_int $attackroll = scale(10, 7, ~player_attack_roll_specific(%damagetype)); // 43% bonus accuracy
+def_int $attackroll = scale(10, 7, ~pvm_attack_roll(%damagetype)); // 43% bonus accuracy
 def_int $defenceroll = ~npc_defence_roll_specific(^ranged_style);
 if (randominc($attackroll) > randominc($defenceroll)) {
-    if (npc_type = count_draynor & inv_total(inv, garlic) > 0) {
-        $maxhit = add($maxhit, 1);
-    }
-    $damage = randominc(min($maxhit, npc_param(max_dealt)));
+    $damage = ~pvm_ranged_damage($maxhit);
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
     ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
     npc_heropoints($damage_capped);
@@ -56,5 +53,5 @@ if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poiso
 npc_queue(2, $damage, add(divide($delay, 30), 1));
 // No npc anim in osrs?
 if (npc_param(defend_sound) ! null) {
-    sound_synth(npc_param(defend_sound), 0, $delay); // delay 1 client tick for the hit queue
+    sound_synth(npc_param(defend_sound), 1, $delay); // delay 1 client tick for the hit queue
 }

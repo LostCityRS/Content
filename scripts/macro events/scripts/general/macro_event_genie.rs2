@@ -1,6 +1,6 @@
 [proc,macro_geni_spawn]
 spotanim_map(smokepuff, npc_coord, 124, 0);
-sound_synth(genie_appear, 0, 0);
+sound_synth(genie_appear, 1, 0);
 npc_say("Greetings <text_gender("master", "mistress")> <displayname>!");
 %npc_macro_event_target = uid;
 // this matches this video: https://www.youtube.com/watch?v=el-h9hbSH80&t=293s
@@ -19,22 +19,18 @@ if (finduid(%npc_macro_event_target) = true) {
     // 3 warning messages: https://youtu.be/g5k3XuXxyYQ?list=PLn23LiLYLb1Y3P9S9qZbijcJihiD416jT
     if (%npc_int = 0) {
         npc_anim(emote_wave, 20);
-        npc_say("Ehem... master <displayname>?");
+        npc_say("ehem... <text_gender("master", "mistress")> <displayname>?"); // https://i.imgur.com/Dti2Tm7.png
     } else if (%npc_int = 1) {
         npc_anim(emote_think, 20);
-        npc_say("Are you there, master <displayname>?");
+        npc_say("Are you there, <text_gender("master", "mistress")> <displayname>?");
     } else if (%npc_int = 2) {
         npc_anim(emote_angry, 20);
-        npc_say("You shouldn't ignore a Genie master <displayname>?");
+        npc_say("You shouldn't ignore a Genie <text_gender("master", "mistress")> <displayname>?");
     } else if (%npc_int = 3) { // failing genie: https://youtu.be/MS7ADB-hh18?t=6
         npc_say("No one ignores me!");
         npc_anim(human_castteleport, 0);
         %macro_event = ^no_macro_event;
-        if (random(2) = 0 & inv_freespace(inv) < inv_size(inv)) { // 50% chance to teleport or scatter inv. Only scatter if they actually have items
-            queue(macro_event_fail_scatter_inv, 0);
-        } else {
-            queue(macro_event_fail_teleport, 0);
-        }
+        queue(macro_event_fail_teleport, 0, 0);
         npc_delay(0);
         npc_del;
         return;
@@ -66,7 +62,7 @@ if (uid ! %npc_macro_event_target) {
     return;
 }
 if (%npc_int = ^genie_happy) {
-    ~chatnpc("<p,neutral>Have a nice day, <text_gender("master", "mistress")>.");
+    ~chatnpc("<p,neutral>I hope you're happy with your wish. I must be leaving|now though.");
     return;
 }
 %npc_int = ^genie_happy;

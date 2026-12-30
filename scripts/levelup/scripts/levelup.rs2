@@ -31,7 +31,7 @@ def_string $message = db_getfield($unlock_row, levelup:message, 0);
 mes($message);
 // play the fireworks
 spotanim_pl(levelup_anim, 124, 0);
-// sound_synth(firework, 0, 0); Was an osrs addition apparently
+// sound_synth(firework, 1, 0); Was an osrs addition apparently
 // https://secure.runescape.com/m=news/shades-of-mortton-rework?oldschool=1
 // https://www.reddit.com/r/2007scape/comments/l7yh5p/the_new_level_up_fireworks_noise_is_extremely/
 // https://www.reddit.com/r/2007scape/comments/l9bp4q/when_did_they_implement_insanely_annoying/ 
@@ -41,16 +41,13 @@ if ($unlocks_levels ! null) {
     $has_unlocks = ~enum_containsintvalue($unlocks_levels, $level);
 }
 // play the jingle
-def_string $jingle;
-def_int $jingle_millis;
+def_midi $jingle;
 if ($has_unlocks = false) {
     $jingle = db_getfield($unlock_row, levelup:levelup_jingle, 0);
-    $jingle_millis = db_getfield($unlock_row, levelup:levelup_jingle_millis, 0);
 } else {
     $jingle = db_getfield($unlock_row, levelup:unlocks_jingle, 0);
-    $jingle_millis = db_getfield($unlock_row, levelup:unlocks_jingle_millis, 0);
 }
-midi_jingle($jingle, $jingle_millis);
+midi_jingle($jingle);
 // the level up dialogue box
 if_settext(db_getfield($unlock_row, levelup:title, 0), "@dbl@<$message>");
 if_settext(db_getfield($unlock_row, levelup:body, 0), "<db_getfield($unlock_row, levelup:level_prefix, 0)> <tostring($level)>.");

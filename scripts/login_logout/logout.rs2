@@ -1,12 +1,9 @@
-// TODO: Change compiler to remove return value
-[logout,_]()(boolean)
+[logout,_]
 ~set_pk_skull_logout;
 ~set_antifire_logout; // TODO: should be timer
 ~follower_logout;
-~rashiliyia_door_logout;
 ~duel_arena_logout;
 ~macro_event_logout;
-return(true);
 
 [if_button,logout:try_logout]
 if_close;
@@ -23,3 +20,9 @@ if (p_finduid(uid) = true) {
 
     p_logout;
 }
+
+[proc,combat_preventlogout]
+p_preventlogout("You can't log out until 10 seconds after the end of combat.", 16);
+
+[proc,.combat_preventlogout]
+.p_preventlogout("You can't log out until 10 seconds after the end of combat.", 16);

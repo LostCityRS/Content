@@ -13,7 +13,7 @@ mes("You catch a scorpion!");
 
 [opnpcu,questscorpiona]
 switch_obj (last_useitem) {
-    case scorpioncagea, scorpioncageab, scorpioncageab, scorpioncagefull : @scorpion_caught;
+    case scorpioncagea, scorpioncageab, scorpioncageac, scorpioncagefull : @scorpion_caught;
     case scorpioncageempty : @catch_scorp(scorpioncagea);
     case scorpioncageb : @catch_scorp(scorpioncageab);
     case scorpioncagec : @catch_scorp(scorpioncageac);
@@ -43,8 +43,8 @@ switch_obj (last_useitem) {
 [opnpc1,questscorpionc] @scorpion_sting;
 
 // Taverley wall
-[oploc1,loc_2117]
-if(%scorpcatcher_progress < ^scorpcatcher_first_hint) {
+[oploc1,scorpionwall]
+if(%scorpcatcher < ^scorpcatcher_first_hint) {
     mes("Looks like a wall...");
     return;
 }
@@ -54,7 +54,7 @@ mes("You've found a secret door");
 
 [queue,scorpcatcher_quest_complete]
 inv_del(inv, scorpioncagefull, 1);
-%scorpcatcher_progress = ^scorpcatcher_complete;
+%scorpcatcher = ^scorpcatcher_complete;
 session_log(^log_adventure, "Quest complete: Scorpion Catcher");
 ~send_quest_complete(questlist:scorpcatcher, scorpioncagefull, 250, ^scorpcatcher_questpoints, "You have completed the\\nScorpion Catcher Quest!");
 stat_advance(strength, 66250);

@@ -1,11 +1,11 @@
 [oploc1,_sheepherder_gate]
 if(~check_axis(coord, loc_coord, loc_angle) = true) {
-    if (%sheepherder_progress = ^sheepherder_not_started) {
+    if (%sheepherderquest = ^sheepherder_not_started) {
         ~mesbox("This is a restricted area.|You cannot enter without protective clothing.");
         return;
     }
 
-    if (%sheepherder_progress > ^sheepherder_not_started 
+    if (%sheepherderquest > ^sheepherder_not_started 
         & (inv_total(worn, plague_jacket) < 1 | inv_total(worn, plague_trousers) < 1)) {
         ~chatplayer("<p,neutral>It doesn't look very safe in there. I'm not going in without decent protective clothing.");
         return;
@@ -28,12 +28,12 @@ while(loc_findnext = true) {
             def_loc $type = loc_type;
             // Temp note: dur updated
             loc_change(inviswall, 3);
-            if($type = sheepherder_gate_left) {
+            if($type = plaguesheep_gatel) {
                 // Temp note: dur updated
                 loc_add(movecoord($central_coord, 1, 0, 0), inacfishinggateclosedl, 1, loc_shape, 3);
                 loc_add(movecoord($central_coord, 2, 0, 0), inacfishinggateclosedr, 1, loc_shape, 3); 
             }
      }
 }
-sound_synth(door_open, 0, 0);
+sound_synth(door_open, 1, 0);
 p_delay(0);

@@ -1,4 +1,6 @@
-[oploc1,rockslide2_obstacle_upass]
+[oploc1,rockslide2_obstacle_upass] @rockslide_obstacle;
+
+[label,rockslide_obstacle]
 def_int $dir; 
 def_coord $end;
 if(coordz(coord) > coordz(loc_coord)) {
@@ -17,7 +19,7 @@ if(coordz(coord) > coordz(loc_coord)) {
 p_arrivedelay;
 mes("You climb onto the rock...");
 facesquare(loc_coord);
-if(stat_random(agility, 95, 305) = false) {
+if(stat_random(agility, 160, 300) = false) {
     p_delay(0);
     anim(human_stumble_back, 0);
     mes("...but you slip back down.");
@@ -25,7 +27,8 @@ if(stat_random(agility, 95, 305) = false) {
     return;
 }
 mes("...and step down the other side.");
-~agility_exactmove(human_walk_style, 0, 1, coord, $end, 0, 60, $dir, true); // probably same seq for all directions
+sound_synth(climbing_loop, 3, 4);
+~agility_exactmove(human_walk_style, 0, 2, coord, $end, 0, 60, $dir, true); // probably same seq for all directions
 
 [oploc1,upass_swampbubbles1]
 mes("You try to cross the swamp...");
@@ -61,21 +64,21 @@ if(%upass_area1_pipe_used >= map_clock) {
     mes("The pipe is being used"); // todo: confirm, using the same as gnome course
     return;
 }
-%upass_area1_pipe_used = calc(map_clock + 6);
+%upass_area1_pipe_used = calc(map_clock + 8);
 mes("You open the grating.");
 // Temp note: dur updated!!! nice even number :)
 loc_change(upass_pipe5, 10);
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, 0, 0, 3), 30, 126, ^exact_north, true);
-sound_synth(squeeze_in, 0, 0);
+sound_synth(squeeze_in, 1, 0);
 mes("You crawl through the pipe.");
 ~change_merged_loc(movecoord(coord, 0, 0, 1));
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, 0, 0, 3), 30, 126, ^exact_north, true);
 mes("You hear the grating slam shut behind you.");
 stat_advance(agility, 30);
-sound_synth(squeeze_in, 0, 0);
-sound_synth(grate_close, 0, 0);
+sound_synth(squeeze_in, 1, 0);
+sound_synth(grate_close, 1, 0);
 
-[oplocu,loc_2275]
+[oplocu,obstical_rockswing_middle]
 if(last_useitem = rope & loc_find(0_38_151_28_35, loc_2276) = true) {
     @upass_rock_ropeswing;
 }
@@ -118,6 +121,7 @@ if(stat_random(agility, 100, 410) = false) {
 }
 loc_anim(ropeswing_long);
 ~agility_exactmove(human_ropeswing_long, 20, 0, $start_pos, movecoord($start_pos, 4, 0, 0), 45, 70, ^exact_east, false);
+sound_synth(swing_across, 1, 0);
 mes("You skillfully swing across.");
 mes("The rope gets tangled in some stalagmites.");
 p_delay(1);
@@ -139,7 +143,8 @@ if(%upass_swampswing_used >= map_clock) {
 %upass_swampswing_used = calc(map_clock + 3);
 if($delay > 0) p_delay($delay);
 loc_anim(ropeswing_long);
-~agility_exactmove(human_ropeswing_long, 20, 1, $start_pos, movecoord($start_pos, -5, 0, 0), 45, 70, ^exact_west, false);
+~agility_exactmove(human_ropeswing_long, 20, 0, $start_pos, movecoord($start_pos, -5, 0, 0), 45, 70, ^exact_west, false);
+sound_synth(swing_across, 1, 0);
 mes("You skillfully swing across.");
 
 [oploc1,upass_speartrap]
@@ -152,14 +157,13 @@ if($choice = 2) {
 if_close;
 mes("You try to disarm the trap...");
 anim(human_pickpocket, 0);
-sound_synth(lockeddoor, 0, 0);
+sound_synth(lockeddoor, 1, 0);
 p_delay(1); // 2 ticks
-// TODO: check these numbers
-if(stat_random(thieving, 110, 320) = false) {
+if(stat_random(thieving, 160, 300) = false) {
     mes("...and fail, activating the trap!");
     loc_anim(speartrap_release);
     say("Ouch!");
-    ~damage_self(calc(((stat(hitpoints) * 10) / 100) + 1)); // unlike activating, this doesn't seem to queue
+    ~damage_self(calc(((stat(hitpoints) * 15) / 100) + 1)); // unlike activating, this doesn't seem to queue
     return;
 }
 mes("...and succeed, you quickly walk past.");
@@ -175,12 +179,12 @@ if(coordx(coord) > coordx(loc_coord)) {
 if (loc_find(coord, upass_speartrap) = true | loc_find(movecoord(coord, 0, 0, -1), upass_speartrap) = true) {
     loc_anim(speartrap_release);
     say("Ouch!");
-    queue(damage_player, 0, calc(((stat(hitpoints) * 10) / 100) + 1));
+    queue(damage_player, 0, calc(((stat(hitpoints) * 15) / 100) + 1));
 } else if (loc_find(coord, upass_double_springtrap_trigger) = true) {
     if(loc_find(movecoord(loc_coord, -1, 0, 0), upass_double_springtrap) = true | loc_find(movecoord(loc_coord, 0, 0, -1), upass_double_springtrap) = true) loc_anim(double_springtrap_release);
     say("Ouch!");
-    queue(damage_player, 0, calc(((stat_base(hitpoints) * 8) / 100) + 1));
-    world_delay(1);
+    queue(damage_player, 0, calc(((stat(hitpoints) * 20) / 100) + 1));
+    world_delay(1); // todo: check delay length
     loc_anim(double_springtrap_reset);
 }
 
@@ -191,7 +195,7 @@ if (loc_find(coord, upass_speartrap) = true | loc_find(movecoord(coord, 0, 0, -1
 if(last_useitem = woodplank) {
     mes("You place the plank across the flat rock...");
     anim(human_pickupfloor, 0);
-    sound_synth(put_down, 0, 0);
+    sound_synth(put_down, 1, 0);
     p_delay(1);
     mes("...and quickly walk over.");
     // Temp note: dur updated
@@ -224,14 +228,13 @@ if($choice = 2) {
 if_close;
 mes("You try to disarm the trap...");
 anim(human_pickpocket, 0);
-sound_synth(lockeddoor, 0, 0);
+sound_synth(lockeddoor, 1, 0);
 p_delay(1); // 2 ticks
-// TODO: check these numbers
-if(stat_random(thieving, 110, 320) = false) {
+if(stat_random(thieving, 160, 300) = false) {
     mes("...and fail, activating the trap!");
     @upass_orboflight_trap;
 }
-if(inv_freespace(inv) = 0 | inv_total(inv, caveorb1) > 0 | testbit(%upass_map_mechanisms, oc_param(caveorb1, orb_bit)) = ^true) {
+if(inv_freespace(inv) = 0 | inv_total(inv, caveorb1) > 0 | testbit(%ibanmulti, oc_param(caveorb1, orb_bit)) = ^true) {
     mes("...and succeed, you hear it resetting after a few seconds.");
     return;
 }
@@ -248,28 +251,47 @@ if(coordx(coord) < coordx(loc_coord)) {
 mes("You put your foot on the ledge and try to edge across...");
 def_coord $dest = 0_37_150_6_38;
 def_seq $seq = human_walk_sidestep;
+def_seq $end_seq = human_outof_sidestep;
 if(coordz(coord) < coordz(loc_coord)) {
     $seq = human_walk_sidestepl;
+    $end_seq = human_outof_sidestepl;
     $dest = movecoord($dest, 0, 0, 5);
     anim(human_into_sidestepl, 0);
 } else {
     anim(human_into_sidestep, 0);
 }
-~agility_force_move(0, $seq, 0_37_150_6_42);
+~set_forcemove_bas($seq);
+if(coordz(coord) >= coordz(loc_coord)) {
+    ~forcemove(0_37_150_6_43);
+    ~forcemove(0_37_150_6_42);
+} else {
+    ~forcemove(0_37_150_6_39);
+    ~forcemove(0_37_150_6_41);
+    ~forcemove(0_37_150_6_42);
+}
 // https://youtu.be/n_ip_vEDbCA?si=0_EUH-TcBp6oAAZL&t=547
-if(stat_random(agility, 90, 300) = false) {
+if(stat_random(agility, 10, 260) = false) {
     anim(human_walk_logbalance_stumble, 0);
+    sound_synth(stumble_loop, 5, 0); // 10 loops in osrs
     mes("You fall in to the rat pit.");
     p_exactmove(coord, movecoord(coord, -1, 0, 0), 18, 30, ^exact_south);
     p_delay(0);
+    ~update_bas;
     ~damage_self(5); // always 5
     p_delay(0);
     return;
 }
-~agility_force_move(0, $seq, $dest);
-if(coordz(coord) > coordz(loc_coord)) {
-    ~agility_force_move(0, $seq, movecoord(coord, 1, 0, 1));
+sound_synth(balancing_ledge, 1, 0); // only one loop? https://www.youtube.com/watch?v=n_ip_vEDbCA&t=628s
+if(coordz(coord) < coordz(loc_coord)) {
+    ~forcemove(0_37_150_6_41);
 }
+~forcemove($dest);
+if(coordz(coord) > coordz(loc_coord)) {
+    ~forcemove(movecoord(coord, 1, 0, 1));
+}
+anim($end_seq, 20);
+p_delay(0);
+~update_bas;
 
 [oploc1,walkway_upass_narrow_mid_top]
 p_arrivedelay;
@@ -280,9 +302,10 @@ if(coordx(coord) > coordx(loc_coord)) {
 } else {
     $end = movecoord(loc_coord, 1, 0, 0);
 }
+sound_synth(log_balance, 2, 0);
 ~agility_force_move(0, human_walk_logbalance, movecoord(coord, calc((coordx($end) - coordx(coord)) / 2), 0, calc((coordz($end) - coordz(coord)) / 2)));
 // https://youtu.be/n_ip_vEDbCA?si=0_EUH-TcBp6oAAZL&t=547
-if(stat_random(agility, 90, 300) = false) {
+if(stat_random(agility, 160, 300) = false) {
     // no actual difference in terms of angle or anything so guess these are hardcoded
     // (guessing all destinations are but w/e)
     def_int $dz = -1;
@@ -292,6 +315,7 @@ if(stat_random(agility, 90, 300) = false) {
         $dir = ^exact_north;
     }
     anim(human_walk_logbalance_stumble, 10);
+    sound_synth(stumble_loop, 5, 10);
     mes("...and fall off it.");
     p_delay(0);
     p_exactmove(coord, movecoord(coord, 0, 0, $dz), 30, 45, $dir);
@@ -315,19 +339,22 @@ if(coordx(loc_coord) < 2415) {
 }
 p_delay(0);
 p_walk($start);
-p_delay(2);
+p_delay(1);
 if(%upass_area2_pipe_used >= map_clock) {
     mes("The pipe is being used"); // todo: confirm, using the same as gnome course
     return;
 }
-%upass_area2_pipe_used = calc(map_clock + 6);
-~agility_exactmove(human_doublepipesqueeze, 30, 5, coord, movecoord(coord, calc(3 * $mod), 0, 0), 30, 126, $dir, true);
+%upass_area2_pipe_used = calc(map_clock + 15);
+~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, calc(3 * $mod), 0, 0), 30, 126, $dir, true);
+sound_synth(squeeze_in, 1, 0);
+p_delay(4);
 mes("You crawl through the pipe.");
-if(%upass_progress >= ^upass_killed_unicorn) {
+if(%upass >= ^upass_killed_unicorn) {
     p_telejump(movecoord(coord, calc(26*$mod), 0, 0));
 } else {
     p_telejump(movecoord(coord, $mod, 0, 0));
 }
+sound_synth(squeeze_in, 1, 0);
 p_delay(0);
 if($dir = ^exact_west) {
     ~change_merged_loc(movecoord(coord, sub($mod,1), 0, 0));
@@ -335,6 +362,7 @@ if($dir = ^exact_west) {
     ~change_merged_loc(movecoord(coord, $mod, 0, 0));
 }
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, calc(3 * $mod), 0, 0), 30, 126, $dir, true);
+sound_synth(squeeze_in, 1, 0);
 p_delay(0);
 stat_advance(agility, 30);
 
@@ -344,14 +372,14 @@ stat_advance(agility, 30);
 [label,upass_cross_bridge]
 mes("You attempt to walk over the remaining bridge...");
 p_delay(1);
-if(stat_random(agility, 90, 300) = false) {
+if(stat_random(agility, 160, 300) = false) {
     if(random(2) = 0) p_teleport(0_36_153_31_29);
     else p_teleport(0_36_154_29_10);
-    // sound fall_land
+    sound_synth(fall_land, 1, 0);
     mes("... but you slip and tumble into the darkness.");
     say("Ouch!");
     ~damage_self(calc(((stat(hitpoints) * 25) / 100) + 4));
-    if(testbit(%upass_map_mechanisms, ^upass_koftik_gone_insane) = ^false) {
+    if(testbit(%ibanmulti, ^upass_koftik_gone_insane) = ^false) {
         p_delay(0);
         // todo: figure out how long this should be, only works this way on RS3
         npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), caveguide4, 200);
@@ -375,6 +403,6 @@ if(coordz(coord) > coordz(loc_coord)) {
     $end = movecoord(loc_coord, 3, 0, 0);
 }
 // https://youtu.be/n_ip_vEDbCA?si=OKvgFalYoPKlW2AU&t=1308 delay = 35 in current osrs, this seems like 0...
-sound_synth(jump_no_land, 0, 0);
+sound_synth(jump, 1, 0);
 ~agility_exactmove(human_longjump, 20, 2, coord, $end, 38, 67, $dir, true);
 mes("... you manage to cross safely.");
