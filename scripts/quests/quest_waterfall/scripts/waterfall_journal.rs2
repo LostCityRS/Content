@@ -1,106 +1,124 @@
 [if_button,questlist:waterfall]
 def_string $text;
 
-// https://youtu.be/-EZCuwiuS88
-// https://youtu.be/hpFEPWzTgRk
-switch_int(%waterfall_quest) {
-    case ^waterfall_not_started : // https://www.youtube.com/watch?v=2PzFHPqAyWc
-        $text = "@dbl@I can start this quest by speaking to @dre@Almera@dbl@ in her house|@dbl@next to the @dre@Baxtorian Falls@dbl@.||";
-        $text = append($text, "@dbl@I need to be able to fight @dre@Level 84 Giants@dbl@.");
-    case ^waterfall_started : // https://www.youtube.com/watch?v=QKcPbLewwzo
-        $text = "@dbl@I spoke to @dre@Almera@dbl@ in a house close to the Baxtorian waterfall. Her son was missing so I offered to help find him. The boy, @dre@Hudon's@dbl@ looking for treasure in the waterfall.";
-    case ^waterfall_spoken_to_hudon : // https://discord.com/channels/1436052890765623447/1436129229363347567/1442239091965169834
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@dbl@I found Hudon a short raft ride down the river. He is convinced there is treasure here somewhere. Maybe I need to do a little research.|");
-    case ^waterfall_opened_book_on_baxtorian :
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|@str@convinced there is treasure here somewhere. Maybe I|");
-        $text = append($text, "@str@need to do a little research.||");
-        $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|@str@book tells of a sad love story about 2 elf lovers. It ends|");
-        $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|@str@after his wife dies. It is told that only Glarial could enter|");
-        $text = append($text, "@str@their home.||");
-        $text = append($text, "@dbl@The book also mentions @dre@Glarial's tomb@dbl@ and a pebble, it appears that the pebble is used to enter the tomb.|");
-        if (inv_total(inv, glarials_pebble_waterfall_quest) > 0) { // https://www.youtube.com/watch?v=vwM9jclC4W4
-            $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|@str@cave under the Tree Gnome Village by Golrie's ancestors.");
-        } else {
-            $text = append($text, "@dbl@From what I understand @dre@Glarial's pebble@dbl@ was hidden in a cave under the @dre@Tree Gnome Village@dbl@ by @dre@Golrie's@dbl@ ancestors.");
-        }
-    case ^waterfall_entered_glarial_tomb :
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|@str@convinced there is treasure here somewhere. Maybe I|");
-        $text = append($text, "@str@need to do a little research.||");
-        $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|@str@book tells of a sad love story about 2 elf lovers. It ends|");
-        $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|@str@after his wife dies. It is told that only Glarial could enter|");
-        $text = append($text, "@str@their home.||");
-        $text = append($text, "@str@The book also mentions Glarial's tomb and a pebble, it|@str@appears that the pebble is used to enter the tomb.|");
-        $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|@str@cave under the Tree Gnome Village by Golrie's ancestors.||");
-        $text = append($text, "@str@I have managed to enter the tomb of Glarial.");
-        if (inv_total(inv, glarials_urn_full_waterfall_quest) > 0 & inv_total(inv, glarials_amulet_waterfall_quest) < 1) {
-            $text = append($text, "|@dbl@I found Glarial's Urn within the tomb.|@dbl@I should keep looking to see what else I can find.");
-        }
-        if (inv_total(inv, glarials_amulet_waterfall_quest) > 0) {
-            $text = append($text, "|@str@There must be something that will help me down here.");
-            $text = append($text, "||@dbl@Inside the tomb I found Glarial's amulet and ashes. I wonder if I can find my way into Baxtorian's home through the waterfall?"); // https://www.youtube.com/watch?v=vwM9jclC4W4
-        } else {
-            $text = append($text, "|@dbl@There must be something that will help me down here.");
-        }
-    case ^waterfall_entered_waterfall :
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|@str@convinced there is treasure here somewhere. Maybe I|");
-        $text = append($text, "@str@need to do a little research.||");
-        $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|@str@book tells of a sad love story about 2 elf lovers. It ends|");
-        $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|@str@after his wife dies. It is told that only Glarial could enter|");
-        $text = append($text, "@str@their home.||");
-        $text = append($text, "@str@The book also mentions Glarial's tomb and a pebble, it|@str@appears that the pebble is used to enter the tomb.|");
-        $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|@str@cave under the Tree Gnome Village by Golrie's ancestors.||");
-        $text = append($text, "@str@I have managed to enter the tomb of Glarial.||");
-        $text = append($text, "@dbl@Inside the tomb I found @dre@Glarial's Amulet@dbl@ and used it to enter @dre@Baxtorian Falls@dbl@. I should look around and see if I can find the treasure.");
-    case ^waterfall_entered_puzzle_room :
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|@str@convinced there is treasure here somewhere. Maybe I|");
-        $text = append($text, "@str@need to do a little research.||");
-        $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|@str@book tells of a sad love story about 2 elf lovers. It ends|");
-        $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|@str@after his wife dies. It is told that only Glarial could enter|");
-        $text = append($text, "@str@their home.||");
-        $text = append($text, "@str@The book also mentions Glarial's tomb and a pebble, it|@str@appears that the pebble is used to enter the tomb.|");
-        $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|@str@cave under the Tree Gnome Village by Golrie's ancestors.||");
-        $text = append($text, "@str@I have managed to enter the tomb of Glarial.||");
-        $text = append($text, "@str@Inside the tomb I found Glarial's Amulet and used it to|@str@enter Baxtorian Falls.||");
-        $text = append($text, "@dbl@I found a @dre@Chalice@dbl@ within @dre@Baxtorian Falls@dbl@ which looks like it contains @dre@Baxtorian's Treasure@dbl@. However, it is floating out of reach. I'll need to work out how to get to it.");
-    case ^waterfall_placed_amulet :
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|@str@convinced there is treasure here somewhere. Maybe I|");
-        $text = append($text, "@str@need to do a little research.||");
-        $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|@str@book tells of a sad love story about 2 elf lovers. It ends|");
-        $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|@str@after his wife dies. It is told that only Glarial could enter|");
-        $text = append($text, "@str@their home.||");
-        $text = append($text, "@str@The book also mentions Glarial's tomb and a pebble, it|@str@appears that the pebble is used to enter the tomb.|");
-        $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|@str@cave under the Tree Gnome Village by Golrie's ancestors.||");
-        $text = append($text, "@str@I have managed to enter the tomb of Glarial.||");
-        $text = append($text, "@str@Inside the tomb I found Glarial's Amulet and used it to|@str@enter Baxtorian Falls.||");
-        $text = append($text, "@dbl@I found a @dre@Chalice@dbl@ within @dre@Baxtorian Falls@dbl@ which looks like it contains @dre@Baxtorian's Treasure@dbl@. The @dre@Chalice@dbl@ was floating out of reach but I worked out how to raise the floor to get to it. Now I just need to retrieve the treasure from it.");
-    case ^waterfall_complete :
-        $text = "@str@I spoke to Almera in a house close to the Baxtorian|@str@waterfall. Her son was missing so I offered to help find|";
-        $text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
-        $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|@str@convinced there is treasure here somewhere. Maybe I|");
-        $text = append($text, "@str@need to do a little research.||");
-        $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|@str@book tells of a sad love story about 2 elf lovers. It ends|");
-        $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|@str@after his wife dies. It is told that only Glarial could enter|");
-        $text = append($text, "@str@their home.||");
-        $text = append($text, "@str@The book also mentions Glarial's tomb and a pebble, it|@str@appears that the pebble is used to enter the tomb.|");
-        $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|@str@cave under the Tree Gnome Village by Golrie's ancestors.||");
-        $text = append($text, "@str@I have managed to enter the tomb of Glarial.||");
-        $text = append($text, "@str@Inside the tomb I found Glarial's Amulet and used it to|@str@enter Baxtorian Falls.||");
-        $text = append($text, "@str@I found a Chalice within Baxtorian Falls which contained|@str@Baxtorian's Treasure. The Chalice was floating out of reach|");
-        $text = append($text, "@str@but I worked out how to raise the floor to get to it. I then|@str@managed to obtain the treasure by swapping it for Glarial's|");
-        $text = append($text, "@str@Ashes.||");
-        $text = append($text, "@red@QUEST COMPLETE!");
+// The OSRS quest journal was heavily updated, probably around the release of Song of the Elves
+// The RS3 quest journal recieved a smaller update in July 2009 "Added a bit more information to the Waterfall quest journal."
+// The following is primarily based on historical sources and the RuneFest images, with minor reference to RS3
+// I've put in comments lines I've identified as part of the 2009 update from RS3
+// RS3 journal: https://www.youtube.com/watch?v=SivKvHgOmxI
+if(%waterfall_quest = ^waterfall_not_started) { // RS2 December 2008 https://www.youtube.com/watch?v=2PzFHPqAyWc
+	$text = "@dbl@I can start this quest by speaking to @dre@Almera@dbl@ in her house|";
+	$text = append($text, "@dbl@next to the @dre@Baxtorian Falls@dbl@.||");
+    $text = append($text, "@dbl@I need to be able to fight @dre@Level 84 Giants@dbl@.");
+}
+
+if(%waterfall_quest > ^waterfall_started) {
+	$text = append($text, "@str@I spoke to Almera in a house close to the Baxtorian|");
+	$text = append($text, "@str@waterfall. Her son was missing so I offered to help find|");
+	$text = append($text, "@str@him. The boy, Hudon's looking for treasure in the waterfall.||");
+} else if(%waterfall_quest = ^waterfall_started) { // RS2 August 2008 https://www.youtube.com/watch?v=QKcPbLewwzo&t=125s
+	$text = append($text, "@dbl@I spoke to @dre@Almera@dbl@ in a house close to the Baxtorian|");
+	$text = append($text, "@dbl@waterfall. Her son was missing so I offered to help find|");
+	$text = append($text, "@dbl@him. The boy, @dre@Hudon's@dbl@ looking for treasure in the waterfall.||");
+    // RS3 has the additional line "She said I could use the raft at the back of the house to try and find him."
+}
+
+if(%waterfall_quest > ^waterfall_spoken_to_hudon) {
+    $text = append($text, "@str@I found Hudon a short raft ride down the river. He is|");
+	$text = append($text, "@str@convinced there is treasure here somewhere. Maybe I|");
+    $text = append($text, "@str@need to do a little research.||");
+    $text = append($text, "@str@I found a book in the tourist office about Baxtorian. The|");
+	$text = append($text, "@str@book tells of a sad love story about 2 elf lovers. It ends|");
+    $text = append($text, "@str@with Baxtorian withdrawing to his home under the waterfall|");
+    $text = append($text, "@str@after his wife dies. It is told that only Glarial could enter|");
+    $text = append($text, "@str@their home.||");
+} else if(%waterfall_quest = ^waterfall_spoken_to_hudon) { // OSRS July 2014 https://www.youtube.com/watch?v=F0W3jtscqvU&t=348s
+	$text = append($text, "@dbl@I found Hudon a short raft ride down the river. He is|");
+	$text = append($text, "@dbl@convinced there is treasure here somewhere. Maybe I|");
+	$text = append($text, "@dbl@need to do a little research.||");
+}
+
+if(%waterfall_quest > ^waterfall_opened_book_on_baxtorian) {
+    $text = append($text, "@str@The book also mentions Glarial's tomb and a pebble, it|");
+    $text = append($text, "@str@appears that the pebble is used to enter the tomb. From|");
+    $text = append($text, "@str@what I understand Glarial's pebble was hidden in a cave|");
+    $text = append($text, "@str@under the Tree Gnome Village by Golrie's ancestors.||");
+} else if(%waterfall_quest = ^waterfall_opened_book_on_baxtorian) { // OSRS July 2014 https://www.youtube.com/watch?v=F0W3jtscqvU&t=408s
+    $text = append($text, "@dbl@The book also mentions @dre@Glarial's tomb@dbl@ and a pebble, it|");
+    $text = append($text, "@dbl@appears that the pebble is used to enter the tomb.|");
+    if (inv_total(inv, glarials_pebble_waterfall_quest) > 0) { // RS2 August 2009 Post-Update https://www.youtube.com/watch?v=VhSmQKe_h0Q&t=200s
+        $text = append($text, "@str@From what I understand Glarial's pebble was hidden in a|");
+        $text = append($text, "@str@cave under the Tree Gnome Village by Golrie's ancestors.||");
+    } else {
+        $text = append($text, "@dbl@From what I understand @dre@Glarial's pebble@dbl@ was hidden in a|");
+        $text = append($text, "@dbl@cave under the @dre@Tree Gnome Village@dbl@ by @dre@Golrie's@dbl@ ancestors.||");
+    }
+}
+
+if(%waterfall_quest > ^waterfall_entered_glarial_tomb) {
+    $text = append($text, "@str@I have managed to enter the tomb of Glarial. There must be|");
+    $text = append($text, "@str@something that will help me down here.|");
+    $text = append($text, "@str@Inside the tomb I found Glarial's amulet.||");
+} else if(%waterfall_quest = ^waterfall_entered_glarial_tomb) {
+    if (inv_total(inv, glarials_amulet_waterfall_quest) < 1 & inv_total(inv, glarials_urn_full_waterfall_quest) > 0) {
+        $text = append($text, "@dbl@I have managed to enter the tomb of Glarial. There must be|");
+		$text = append($text, "@dbl@something that will help me down here.||");
+        $text = append($text, "@dbl@Inside the tomb I found Glarial's ashes.|");
+    } else if (inv_total(inv, glarials_amulet_waterfall_quest) > 0 & inv_total(inv, glarials_urn_full_waterfall_quest) < 1) {
+        $text = append($text, "@dbl@I have managed to enter the tomb of Glarial. There must be|");
+		$text = append($text, "@dbl@something that will help me down here.||");
+        $text = append($text, "@dbl@Inside the tomb I found Glarial's amulet.|");            
+    } else if (inv_total(inv, glarials_amulet_waterfall_quest) > 0 & inv_total(inv, glarials_urn_full_waterfall_quest) > 0) { // OSRS April 2015: https://www.youtube.com/watch?v=hkJYdFIDCgE&t=1965
+        $text = append($text, "@str@I have managed to enter the tomb of Glarial. There must be|");
+        $text = append($text, "@str@something that will help me down here.||");
+        $text = append($text, "@dbl@Inside the tomb I found Glarial's amulet and ashes.|");
+        // RS3 has the additional line "I wonder if I can find my way into Baxtorian's home through the waterfall?"
+    } else {
+        $text = append($text, "@dbl@I have managed to enter the tomb of Glarial. There must be|");
+        $text = append($text, "@dbl@something that will help me down here.||");
+    }
+}
+
+if(%waterfall_quest > ^waterfall_entered_waterfall) {
+    $text = append($text, "@str@I finally got access to the derelict home of Baxtorian. The|");
+    $text = append($text, "@str@door must have been keyed to Glarial's amulet.||");
+} else if(%waterfall_quest = ^waterfall_entered_waterfall) { // RS2 February 2007 https://www.youtube.com/watch?v=d3tlW_G7dNo&t=32s
+    $text = append($text, "@dbl@I finally got access to the derelict home of Baxtorian. The|");
+    $text = append($text, "@dbl@door must have been keyed to Glarial's amulet.||");
+    // RS3 has the additional line "I should explore the caverns and see what I can find."
+}
+
+def_int $pillar_rune_count = bitcount(getbit_range(%pillar_waterfall_quest, 1, 18)); // Checks if any runes has been placed on the pillar
+if(%waterfall_quest > ^waterfall_entered_puzzle_room) {
+    $text = append($text, "@str@I have found a room containing the Chalice of Eternity. The|");
+    $text = append($text, "@str@ chalice is suspended in midair just out of reach.||");
+    $text = append($text, "@str@Putting runes on the pillars activated some ancient magic.|");
+    $text = append($text, "@str@Maybe I should try to finish casting the prehistoric spell.||");
+} else if(%waterfall_quest = ^waterfall_entered_puzzle_room) {
+    $text = append($text, "@dbl@I have found a room containing the @dre@Chalice of Eternity.@dbl@ The|");
+    $text = append($text, "@dbl@ chalice is suspended in midair just out of reach.||");
+    // RS3 has the additional line "There are six pillars surrounding it, perhaps I should look at them more closely."
+    if($pillar_rune_count > 0) {
+        $text = append($text, "@dbl@Putting runes on the pillars activated some ancient magic.|");
+    	$text = append($text, "@dbl@Maybe I should try to finish casting the prehistoric spell.||");
+        // RS3 has the additional line "I think those statues at the end of the hall are the key."
+    }
+}
+
+if(%waterfall_quest > ^waterfall_placed_amulet) {
+    $text = append($text, "@str@By putting Glarial's amulet on her statue I finished a spell|");
+    $text = append($text, "@str@that made the floor raise. Now I'm able to get to the|");
+    $text = append($text, "@str@chalice.||");
+} else if(%waterfall_quest = ^waterfall_placed_amulet) {
+    $text = append($text, "@dbl@By putting Glarial's amulet on her statue I finished a spell|");
+    $text = append($text, "@dbl@that made the floor raise. Now I'm able to get to the|");
+    $text = append($text, "@dbl@chalice.||");
+}
+
+if(%waterfall_quest = ^waterfall_complete) {
+    $text = append($text, "@str@Using the Glarial's ashes as a counterweight, I was able to|");
+    $text = append($text, "@str@remove the treasure that had been left in the chalice.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
 }
 
 ~quest_journal("Waterfall Quest", $text);
