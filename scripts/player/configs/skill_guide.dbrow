@@ -1,3 +1,6 @@
+// https://github.com/AmVoidGuy/skillGuides
+// https://oldschool.runescape.wiki/w/User:Hlwys/Sandbox2 07 clientscript
+
 [skill_guide_combat]
 table=skill_guide_ops
 data=lookup,attack
@@ -98,7 +101,8 @@ data=advancement,Able to wear:
 data=inv,skill_guide_ranged_armour
 data=unlock,1,Plain leather items.
 data=unlock,1,Hard leather body (with defence 10).
-data=unlock,20,Studded leather body (with defence 20).
+// Updated to correct level sometime by ~july 06. After ranger boot model update
+data=unlock,1,Studded leather body (with defence 20).
 data=unlock,20,Studded leather chaps.
 data=unlock,20,Coif.
 data=unlock,40,Members: Rangers boots.
@@ -131,6 +135,7 @@ data=op,Armour,skill_guide_magic_armour
 [skill_guide_magic_spells]
 table=skill_guides
 data=name,Magic - Spells
+data=advancement,
 data=unlock,-1,"To view the available spells, select the\nspellbook icon on the side interface.\nYou can see what each spell does by\nmoving your mouse over its icon."
 
 // note: derived from 2007 clientscript
@@ -138,13 +143,14 @@ data=unlock,-1,"To view the available spells, select the\nspellbook icon on the 
 [skill_guide_magic_armour]
 table=skill_guides
 data=name,Magic - Armour
+data=advancement,Able to wear:
 data=inv,skill_guide_magic_armour
 data=unlock,20,Members: Wizard boots.
-data=unlock,40,Members: Splitbark helm\n     (with defence 40).
-data=unlock,40,Members: Splitbark body\n     (with defence 40).
-data=unlock,40,Members: Splitbark legs\n     (with defence 40).
-data=unlock,40,Members: Splitbark gauntlets\n     (with defence 40).
-data=unlock,40,Members: Splitbark greaves\n     (with defence 40).
+data=unlock,40,Members: Splitbark helm (with defence 40).
+data=unlock,40,Members: Splitbark body (with defence 40).
+data=unlock,40,Members: Splitbark legs (with defence 40).
+data=unlock,40,Members: Splitbark gauntlets (with defence 40).
+data=unlock,40,Members: Splitbark greaves (with defence 40).
 
 // ----
 
@@ -157,6 +163,7 @@ data=op,Prayer,skill_guide_prayer_prayer
 [skill_guide_prayer_prayer]
 table=skill_guides
 data=name,Prayer
+data=advancement,
 // skill_guide_prayer: inv 275 (does this mean no prayer guide, or could they be text-only with no inv?)
 data=unlock,-1,"To view the available prayers, select\nthe Prayer icon on the side interface.\nYou can see what each Prayer does by\nmoving your mouse over its icon."
 
@@ -182,7 +189,7 @@ data=unlock,1,Low level agility arena obstacles.
 data=unlock,20,Medium level agility arena obstacles.
 data=unlock,35,Barbarian Outpost agility course.
 data=unlock,40,High level agility arena obstacles.
-data=unlock,52,Wilderness course.
+data=unlock,52,Wilderness agility course.
 
 // ----
 
@@ -219,6 +226,7 @@ data=unlock,75,Torstol.
 [skill_guide_herblore_potions]
 table=skill_guides
 data=name,Herblore - Potions
+data=advancement,Able to make:
 data=inv,skill_guide_herblore_potions
 data=unlock,-1,You must complete the Druidic Ritual\nquest before you can use Herblore.
 data=unlock,3,Attack potion\nGuam leaf & Eye of newt.
@@ -259,13 +267,15 @@ data=op,Stalls,skill_guide_thieving_stalls
 [skill_guide_thieving_stalls]
 table=skill_guides
 data=name,Thieving - Stalls
+data=advancement,Able to steal from:
 data=inv,skill_guide_thieving_stalls
 data=unlock,2,Vegetable stall.
 data=unlock,5,Cake stall.
 data=unlock,5,Tea stall.
 data=unlock,5,Crafting stall.
 data=unlock,5,Monkey food stall.
-data=unlock,20,Silk stall.
+// [sic] capital S
+data=unlock,20,Silk Stall.
 data=unlock,35,Fur stall.
 data=unlock,42,Fish stall.
 data=unlock,50,Silver stall.
@@ -278,6 +288,7 @@ data=unlock,75,Gems stall.
 [skill_guide_thieving_pickpocket]
 table=skill_guides
 data=name,Thieving - Pickpocket
+data=advancement,Able to pickpocket:
 data=inv,skill_guide_thieving_pickpocket
 data=unlock,1,Man.
 data=unlock,10,Farmer.
@@ -308,6 +319,7 @@ data=op,Staffs,skill_guide_crafting_staffs
 [skill_guide_crafting_spinning]
 table=skill_guides
 data=name,Crafting - Spinning
+data=advancement,Able to spin:
 data=inv,skill_guide_crafting_spinning
 data=unlock,1,Wool.
 data=unlock,10,Members: Flax into bow strings.
@@ -316,6 +328,7 @@ data=unlock,10,Members: Flax into bow strings.
 [skill_guide_crafting_pottery]
 table=skill_guides
 data=name,Crafting - Pottery
+data=advancement,Able to make:
 data=inv,skill_guide_crafting_pottery
 data=unlock,1,Pot.
 data=unlock,7,Pie dish.
@@ -325,6 +338,7 @@ data=unlock,8,Bowl.
 [skill_guide_crafting_glass]
 table=skill_guides
 data=name,Crafting - Glass
+data=advancement,Able to blow:
 data=inv,skill_guide_crafting_glass
 data=unlock,1,Members: Beer glass.
 data=unlock,33,Members: Vial.
@@ -334,6 +348,7 @@ data=unlock,46,Members: Glass orb.
 [skill_guide_crafting_jewellery]
 table=skill_guides
 data=name,Crafting - Jewellery
+data=advancement,Able to make:
 data=inv,skill_guide_crafting_jewellery
 data=unlock,1,Members: Cut opal.
 data=unlock,5,Gold ring.
@@ -368,6 +383,7 @@ data=unlock,80,Members: Dragonstone amulet.
 [skill_guide_crafting_staffs]
 table=skill_guides
 data=name,Crafting - Staffs
+data=advancement,Able to make:
 data=inv,skill_guide_crafting_staffs
 data=unlock,54,Members: Water battlestaff.
 data=unlock,58,Members: Earth battlestaff.
@@ -388,7 +404,8 @@ data=unlock,14,Leather body.
 data=unlock,15,Members: Snail helmet.
 data=unlock,18,Leather chaps.
 data=unlock,28,Hard leather body.
-data=unlock,38,Members: Coif.
+// [sic] No period
+data=unlock,38,Members: Coif
 data=unlock,41,Members: Studded body.
 data=unlock,44,Members: Studded chaps.
 data=unlock,57,Members: Green dragonhide vambraces.
@@ -416,6 +433,7 @@ data=op,Runes,skill_guide_runecrafting_runecrafting
 [skill_guide_runecrafting_runecrafting]
 table=skill_guides
 data=name,Runecrafting
+data=advancement,Able to craft:
 data=inv,skill_guide_runecrafting
 data=unlock,1,Air runes.
 data=unlock,2,Mind runes.
@@ -537,8 +555,8 @@ data=unlock,11,Bronze chainmail bodies.\n          3 Bars
 data=unlock,12,Bronze kite shields.\n          3 Bars
 // [sic] exact number of spaces
 data=unlock,13,Members: Bronze claws.\n          2 Bars
-// [sic] exact number of spaces
-data=unlock,14,Bronze two handed swords.\n          3 Bars
+// [sic] exact number of spaces. No period
+data=unlock,14,Bronze two handed swords\n          3 Bars
 // [sic] exact number of spaces
 data=unlock,16,Bronze plate legs.\n          3 Bars
 // [sic] exact number of spaces
@@ -588,7 +606,8 @@ data=unlock,34,Steel shortswords.\n          1 Bar
 data=unlock,34,Members: Steel dart tips.\n          1 Bar
 data=unlock,35,Steel scimitars.\n          2 Bars
 data=unlock,35,Members: Steel arrow heads.\n          1 Bar
-data=unlock,35,Members: Cannonballs.\n          1 Bar
+// [sic] space
+data=unlock,35,Members: Cannon balls.\n          1 Bar
 data=unlock,36,Steel longswords.\n          2 Bars
 data=unlock,37,Steel full helms.\n          2 Bars
 data=unlock,37,Members: Steel throwing knives.\n          1 Bar
@@ -841,8 +860,10 @@ table=skill_guides
 data=name,Cooking - Cakes
 data=advancement,Able to cook:
 data=inv,skill_guide_cooking_cakes
-data=unlock,40,Cake.
-data=unlock,50,Chocolate cake.
+// [sic] colon instead of period
+data=unlock,40,Cake:
+// [sic] colon instead of period
+data=unlock,50,Chocolate cake:
 // [sic] no "To make" text
 // [sic] exact number of spaces
 data=unlock,-1,"1. Mix flour, eggs, and milk together in a\n     cake tin."
@@ -950,6 +971,7 @@ data=unlock,75,Rune arrows.
 [skill_guide_fletching_darts]
 table=skill_guides
 data=name,Fletching - Darts
+data=advancement,Able to fletch:
 data=inv,skill_guide_fletching_darts
 data=unlock,1,Bronze darts.
 data=unlock,22,Iron darts.
@@ -962,6 +984,7 @@ data=unlock,81,Rune darts.
 [skill_guide_fletching_bolts]
 table=skill_guides
 data=name,Fletching - Bolts
+data=advancement,Able to fletch:
 data=inv,skill_guide_fletching_bolts
 data=unlock,11,Opal-tipped bolts.
 data=unlock,41,Pearl-tipped bolts.

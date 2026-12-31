@@ -1,5 +1,5 @@
 [if_button,stats:attack] @skill_guide(attack, 0);
-[if_button,stats:hitpoints] @skill_guide(attack, 0);
+[if_button,stats:hitpoints] @skill_guide(attack, 1);
 [if_button,stats:strength] @skill_guide(attack, 0);
 [if_button,stats:defence] @skill_guide(attack, 1);
 [if_button,stats:mining] @skill_guide(mining, 0);
@@ -56,6 +56,12 @@ if ($skill ! null) {
 }
 
 def_int $rows = db_getfieldcount($guide, skill_guides:unlock);
+// If there are multi-line unlocks, they shift the inv down to line up with the text
+def_int $offset = ~skill_guide_row_offset($guide, $rows);
+// All of the farming ones are shifted regardless except allotments for some reason...
+// Strength guides also aren't shifted when they should be.
+// Probably picked between two procs manually but they all line up except those it seems.
+if_setposition(skill_guide:levelinv, 0, $offset);
 def_int $i = 0;
 
 // update header
@@ -248,3 +254,16 @@ if (%skill_guide_pages < 7) {
     $page = sub($page, 1);
 }
 @skill_guide(%skill_guide_skill, $page);
+
+[proc,skill_guide_row_offset](dbrow $guide, int $rows)(int)
+def_int $i = 0;
+while ($i < $rows) {
+    def_int $level;
+    def_string $text;
+    $level, $text = db_getfield($guide, skill_guides:unlock, $i);
+    if ($level ! -1 & string_indexof_string("\\n", $text) ! -1) {
+        return (8);
+    }
+    $i = add($i, 1);
+}
+return (0);
