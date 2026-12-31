@@ -23,13 +23,12 @@ if (~npc_check_notcombat_self = false) {
 if_close;
 npc_anim(specter_attack, 0);
 spotanim_npc(specter_goo_launch, 500, 0); // 500 is correct
-sound_synth(slayerdoors_close, 1, 0);
+sound_synth(spectre_attack, 1, 0);
 %npc_action_delay = add(map_clock, 4);
 def_int $duration = ~player_projectile(npc_coord, coord, uid, specter_goo_travel, 61, 40, 32, 5, 14, 0, 10);
-def_int $maxhit = 8;
-def_int $damage = randominc($maxhit);
-if(inv_total(worn, slayer_nosepeg) = 0) {
-    $damage = 14; // un-protectable
+def_int $damage = randominc(8);
+
+if (inv_total(worn, slayer_nosepeg) = 0) {
     // reduction is 20% (current) for att/str/range/mage, 10% on def and prayer
     // stat reduction isnt queued
     stat_drain(attack, 0, 80);
@@ -39,12 +38,14 @@ if(inv_total(worn, slayer_nosepeg) = 0) {
     stat_drain(agility, 0, 40);
     stat_drain(defence, 0, 40);
     stat_drain(prayer, 0, 40);
+    ~npc_set_attack_vars;
+    $damage = 14; // un-protectable
+} else if (~check_protect_prayer(^magic_style) = true | ~npc_player_hit_roll(^magic_style) = false) {
+    $damage = 0;
 }
-if (~npc_player_hit_roll(^magic_style) = true | inv_total(worn, slayer_nosepeg) = 0) {
-    queue(combat_damage_player, calc($duration / 30), $damage);
-} else {
-    queue(combat_damage_player, calc($duration / 30), 0);
-}
+~npc_set_attack_vars;
+queue(combat_damage_player, calc($duration / 30), $damage);
+
 spotanim_pl(specter_goo_impact, 320, $duration);
 sound_synth(goo_hit, 1, $duration);
 queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
