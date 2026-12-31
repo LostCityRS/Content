@@ -186,6 +186,7 @@ while (calc($currenttime - %misc_last_update) >= ^MISCELLANIA_INTERVAL) {
 // Fetch varps and varbits
 def_int $resource_pts = %misc_restotal;
 def_int $current_slot = 0;
+def_int $i = 0;
 
 // Wood[Maple Logs] (InverseCost = 160)
 def_int $wood_qty = calc(102 * $resource_pts * %misc_points_wood / 2048);
@@ -199,12 +200,17 @@ if ($wood_qty > 0) {
 
 // Coal (InverseCost = 98)
 def_int $coal_qty = calc(60 * $resource_pts * %misc_points_mine / 2048);
+def_namedobj $gem;
 if ($coal_qty > 0) {
     inv_add(inv, cert_coal, $coal_qty);
     wealth_event(^wealth_kingdom_collect, oc_debugname(cert_coal), $coal_qty, calc($coal_qty * oc_cost(cert_coal)));
-    // inv_setslot(misc_resources_collected, $CurrentSlot, coal, $coal_qty);
-    // $CurrentSlot = add($CurrentSlot, 1);
-    // For 2005, add gems drops. 1 gem for 100 coal, 1 per 200 thereafter
+    while($i < $coal_qty) {
+        $gem = ~misc_gem_table;
+        inv_add(inv, $gem, 1);
+        wealth_event(^wealth_kingdom_collect, oc_debugname($gem), 1, oc_cost($gem));
+        if($i < 100) $i = add($i, 100);
+        else $i = add($i, 200);
+    }
 }
 
 // Fish (InverseCost = 158)
@@ -222,10 +228,6 @@ if ($fish_qty > 0) {
             inv_add(inv, cert_swordfish, $swordfish_qty);
             wealth_event(^wealth_kingdom_collect, oc_debugname(cert_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_swordfish)));
         }
-        // inv_setslot(misc_resources_collected, $CurrentSlot, tuna, calc($fish_qty / 2)); // 50% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
-        // inv_setslot(misc_resources_collected, $CurrentSlot, swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
     } else {
         if ($tuna_qty > 0) {
             inv_add(inv, cert_raw_tuna, $tuna_qty);
@@ -235,10 +237,6 @@ if ($fish_qty > 0) {
             inv_add(inv, cert_raw_swordfish, $swordfish_qty);
             wealth_event(^wealth_kingdom_collect, oc_debugname(cert_raw_swordfish), $swordfish_qty, calc($swordfish_qty * oc_cost(cert_raw_swordfish)));
         }
-        // inv_setslot(misc_resources_collected, $CurrentSlot, raw_tuna, calc($fish_qty / 2)); // 50% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
-        // inv_setslot(misc_resources_collected, $CurrentSlot, raw_swordfish, calc($fish_qty * 3 / 20)); // 15% Quantity
-        // $CurrentSlot = add($CurrentSlot, 1);
     }
     // For 2005, 1 loot per 100 tuna
 }
@@ -387,3 +385,10 @@ if ($random < 10) {
 } else if ($random < 46) {
     return (unidentified_dwarf_weed, 1);
 }
+
+[proc,misc_gem_table]()(namedobj)
+def_int $rand = random(58);
+if ($rand < 2) return (cert_uncut_diamond);
+if ($rand < 10) return (cert_uncut_ruby);
+if ($rand < 26) return (cert_uncut_emerald);
+return (cert_uncut_sapphire);
