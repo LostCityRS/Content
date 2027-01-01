@@ -2,7 +2,7 @@
 def_string $text;
 
 // The OSRS quest journal was heavily updated, probably around the release of Song of the Elves
-// The RS3 quest journal recieved a smaller update in July 2009 "Added a bit more information to the Waterfall quest journal."
+// The RS3 quest journal received a smaller update in July 2009 "Added a bit more information to the Waterfall quest journal."
 // The following is primarily based on historical sources and the RuneFest images, with minor reference to RS3
 // I've put in comments lines I've identified as part of the 2009 update from RS3
 // RS3 journal: https://www.youtube.com/watch?v=SivKvHgOmxI
@@ -94,6 +94,7 @@ if(%waterfall_quest > ^waterfall_entered_puzzle_room) {
     $text = append($text, "@str@ chalice is suspended in midair just out of reach.||");
     $text = append($text, "@str@Putting runes on the pillars activated some ancient magic.|");
     $text = append($text, "@str@Maybe I should try to finish casting the prehistoric spell.||");
+	// RS3 has the additional line "I think those statues at the end of the hall are the key." here before quest completion
 } else if(%waterfall_quest = ^waterfall_entered_puzzle_room) {
     $text = append($text, "@dbl@I have found a room containing the @dre@Chalice of Eternity.@dbl@ The|");
     $text = append($text, "@dbl@ chalice is suspended in midair just out of reach.||");
