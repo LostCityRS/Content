@@ -58,7 +58,6 @@ recol5s=31649
 recol5d=26316
 moverestrict=nomove
 defaultmode=none
-wanderrange=0
 
 [misc_etc_man_1]
 name=Arnor
@@ -88,7 +87,6 @@ recol4s=24075
 recol4d=30320
 recol5s=6273
 recol5d=22057
-wanderrange=5
 respawnrate=50
 
 [misc_etc_man_2]
@@ -120,7 +118,6 @@ recol5s=6273
 recol5d=22057
 recol6s=21001
 recol6d=8555
-wanderrange=5
 respawnrate=50
 
 [misc_etc_man_3]
@@ -150,7 +147,6 @@ recol4s=24075
 recol4d=30320
 recol5s=6273
 recol5d=22057
-wanderrange=5
 respawnrate=50
 
 [misc_etc_woman_1]
@@ -181,10 +177,9 @@ recol5s=6273
 recol5d=22017
 recol6s=32735
 recol6d=21103
+respawnrate=50
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-respawnrate=50
 
 [misc_etc_woman_2]
 name=Matilda
@@ -214,10 +209,9 @@ recol5s=6273
 recol5d=22057
 recol6s=7298
 recol6d=98
+respawnrate=50
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-respawnrate=50
 
 [misc_etc_woman_3]
 name=Ashild
@@ -246,10 +240,9 @@ recol5s=6273
 recol5d=19942
 recol6s=7298
 recol6d=98
+respawnrate=50
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-respawnrate=50
 
 [etc_guard1]
 name=Skraeling
@@ -289,7 +282,7 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
-param=attackrate,4
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
@@ -303,9 +296,6 @@ param=attack_sound,null
 param=defend_sound,null
 param=death_sound,null
 param=market_guard,1
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [etc_guard2]
 name=Skraeling
@@ -345,7 +335,7 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
-param=attackrate,4
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
@@ -359,9 +349,6 @@ param=attack_sound,null
 param=defend_sound,null
 param=death_sound,null
 param=market_guard,1
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [etc_fish_monger]
 vislevel=hide
@@ -394,12 +381,12 @@ recol5s=7329
 recol5d=8457
 recol6s=15649
 recol6d=9445
+wanderrange=2
 param=owned_shop,etc_fishmonger
 param=shop_sell_multiplier,1300
 param=shop_buy_multiplier,700
 param=shop_delta,30
 param=shop_title,Etceteria Fish
-wanderrange=2
 
 [etc_veg_monger]
 vislevel=hide
@@ -431,12 +418,12 @@ recol4s=6273
 recol4d=23014
 recol5s=7329
 recol5d=9379
+wanderrange=2
 param=owned_shop,etc_greengrocer
 param=shop_sell_multiplier,1200
 param=shop_buy_multiplier,950
 param=shop_delta,20
 param=shop_title,Island Greengrocer
-wanderrange=2
 
 [misc_prince_brand]
 name=Prince Brand
@@ -509,10 +496,10 @@ model1=model_3001_npc
 head1=npc_1373_head
 recol1s=29494
 recol1d=28403
-wanderrange=0
+wanderrange=2
+timer=4
 moverestrict=nomove
 defaultmode=none
-timer=4
 
 [misc_ulby_doorguard]
 name=Guard
@@ -543,7 +530,6 @@ recol2s=2340
 recol2d=5250
 recol3s=7328
 recol3d=21000
-wanderrange=0
 moverestrict=nomove
 defaultmode=none
 
@@ -579,9 +565,9 @@ recol5d=30647
 recol6s=32735
 recol6d=12288
 wanderrange=0
+timer=25
 moverestrict=nomove
 defaultmode=none
-timer=25
 
 [misc_smithy]
 name=Derrik
@@ -609,7 +595,7 @@ recol2d=10465
 recol3s=6273
 recol3d=0
 wanderrange=5
-// maxrange=7
+maxrange=7
 moverestrict=indoors
 
 [misc_farmer]
@@ -697,7 +683,6 @@ recol4s=24075
 recol4d=30320
 recol5s=6273
 recol5d=22057
-wanderrange=5
 
 [misc_man_1]
 name=Ragnar
@@ -729,17 +714,10 @@ recol5s=6273
 recol5d=19942
 recol6s=21001
 recol6d=128
-param=attackrate,4
+respawnrate=50
 param=damagetype,^crush_style
 param=attack_anim,null
 param=defend_anim,null
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_man_2]
 name=Einar
@@ -769,17 +747,10 @@ recol4s=24075
 recol4d=30320
 recol5s=6273
 recol5d=19942
-param=attackrate,4
+respawnrate=50
 param=damagetype,^crush_style
 param=attack_anim,null
 param=defend_anim,null
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_man_3]
 name=Alrik
@@ -812,17 +783,11 @@ recol5s=6273
 recol5d=22017
 recol6s=15855
 recol6d=12579
-param=attackrate,4
+respawnrate=50
+moverestrict=indoors
 param=damagetype,^crush_style
 param=attack_anim,null
 param=defend_anim,null
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_woman_1]
 name=Thorhild
@@ -851,17 +816,13 @@ recol5s=6273
 recol5d=22057
 recol6s=7298
 recol6d=98
-param=attackrate,4
+respawnrate=50
+moverestrict=indoors
 param=damagetype,^crush_style
 param=attack_anim,null
 param=defend_anim,null
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
-wanderrange=5
-maxrange=7
-respawnrate=50
+param=defend_sound,female_hit
+param=death_sound,female_death
 
 [misc_woman_2]
 name=Halla
@@ -890,17 +851,13 @@ recol4s=24075
 recol4d=30320
 recol5s=6273
 recol5d=19942
-param=attackrate,4
+respawnrate=50
+moverestrict=indoors
 param=damagetype,^crush_style
 param=attack_anim,null
 param=defend_anim,null
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_woman_3]
 name=Yrsa
@@ -928,19 +885,12 @@ recol4s=24075
 recol4d=30320
 recol5s=6273
 recol5d=19942
-wanderrange=5
-maxrange=7
-param=attackrate,4
+respawnrate=50
 param=damagetype,^crush_style
 param=attack_anim,null
 param=defend_anim,null
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_sailor]
 vislevel=hide
@@ -971,7 +921,7 @@ recol4s=6273
 recol4d=23014
 recol5s=7329
 recol5d=3206
-wanderrange=3
+wanderrange=8
 
 [misc_woman_4]
 name=Rannveig
@@ -1004,22 +954,15 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
 param=magicdefence,-12
 param=rangedefence,-12
-param=attackrate,4
 param=damagetype,^crush_style
-param=attack_anim,human_unarmedpunch
-param=defend_anim,human_unarmed_def
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_woman_5]
 name=Thora
@@ -1052,6 +995,8 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
+respawnrate=50
+moverestrict=indoors
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
@@ -1060,9 +1005,6 @@ param=rangedefence,-12
 param=damagetype,^crush_style
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_woman_6]
 name=Valgerd
@@ -1097,6 +1039,7 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
@@ -1105,9 +1048,6 @@ param=rangedefence,-12
 param=damagetype,^crush_style
 param=defend_sound,female_hit
 param=death_sound,female_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_man_4]
 name=Skraeling
@@ -1147,23 +1087,17 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
-param=attackrate,4
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
 param=magicdefence,-12
 param=rangedefence,-12
 param=damagetype,^crush_style
-param=attack_anim,human_unarmedpunch
-param=defend_anim,human_unarmed_def
-param=death_anim,human_death
 param=attack_sound,null
 param=defend_sound,null
 param=death_sound,null
 param=market_guard,1
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_man_5]
 name=Broddi
@@ -1198,22 +1132,14 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
-param=attackrate,4
+respawnrate=50
+moverestrict=indoors
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
 param=magicdefence,-12
 param=rangedefence,-12
 param=damagetype,^crush_style
-param=attack_anim,human_unarmedpunch
-param=defend_anim,human_unarmed_def
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_man_6]
 name=Skraeling
@@ -1252,23 +1178,15 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
-param=attackrate,4
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
 param=magicdefence,-12
 param=rangedefence,-12
 param=damagetype,^crush_style
-param=attack_anim,human_unarmedpunch
-param=defend_anim,human_unarmed_def
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
+param=attack_sound,baxe_crush
 param=market_guard,1
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_man_7]
 name=Ragnvald
@@ -1305,22 +1223,13 @@ recol6d=30320
 attack=3
 defence=3
 strength=3
-param=attackrate,4
+respawnrate=50
 param=stabdefence,-12
 param=slashdefence,-12
 param=crushdefence,-12
 param=magicdefence,-12
 param=rangedefence,-12
 param=damagetype,^crush_style
-param=attack_anim,human_unarmedpunch
-param=defend_anim,human_unarmed_def
-param=death_anim,human_death
-param=attack_sound,unarmed_punch
-param=defend_sound,human_hit
-param=death_sound,human_death
-wanderrange=5
-maxrange=7
-respawnrate=50
 
 [misc_fish_monger]
 vislevel=hide
@@ -1354,12 +1263,12 @@ recol5s=7329
 recol5d=6369
 recol6s=15649
 recol6d=9445
+wanderrange=2
 param=owned_shop,misc_fishmonger
 param=shop_sell_multiplier,1300
 param=shop_buy_multiplier,700
 param=shop_delta,30
 param=shop_title,Island Fishmonger
-wanderrange=2
 
 [misc_veg_monger]
 vislevel=hide
@@ -1391,12 +1300,12 @@ recol4s=6273
 recol4d=23014
 recol5s=7329
 recol5d=9379
+wanderrange=2
 param=owned_shop,misc_greengrocer
 param=shop_sell_multiplier,1200
 param=shop_buy_multiplier,950
 param=shop_delta,20
 param=shop_title,Greengrocer of Miscellania
-wanderrange=2
 
 [misc_lumberjack]
 name=Lumberjack Leif
@@ -1427,7 +1336,6 @@ recol5s=6273
 recol5d=19942
 recol6s=21001
 recol6d=4323
-wanderrange=0
 moverestrict=nomove
 defaultmode=none
 
@@ -1460,7 +1368,6 @@ recol5s=6273
 recol5d=22017
 recol6s=21001
 recol6d=12544
-wanderrange=0
 moverestrict=nomove
 defaultmode=none
 
@@ -1527,8 +1434,8 @@ recol5s=7329
 recol5d=6369
 recol6s=14724
 recol6d=6369
-wanderrange=0
 moverestrict=nomove
+defaultmode=none
 
 [0_40_60_rarefish]
 vislevel=hide
@@ -1566,12 +1473,12 @@ recol2s=16801
 recol2d=25398
 recol3s=31649
 recol3d=30241
-respawnrate=50
 maxrange=20
 attack=22
 defence=17
 strength=22
 hitpoints=32
+respawnrate=50
 param=stabdefence,12
 param=slashdefence,10
 param=crushdefence,16
@@ -1593,10 +1500,9 @@ op2=Attack
 vislevel=1
 model1=model_2849_npc
 category=chicken
-respawnrate=50
 wanderrange=5
-maxrange=7
 hitpoints=3
+respawnrate=50
 param=attackrate,4
 param=attackbonus,-47
 param=strengthbonus,-42
@@ -1630,10 +1536,9 @@ recol3d=11490
 recol4s=15855
 recol4d=11490
 category=chicken
-respawnrate=50
 wanderrange=5
-maxrange=7
 hitpoints=3
+respawnrate=50
 param=attackrate,4
 param=attackbonus,-47
 param=strengthbonus,-42
@@ -1669,10 +1574,9 @@ recol3d=11328
 recol4s=15855
 recol4d=11328
 category=chicken
-respawnrate=50
 wanderrange=5
-maxrange=7
 hitpoints=5
+respawnrate=50
 param=attackrate,4
 param=attackbonus,-47
 param=strengthbonus,-42
@@ -1703,7 +1607,6 @@ recol1s=15777
 recol1d=18922
 category=rabbit
 wanderrange=5
-maxrange=7
 hitpoints=5
 respawnrate=50
 param=attackrate,4

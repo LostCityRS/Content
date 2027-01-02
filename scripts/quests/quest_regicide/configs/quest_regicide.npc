@@ -20,7 +20,6 @@ recol3s=27201
 recol3d=5218
 moverestrict=nomove
 defaultmode=none
-wanderrange=0
 
 [regicide_darkelf]
 name=Elf warrior
@@ -35,19 +34,18 @@ model3=npc_1182i3
 model4=npc_1182i4
 model5=npc_1183i2
 category=elf_warrior
-wanderrange=5
 attack=10
 defence=10
 strength=80
 hitpoints=105
-ranged=80
+ranged=90
 respawnrate=60
 attackrange=8
 param=rangebonus,8
 param=stabdefence,50
 param=slashdefence,50
 param=crushdefence,50
-param=magicdefence,50
+param=magicdefence,60
 param=rangedefence,70
 param=damagetype,^stab_style
 param=attack_anim,human_bow
@@ -71,7 +69,6 @@ model3=npc_1182i3
 model4=npc_1182i4
 model5=npc_1182i5
 category=elf_warrior
-wanderrange=5
 attack=95
 defence=80
 strength=95
@@ -261,6 +258,7 @@ attack=40
 defence=35
 strength=36
 hitpoints=35
+//huntrange=TODO
 respawnrate=100
 huntmode=cowardly
 param=damagetype,^slash_style
@@ -290,6 +288,7 @@ attack=30
 defence=25
 strength=26
 hitpoints=35
+//huntrange=TODO
 respawnrate=100
 huntmode=cowardly
 param=damagetype,^slash_style
@@ -319,6 +318,7 @@ attack=32
 defence=28
 strength=32
 hitpoints=35
+//huntrange=TODO
 respawnrate=100
 huntmode=cowardly
 param=damagetype,^slash_style
@@ -382,7 +382,6 @@ recol4s=27201
 recol4d=3171
 moverestrict=nomove
 defaultmode=none
-wanderrange=0
 
 [regicide_old_camp_guard]
 name=Tyras guard
@@ -428,7 +427,7 @@ param=rangedefence,79
 param=damagetype,^stab_style
 param=attack_anim,human_staff_pummel
 param=defend_anim,human_spear_block
-param=attack_sound,scythe_slash
+param=attack_sound,staff_lunge
 param=defend_sound,big_bar_mail
 
 [elf_overpass_guard]
@@ -444,7 +443,6 @@ model3=npc_1182i3
 model4=npc_1182i4
 model5=npc_1183i2
 head1=npc_1185_head
-wanderrange=8
 
 [regicide_good_elf3]
 vislevel=hide
@@ -459,7 +457,6 @@ model3=npc_1186i2
 model4=npc_1186i3
 model5=npc_1202i3
 head1=npc_1202_head
-wanderrange=0
 
 [regicide_tyras_camp_guard]
 name=Tyras guard
@@ -494,6 +491,7 @@ attack=85
 defence=100
 strength=95
 hitpoints=110
+ranged=0
 respawnrate=100
 attackrange=2
 defaultmode=none
@@ -506,9 +504,9 @@ param=crushdefence,76
 param=magicdefence,-10
 param=rangedefence,79
 param=damagetype,^stab_style
-param=attack_anim,human_spear_spike
+param=attack_anim,human_staff_pummel
 param=defend_anim,human_spear_block
-param=attack_sound,scythe_slash
+param=attack_sound,staff_lunge
 param=defend_sound,big_bar_mail
 
 [regicide_tyras_guard]
@@ -544,6 +542,7 @@ attack=85
 defence=100
 strength=95
 hitpoints=110
+ranged=0
 respawnrate=100
 attackrange=2
 param=attackrate,5
@@ -554,7 +553,8 @@ param=slashdefence,84
 param=crushdefence,76
 param=magicdefence,-10
 param=rangedefence,79
-param=attack_anim,human_spear_spike
+param=damagetype,^stab_style
+param=attack_anim,human_scythe_sweep
 param=defend_anim,human_spear_block
 param=attack_sound,scythe_slash
 param=defend_sound,big_bar_mail
@@ -619,7 +619,6 @@ recol6s=32735
 recol6d=9623
 moverestrict=nomove
 defaultmode=none
-wanderrange=0
 
 [regicide_general_hining]
 name=General Hining
@@ -651,7 +650,6 @@ recol5s=2340
 recol5d=15855
 recol6s=32735
 recol6d=9623
-wanderrange=5
 
 [regicidegeneralshopkeeper]
 name=Quartermaster
@@ -689,7 +687,6 @@ param=shop_sell_multiplier,1300
 param=shop_buy_multiplier,400
 param=shop_delta,30
 param=shop_title,Quatermaster's Stores
-wanderrange=1
 
 [caveguide6]
 vislevel=hide
