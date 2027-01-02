@@ -1,3 +1,23 @@
+[gnomebanker]
+name=Gnome banker
+desc=Banks gnomish things.
+vislevel=hide
+walkanim=midget_walk
+readyanim=midget_ready
+op1=Talk-to
+model1=model_2909_npc
+model2=model_2900_npc
+model3=model_2915_npc
+head1=gnome_chat_model_23
+recol1s=416
+recol1d=2114
+category=bank_teller
+wanderrange=0
+moverestrict=nomove
+defaultmode=none
+param=death_anim,midget_death
+param=death_sound,gnome_death
+
 [banker1]
 vislevel=hide
 name=Banker
@@ -23,7 +43,7 @@ recol3d=24075
 recol4s=6273
 recol4d=10570
 category=bank_teller
-wanderrange=0
+maxrange=4
 moverestrict=nomove
 defaultmode=none
 
@@ -50,7 +70,7 @@ recol3d=10570
 recol4s=14724
 recol4d=11627
 category=bank_teller
-wanderrange=0
+wanderrange=4
 moverestrict=nomove
 defaultmode=none
 
@@ -114,8 +134,6 @@ category=bank_teller
 maxrange=1
 moverestrict=nomove
 defaultmode=none
-param=death_sound,female_death
-wanderrange=0
 
 [fairy_banker]
 vislevel=hide
@@ -157,6 +175,6 @@ recol4s=6273
 recol4d=10570
 recol5s=24075
 recol5d=20804
-wanderrange=0
+wanderrange=3
 moverestrict=nomove
 defaultmode=none
