@@ -172,3 +172,9 @@ if ($weapon = null | (map_members = ^false & oc_members($weapon) = true)) {
     return(human_unarmedblock);
 }
 return(oc_param($weapon, defend_anim));
+
+[proc,damagetype_melee](int $damagetype)(boolean)
+if ($damagetype = ^stab_style | $damagetype = ^slash_style | $damagetype =  ^crush_style) {
+    return (true);
+}
+return(false);
